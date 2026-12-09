@@ -338,7 +338,7 @@ body {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('../images/Fitness_Dashbaord-Winhacks.jpg') center/cover no-repeat;
+  background: transparent;
   filter: brightness(0.85) saturate(0.7);
   opacity: 0.05;
   transform: scale(1.05);

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="vimanga-chat-api" content="https://vimanga-chat.vimanga.workers.dev">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('vu-v6-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
+    })();
+  </script>
+  <title>About — Vimanga Umange</title>
+  <meta name="description"
+    content="Meet the real Vimanga Umange — software engineer, applied AI researcher, former aerospace IT specialist, Graduate Assistant, daily matcha drinker, and sci-fi reader.">
+  <meta name="author" content="Vimanga Umange">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
+  <link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=44">
+  <link rel="stylesheet" href="css/editorial-pages.css?v=21">
+</head>
+
+<body id="top" class="page-about">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="read-progress" aria-hidden="true"><span class="read-progress__fill" data-read-progress></span></div>
+
+  <!-- Fixed under-layer revealed only by pulling past the real page bottom -->
+  <div class="beyond" data-footer-signoff aria-hidden="true">
+    <p>Beyond the footer</p>
+    <div class="beyond__window">
+      <h2 data-footer-message>You found the edge.</h2>
+    </div>
+    <small>Release to return ↑</small>
+  </div>
+
+  <div class="page-surface" data-page-surface>
+    <div class="ambient-halftone" aria-hidden="true"></div>
+
+    <!-- ============================================================ HEADER -->
+    <header class="topbar" data-topbar>
+      <div class="wrap topbar__inner">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a class="topbar__back" href="./" aria-label="Back to home">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.5 3.5 6 8l4.5 4.5" />
+            </svg>
+            <span>Back</span>
+          </a>
+          <a class="brand" href="./" aria-label="Vimanga Umange home">
+            <span class="studio-mark" aria-hidden="true">vu.</span>
+            <span>Vimanga Umange</span>
+          </a>
+        </div>
+
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="./#work">Work</a>
+          <a href="ai.html">AI</a>
+          <a href="about.html" class="is-current" aria-current="page">About</a>
+          <a href="./#contact">Contact</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <button class="cmd-btn" type="button" data-ask-open aria-label="Ask Vimanga">
+            <span>Ask</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"
+            title="Toggle light / dark theme">
+            <span class="theme-btn__icon" aria-hidden="true">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" opacity=".92"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5" /></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.2A8.2 8.2 0 0 1 9.8 3.6a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.3 15.1a.7.7 0 0 0-.9-.9Z" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ======================================================= ABOUT HERO -->
+      <section class="essay-hero">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-meta">
+              <span>Updated December 2026</span>
+              <span class="essay-meta__sep">·</span>
+              <span>3 min read</span>
+            </div>
+
+            <h1 class="essay-title">
+              A bit about <em>me.</em>
+            </h1>
+
+            <p class="essay-subtitle">
+              Engineer, researcher, matcha drinker.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= ESSAY BODY -->
+      <div class="essay-body">
+        <div class="wrap">
+          <div class="essay-col">
+
+            <!-- THE STORY, UNNUMBERED -->
+            <div class="essay-prose">
+              <p class="essay-lede">
+                I’m Vimanga, a software engineer and AI researcher finishing my M.Sc. at the
+                University of Windsor. The short version: I like building things that keep
+                working when it matters. I learned that on a factory floor, not in a lab.
+              </p>
+              <p>
+                My first chapter was Kansas, where I did my B.Sc. in Computer Science at
+                <strong>Wichita State University</strong>.                 After graduating in 2021, I didn’t go anywhere near a research lab. I went into production at
+                <strong>Etezazi Industries</strong>, an aerospace and precision manufacturing company,
+                starting as an IT intern.
+              </p>
+            </div>
+
+            <figure class="essay-figure essay-figure--person">
+              <img src="images/Profile_Pic.webp" alt="Vimanga Umange in a suit at golden hour" width="720" height="1280" decoding="async" fetchpriority="high">
+            </figure>
+
+            <div class="essay-prose">
+              <p>
+                Three years later I left as an IT Specialist, and the place had rewired how I
+                think. I’d executed a <strong>zero-downtime domain migration for 100+ users</strong>,
+                run the VPNs, firewalls, servers, and databases, and written internal Python
+                inventory workflows that <strong>cut scrap parts by 40%</strong>. When you’re the
+                person on the hook if the line stalls at 7&nbsp;a.m., you develop a permanent
+                allergy to fragile abstractions.
+              </p>
+            </div>
+
+            <div class="essay-prose">
+              <p>
+                Then came the second chapter: north to <strong>Windsor, Ontario</strong>, for an
+                M.Sc. in Computer Science (AI), and I’m graduating in the <strong>top 15%</strong> of
+                the program. I went back to school with one condition for myself: my research had
+                to carry the same operational honesty as the factory. Systems that still behave
+                when the Wi-Fi drops, the phone battery is dying, or the data gets noisy.
+              </p>
+              <p>
+                That’s what my thesis is: a <strong>hybrid POMDP + deep Q-learning controller</strong>
+                for a mobile tutoring system that decides what to teach, and where to compute it,
+                under real constraints. Alongside it, I TA’d computer networks: 100+ undergrads,
+                TCP/IP, Wireshark captures, Packet Tracer labs. Nothing exposes the holes in your
+                own understanding like a hundred students asking <em>why</em>.
+              </p>
+              <p>
+                Outside the thesis I build full-stack, and I like living at the seam between the
+                algorithm and the interface. That’s where the product decisions actually live.
+                Six shipped projects so far: a fitness tracker, a live weather app, a tutoring
+                platform, a Dhammapada reader, a movie search engine, and a game-deals scraper.
+                Plus four published papers. You can poke at most of them from the
+                <a href="./#work">front page</a>.
+              </p>
+            </div>
+
+            <div class="essay-figure--duo">
+              <figure class="essay-figure">
+                <img src="images/Matcha.webp" alt="A glass of iced matcha" width="900" height="1600" loading="lazy" decoding="async">
+              </figure>
+              <figure class="essay-figure">
+                <img src="images/Hail_Mary.webp" alt="Project Hail Mary book" width="1400" height="1867" loading="lazy" decoding="async">
+              </figure>
+            </div>
+
+            <div class="essay-prose">
+              <p>
+                Away from the screen, the operating system is simple: <strong>matcha, always
+                iced, always daily</strong>. Smooth energy without the jittery cliff. Hard
+                science fiction with engineers who refuse to give up (<em>Project Hail Mary</em>
+                is the favorite). And long walks, which is honestly where the stubborn bugs get
+                solved. Two chapters so far, Wichita then Windsor, and I’m still collecting.
+              </p>
+            </div>
+
+            <!-- SAY HELLO -->
+            <div class="essay-signoff">
+              <h2>Say hello.</h2>
+              <p>
+                I’m currently open to full-time software engineering and applied AI roles.
+                Email is fastest: <a href="mailto:vimangau@gmail.com">vimangau@gmail.com</a> —
+                or find me on <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                and <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>.
+                The <a href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">resume PDF ↗</a>
+                has the one-page version. And if you’d rather talk than read, the little AI
+                version of me in the corner gives a decent tour of the site.
+              </p>
+            </div>
+
+            <!-- Next Essay Cross-Link -->
+            <a class="next-essay" href="ai.html">
+              <div>
+                <div class="next-essay__eyebrow">Read next</div>
+                <div class="next-essay__title">Applied AI &amp; Systems.</div>
+                <div class="next-essay__sub">Interactive Hybrid POMDP policy explorer, hypergraph tradeoffs, and how I ship AI.</div>
+              </div>
+              <span class="next-essay__arrow" aria-hidden="true">→</span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================ FOOTER -->
+    <div class="footer-frame">
+      <div class="wrap">
+        <div class="footer-tagline">
+          <span class="footer-tagline__meta">Made in Ontario, Canada</span>
+          <div class="garden" data-garden aria-hidden="true"></div>
+          <span class="footer-tagline__meta footer-tagline__meta--right"><time data-local-time>Eastern time</time> · <time data-central-time>Central time</time> · © <span data-year>2026</span></span>
+        </div>
+
+        <footer class="footer-slab">
+          <div class="footer-slab__main">
+            <nav class="footer-slab__links" aria-label="Social profiles and archive">
+              <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8.1 19H5.2v-9.3h2.9V19ZM6.65 8.45a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36ZM19 19h-2.9v-4.53c0-1.08-.02-2.47-1.5-2.47-1.51 0-1.74 1.18-1.74 2.4V19H10v-9.3h2.78v1.27h.04c.39-.73 1.33-1.5 2.74-1.5 2.93 0 3.44 1.93 3.44 4.44V19Z"/></svg>
+                <span>in/vimanga-umange</span>
+              </a>
+              <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                <span>github.com/vimanga-x64</span>
+              </a>
+              <a href="https://medium.com/@vishudha98" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg>
+                <span>medium.com/@vishudha98</span>
+              </a>
+              <a href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M12 11v6m0 0-2.2-2.2M12 17l2.2-2.2"/></svg>
+                <span>Resume PDF</span>
+              </a>
+              <a href="#top" class="footer-slab__top">
+                <span aria-hidden="true">↑</span>
+                <span>Back to top</span>
+              </a>
+            </nav>
+
+            <div class="booth">
+              <p class="booth__note">Earlier versions <span aria-hidden="true">↓</span></p>
+              <a class="booth__trigger" href="archive.html" aria-label="Open the portfolio archive">
+                <model-viewer class="booth__model" src="models_for_hero/telephone_booth.glb?v=20260923"
+                  alt="A red British telephone booth" camera-orbit="28deg 78deg 108%" camera-target="auto 6.1m auto"
+                  field-of-view="27deg" exposure="1.05" environment-image="neutral" tone-mapping="neutral"
+                  shadow-intensity=".9" shadow-softness=".6" interpolation-decay="200"
+                  auto-rotate auto-rotate-delay="0" rotation-per-second="5deg"
+                  disable-zoom interaction-prompt="none" loading="lazy">
+                  <span class="booth__progress-hidden" slot="progress-bar" aria-hidden="true"></span>
+                </model-viewer>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-slab__rule" aria-hidden="true"></div>
+
+          <div class="footer-slab__foot">
+            <span>Designed &amp; engineered by Vimanga Umange</span>
+            <span>Tap the red telephone booth for archive</span>
+          </div>
+
+          <div class="footer-slab__fade" aria-hidden="true">
+            <div class="footer-slab__dither" data-footer-dither></div>
+            <div class="footer-slab__wordmark">Vimanga Umange</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <svg class="overscroll-arc" data-overscroll-arc viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L0 100 Q50 -100 100 100 L100 0 Z" />
+    </svg>
+  </div><!-- /page-surface -->
+
+  <!-- ================================== FLOATING AI CHAT (cyze.dev nod) -->
+  <aside class="ai-chat" id="askModal" role="dialog" aria-labelledby="askModalTitle" aria-hidden="true" hidden>
+    <button class="ai-chat__head" type="button" data-ask-close aria-label="Close chat with Vimanga">
+      <span class="ai-chat__title" id="askModalTitle">Chat with Vimanga <span class="ai-chat__arrow" aria-hidden="true">→</span></span>
+      <span class="ai-chat__bust" aria-hidden="true">
+        <span class="ai-chat__figure" data-chat-avatar>
+          <img src="images/vimanga-character-cutout.webp" width="768" height="1024" alt="" decoding="async" loading="lazy">
+          <span class="ai-chat__eye ai-chat__eye--left"><i></i></span>
+          <span class="ai-chat__eye ai-chat__eye--right"><i></i></span>
+        </span>
+      </span>
+    </button>
+
+    <div class="ai-chat__body">
+      <div class="ai-chat__log" data-ask-log aria-live="polite">
+        <div class="ai-chat__msg ai-chat__msg--bot">
+          Hey, I’m Vimanga. Well, an AI version, trained on my own answers. Ask me about my work, or say the word and I’ll show you around.
+        </div>
+      </div>
+
+      <form class="ai-chat__form" data-ask-form>
+        <label class="sr-only" for="askInput">Ask Vimanga a question</label>
+        <input id="askInput" type="text" placeholder="Show me around" autocomplete="off">
+        <button class="ai-chat__send" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11m0 0L5.5 9M10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="js/portfolio-v6.js?v=45" defer></script>
+  <script src="js/editorial-pages.js?v=1" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261208" defer></script>
+</body>
+
+</html>

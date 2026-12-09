@@ -1,0 +1,588 @@
+// Interactive 3D Selected Work gallery inspired by apek.me ("Stuff I made"),
+// pairing bespoke multi-layered app icons with Vimanga's saved 3D device models
+// (MacBook Pro M5, 2021 iMac, 3D handheld iPhone, 3D landscape tablet, and dual titanium iPhones).
+
+const MODEL_VIEWER_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+
+let runtimePromise = null;
+function ensureModelViewer() {
+  if (window.customElements?.get('model-viewer')) return Promise.resolve();
+  if (!runtimePromise) {
+    runtimePromise = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-model-viewer-runtime]');
+      if (existing) {
+        window.customElements.whenDefined('model-viewer').then(resolve);
+        return;
+      }
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = MODEL_VIEWER_CDN;
+      script.dataset.modelViewerRuntime = 'true';
+      script.addEventListener('load', () => {
+        window.customElements.whenDefined('model-viewer').then(resolve);
+      }, { once: true });
+      script.addEventListener('error', reject, { once: true });
+      document.head.appendChild(script);
+    });
+  }
+  return runtimePromise;
+}
+
+const tonedCache = new Map();
+function prepareScreenTexture(src, { insetX = 0, insetY = 0, flipY = false, saturation = 0.88 } = {}) {
+  const key = `${src}|${insetX}|${insetY}|${flipY}|${saturation}`;
+  if (tonedCache.has(key)) return tonedCache.get(key);
+
+  const task = new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      const maxW = 1600;
+      const scale = Math.min(1, maxW / img.naturalWidth);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return resolve(src);
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#0d0f13';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = `saturate(${saturation}) contrast(1.02) brightness(.98)`;
+      if (flipY) {
+        ctx.translate(0, canvas.height);
+        ctx.scale(1, -1);
+      }
+      const px = canvas.width * insetX;
+      const py = canvas.height * insetY;
+      ctx.drawImage(img, px, py, canvas.width - px * 2, canvas.height - py * 2);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.filter = 'none';
+
+      try {
+        canvas.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : src), 'image/webp', 0.94);
+      } catch (_) {
+        resolve(src);
+      }
+    };
+    img.onerror = reject;
+    img.src = src;
+  }).catch(() => src);
+
+  tonedCache.set(key, task);
+  return task;
+}
+
+function findScreenMaterial(model, preferredName) {
+  const materials = model?.materials || [];
+  if (preferredName) {
+    const exact = materials.find(m => (m.name || '').toLowerCase() === preferredName.toLowerCase());
+    if (exact) return exact;
+  }
+  return (
+    materials.find(m => /screen|display|monitor|emission|emissive|wallpaper/i.test(m.name || '')) ||
+    materials.find(m => m.emissiveTexture?.texture) ||
+    null
+  );
+}
+
+async function applyModelScreen(viewer, config) {
+  if (viewer.dataset.screenApplied === 'true') return;
+  const material = findScreenMaterial(viewer.model, config.screenMaterial);
+  const wrap = viewer.closest('.work-model-wrap');
+  if (!config.screen || !material) {
+    wrap?.classList.add('is-ready');
+    return;
+  }
+
+  try {
+    const tonedSrc = await prepareScreenTexture(config.screen, {
+      insetX: config.insetX ?? 0,
+      insetY: config.insetY ?? 0,
+      flipY: Boolean(config.flipY),
+      saturation: config.saturation ?? 0.86
+    });
+    const texture = await viewer.createTexture(tonedSrc);
+    const pbr = material.pbrMetallicRoughness;
+
+    if (pbr) {
+      pbr.setBaseColorFactor([0.88, 0.88, 0.88, 1]);
+      pbr.setMetallicFactor(0);
+      pbr.setRoughnessFactor(0.95);
+      pbr.baseColorTexture?.setTexture(texture);
+    }
+    material.emissiveTexture?.setTexture(texture);
+    const glow = config.glow ?? 0.36;
+    material.setEmissiveFactor?.([glow, glow, glow]);
+
+    // Keep MacBook keycaps crisp and matte instead of smeared glossy highlights.
+    if (config.matteKeys) {
+      (viewer.model?.materials || []).forEach(other => {
+        if (other === material || !/^PaletteMaterial/i.test(other.name || '')) return;
+        const otherPbr = other.pbrMetallicRoughness;
+        if (!otherPbr) return;
+        otherPbr.metallicRoughnessTexture?.setTexture(null);
+        otherPbr.setMetallicFactor(0);
+        otherPbr.setRoughnessFactor(0.92);
+      });
+    }
+
+    viewer.dataset.screenApplied = 'true';
+    wrap?.classList.add('is-ready');
+  } catch (err) {
+    console.warn('3D screen texture could not be applied:', err);
+    wrap?.classList.add('is-ready');
+  }
+}
+
+// Bespoke multi-layered iOS/macOS-inspired app icons (56×56 squircles)
+const PROJECTS = [
+  {
+    key: 'etutor',
+    accent: '#34d399',
+    subtitle: 'Adaptive mobile AI tutor · Master’s thesis',
+    stage: {
+      kind: 'handheld',
+      handSrc: 'images/etutor-hand-phone-v1.webp',
+      screenSrc: 'images/ECATutor_Homescreen.webp',
+      alt: '3D hand holding an iPhone running the E-Tutor adaptive mobile interface',
+      hint: 'Hybrid POMDP · Mobile AI'
+    }
+  },
+  {
+    key: 'fittrack',
+    accent: '#ff6b5e',
+    subtitle: 'AI recovery & biometric wellness assistant',
+    stage: {
+      kind: 'glb',
+      modelClass: 'work-glb--macbook',
+      src: 'laptop-model/source/macbook_pro_14_inch_M5.glb',
+      screen: 'images/LandingPage-winhacks.webp',
+      saturation: 0.78,
+      glow: 0.36,
+      matteKeys: true,
+      orbit: '0deg 75deg 66%',
+      minOrbit: '-30deg 65deg auto',
+      maxOrbit: '30deg 90deg auto',
+      fov: '21deg',
+      exposure: '0.98',
+      alt: '3D MacBook Pro displaying the FitTrack wellness dashboard',
+      hint: 'Drag to inspect'
+    }
+  },
+  {
+    key: 'weatherwise',
+    accent: '#60a5fa',
+    subtitle: 'NASA satellite weather & activity forecaster',
+    stage: {
+      kind: 'glb',
+      modelClass: 'work-glb--macbook',
+      src: 'laptop-model/source/macbook_pro_14_inch_M5.glb',
+      screen: 'images/Space_Apps_Screenshot.webp',
+      saturation: 0.86,
+      glow: 0.36,
+      matteKeys: true,
+      orbit: '0deg 75deg 66%',
+      minOrbit: '-30deg 65deg auto',
+      maxOrbit: '30deg 90deg auto',
+      fov: '21deg',
+      exposure: '0.98',
+      alt: '3D MacBook Pro displaying the WeatherWise NASA Earth observation map',
+      hint: 'Drag to inspect'
+    }
+  },
+  {
+    key: 'dhammapada',
+    accent: '#f5b952',
+    subtitle: 'Calm offline-first Flutter daily reading app',
+    stage: {
+      kind: 'phones',
+      primarySrc: 'images/Dhammapada_Homescreen.webp',
+      secondarySrc: 'images/Dhammapada_Lockscreen.webp',
+      alt: 'Floating 3D iPhones showing the Dhammapada Flutter reading app',
+      hint: 'Flutter · iOS & Android'
+    }
+  },
+  {
+    key: 'movies',
+    accent: '#c084fc',
+    subtitle: 'Natural-language film discovery with Hugging Face',
+    stage: {
+      kind: 'tablet',
+      screenSrc: 'images/movie-app.webp',
+      alt: 'Floating 3D landscape iPad displaying the AI Movie Search interface',
+      hint: 'NLP · Semantic Discovery'
+    }
+  },
+  {
+    key: 'games',
+    accent: '#a3e635',
+    subtitle: 'Live free PC game giveaway aggregator',
+    stage: {
+      kind: 'glb',
+      modelClass: 'work-glb--imac',
+      src: 'assets/imac_2021.glb',
+      screen: 'images/free-games.webp',
+      screenMaterial: 'Screen',
+      flipY: true,
+      insetX: 0,
+      insetY: 0.18,
+      saturation: 0.88,
+      glow: 0.34,
+      orbit: '90deg 89deg 76%',
+      minOrbit: '52deg 70deg auto',
+      maxOrbit: '128deg 102deg auto',
+      fov: '23deg',
+      exposure: '1.05',
+      alt: '3D 2021 iMac displaying the Free Game Scraper interface',
+      hint: 'Drag to inspect'
+    }
+  }
+];
+
+function buildStageVisual(stageCfg) {
+  if (stageCfg.kind === 'handheld') {
+    const wrap = document.createElement('div');
+    wrap.className = 'work-handheld';
+    wrap.innerHTML = `
+      <img class="work-handheld__hand" src="${stageCfg.handSrc}" alt="" decoding="async" loading="eager">
+      <div class="work-iphone work-handheld__phone">
+        <div class="work-iphone__screen">
+          <img src="${stageCfg.screenSrc}" alt="${stageCfg.alt}" decoding="async" loading="eager">
+          <span class="work-iphone__island" aria-hidden="true"><i></i></span>
+        </div>
+        <span class="work-iphone__btn work-iphone__btn--action" aria-hidden="true"></span>
+        <span class="work-iphone__btn work-iphone__btn--vol" aria-hidden="true"></span>
+        <span class="work-iphone__btn work-iphone__btn--pwr" aria-hidden="true"></span>
+      </div>`;
+    return { node: wrap, viewer: null };
+  }
+
+  if (stageCfg.kind === 'phones') {
+    const wrap = document.createElement('div');
+    wrap.className = 'work-phones';
+    wrap.innerHTML = `
+      <div class="work-iphone work-phones__rear" aria-hidden="true">
+        <div class="work-iphone__screen">
+          <img src="${stageCfg.secondarySrc}" alt="" decoding="async" loading="lazy">
+          <span class="work-iphone__island"><i></i></span>
+        </div>
+      </div>
+      <div class="work-iphone work-phones__front">
+        <div class="work-iphone__screen">
+          <img src="${stageCfg.primarySrc}" alt="${stageCfg.alt}" decoding="async" loading="lazy">
+          <span class="work-iphone__island" aria-hidden="true"><i></i></span>
+        </div>
+        <span class="work-iphone__btn work-iphone__btn--action" aria-hidden="true"></span>
+        <span class="work-iphone__btn work-iphone__btn--vol" aria-hidden="true"></span>
+        <span class="work-iphone__btn work-iphone__btn--pwr" aria-hidden="true"></span>
+      </div>`;
+    return { node: wrap, viewer: null };
+  }
+
+  if (stageCfg.kind === 'tablet') {
+    const wrap = document.createElement('div');
+    wrap.className = 'work-tablet-stage';
+    wrap.innerHTML = `
+      <div class="work-tablet">
+        <span class="work-tablet__camera" aria-hidden="true"></span>
+        <div class="work-tablet__screen">
+          <img src="${stageCfg.screenSrc}" alt="${stageCfg.alt}" decoding="async" loading="lazy">
+        </div>
+        <span class="work-tablet__btn work-tablet__btn--top" aria-hidden="true"></span>
+        <span class="work-tablet__btn work-tablet__btn--side" aria-hidden="true"></span>
+      </div>`;
+    return { node: wrap, viewer: null };
+  }
+
+  const wrap = document.createElement('div');
+  wrap.className = `work-model-wrap ${stageCfg.modelClass || ''}`;
+
+  const viewer = document.createElement('model-viewer');
+  viewer.className = 'work-glb';
+  viewer.setAttribute('alt', stageCfg.alt);
+  viewer.setAttribute('camera-orbit', stageCfg.orbit);
+  if (stageCfg.minOrbit) viewer.setAttribute('min-camera-orbit', stageCfg.minOrbit);
+  if (stageCfg.maxOrbit) viewer.setAttribute('max-camera-orbit', stageCfg.maxOrbit);
+  viewer.setAttribute('camera-target', 'auto auto auto');
+  viewer.setAttribute('field-of-view', stageCfg.fov);
+  viewer.setAttribute('environment-image', 'neutral');
+  viewer.setAttribute('tone-mapping', 'neutral');
+  viewer.setAttribute('exposure', stageCfg.exposure);
+  viewer.setAttribute('shadow-intensity', '0.85');
+  viewer.setAttribute('shadow-softness', '1');
+  viewer.setAttribute('camera-controls', '');
+  viewer.setAttribute('disable-zoom', '');
+  viewer.setAttribute('disable-pan', '');
+  viewer.setAttribute('interaction-prompt', 'none');
+  viewer.setAttribute('interpolation-decay', '160');
+  viewer.dataset.glbSrc = stageCfg.src;
+  viewer.dataset.defaultOrbit = stageCfg.orbit;
+
+  const progress = document.createElement('span');
+  progress.setAttribute('slot', 'progress-bar');
+  progress.className = 'work-glb-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  viewer.appendChild(progress);
+
+  const poster = document.createElement('img');
+  poster.className = 'work-model-fallback';
+  poster.src = stageCfg.screen;
+  poster.alt = '';
+  poster.setAttribute('aria-hidden', 'true');
+  poster.loading = 'lazy';
+  poster.decoding = 'async';
+
+  wrap.append(poster, viewer);
+  return { node: wrap, viewer, stageCfg };
+}
+
+export function installWorkShowcase(grid) {
+  const section = grid.closest('#work');
+  if (!section) return;
+
+  const entries = [];
+  for (const cfg of PROJECTS) {
+    const triggerBtn = grid.querySelector(`[data-preview-open="${cfg.key}"]`);
+    const article = triggerBtn?.closest('article');
+    if (!article) continue;
+
+    const titleEl = article.querySelector('.pcard__titles h3');
+    const title = titleEl?.textContent.trim() || cfg.key;
+    const desc = article.querySelector('.pcard__desc')?.textContent.trim() || cfg.subtitle;
+    const tags = [...article.querySelectorAll('.pcard__tags span')].map(s => s.textContent.trim());
+    const linkEl = article.querySelector('.pcard__link');
+    const href = linkEl?.getAttribute('href') || '#';
+    const linkLabel = linkEl?.textContent.trim() || 'Explore ↗';
+    const isExternal = linkEl?.getAttribute('target') === '_blank';
+
+    entries.push({ cfg, title, desc, tags, href, linkLabel, isExternal, previewBtn: triggerBtn, article });
+  }
+  if (!entries.length) return;
+
+  const gallery = document.createElement('div');
+  gallery.className = 'work-gallery';
+
+  const side = document.createElement('div');
+  side.className = 'work-side';
+
+  const list = document.createElement('ul');
+  list.className = 'work-list';
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'Selected projects');
+
+  const stage = document.createElement('div');
+  stage.className = 'work-stage';
+
+  const viewport = document.createElement('div');
+  viewport.className = 'work-stage-viewport';
+  stage.appendChild(viewport);
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let activeIndex = 0;
+  let sectionVisible = true;
+
+  const syncPlayback = () => {
+    items.forEach((item, i) => {
+      if (!item.viewer) return;
+      if (sectionVisible && i === activeIndex) item.viewer.resume?.();
+      else item.viewer.pause?.();
+    });
+  };
+
+  const hydrateViewer = async item => {
+    if (!item.viewer) return;
+    await ensureModelViewer();
+    try {
+      item.viewer.minimumRenderScale = 1;
+    } catch (_) {}
+    const src = item.viewer.dataset.glbSrc;
+    if (src && !item.viewer.getAttribute('src')) {
+      item.viewer.setAttribute('src', src);
+      item.viewer.addEventListener('load', () => {
+        applyModelScreen(item.viewer, item.stageCfg);
+        syncPlayback();
+      }, { once: true });
+      if (item.viewer.loaded && item.viewer.model) {
+        applyModelScreen(item.viewer, item.stageCfg);
+      }
+    }
+    syncPlayback();
+  };
+
+  const items = entries.map((entry, index) => {
+    const li = document.createElement('li');
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'work-row';
+    row.id = `work-tab-${entry.cfg.key}`;
+    row.style.setProperty('--row-accent', entry.cfg.accent);
+    row.setAttribute('role', 'tab');
+    row.setAttribute('aria-controls', `work-panel-${entry.cfg.key}`);
+    row.setAttribute('aria-selected', 'false');
+    row.innerHTML = `
+      <span class="work-row__index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+      <span class="work-row__text">
+        <strong class="work-row__name"></strong>
+        <span class="work-row__desc"></span>
+      </span>
+      <span class="work-row__dest" aria-hidden="true">${entry.isExternal ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>' : 'Case study'}</span>
+      <span class="work-row__arrow" aria-hidden="true">↗</span>`;
+    row.querySelector('.work-row__name').textContent = entry.title;
+    row.querySelector('.work-row__desc').textContent = entry.cfg.subtitle;
+    li.appendChild(row);
+    list.appendChild(li);
+
+    const layer = document.createElement('div');
+    layer.className = 'work-layer';
+    layer.id = `work-panel-${entry.cfg.key}`;
+    layer.style.setProperty('--row-accent', entry.cfg.accent);
+    layer.setAttribute('role', 'tabpanel');
+    layer.setAttribute('aria-labelledby', row.id);
+    layer.setAttribute('aria-hidden', 'true');
+
+    const visualWrap = document.createElement('div');
+    visualWrap.className = 'work-layer__visual';
+    const built = buildStageVisual(entry.cfg.stage);
+    visualWrap.appendChild(built.node);
+
+    const meta = document.createElement('div');
+    meta.className = 'work-layer__meta';
+
+    const copy = document.createElement('div');
+    copy.className = 'work-layer__copy';
+    const hint = document.createElement('span');
+    hint.className = 'work-layer__hint';
+    hint.textContent = entry.cfg.stage.hint;
+    const descP = document.createElement('p');
+    descP.className = 'work-layer__desc';
+    descP.textContent = entry.desc;
+    const tagRow = document.createElement('div');
+    tagRow.className = 'work-layer__tags';
+    entry.tags.forEach(t => {
+      const span = document.createElement('span');
+      span.textContent = t;
+      tagRow.appendChild(span);
+    });
+    copy.append(hint, descP, tagRow);
+
+    const actions = document.createElement('div');
+    actions.className = 'work-layer__actions';
+
+    // Reparent the original Screenshots button so portfolio-v6.js modal listener stays bound
+    const screensBtn = entry.previewBtn;
+    screensBtn.className = 'work-pill';
+    screensBtn.textContent = 'Screenshots ⤢';
+
+    const primaryLink = document.createElement('a');
+    primaryLink.className = 'work-cta';
+    primaryLink.href = entry.href;
+    primaryLink.textContent = entry.linkLabel;
+    if (entry.isExternal) {
+      primaryLink.target = '_blank';
+      primaryLink.rel = 'noopener noreferrer';
+    }
+    actions.append(screensBtn, primaryLink);
+    meta.append(copy, actions);
+
+    layer.append(visualWrap, meta);
+    viewport.appendChild(layer);
+
+    const item = { entry, row, layer, viewer: built.viewer, stageCfg: built.stageCfg };
+
+    row.addEventListener('pointerenter', () => {
+      if (finePointer.matches) select(index);
+    });
+    row.addEventListener('click', () => {
+      if (activeIndex === index && finePointer.matches) {
+        if (entry.isExternal) window.open(entry.href, '_blank', 'noopener,noreferrer');
+        else window.location.href = entry.href;
+      } else {
+        select(index);
+      }
+    });
+
+    return item;
+  });
+
+  const allLink = document.createElement('a');
+  allLink.className = 'work-all-link';
+  allLink.href = 'https://github.com/vimanga-x64';
+  allLink.target = '_blank';
+  allLink.rel = 'noopener noreferrer';
+  allLink.innerHTML = 'All projects on GitHub <span aria-hidden="true">→</span>';
+
+  side.append(list, allLink);
+  gallery.append(side, stage);
+
+  function select(index, focus = false) {
+    activeIndex = index;
+    items.forEach((item, i) => {
+      const active = i === index;
+      item.row.classList.toggle('is-active', active);
+      item.row.setAttribute('aria-selected', String(active));
+      item.row.tabIndex = active ? 0 : -1;
+      item.layer.classList.toggle('is-shown', active);
+      item.layer.setAttribute('aria-hidden', String(!active));
+      if (active && item.viewer?.dataset.defaultOrbit) {
+        // Keep laptops and iMac facing the user cleanly each time they come into view
+        item.viewer.cameraOrbit = item.viewer.dataset.defaultOrbit;
+      }
+      if (active && focus) item.row.focus();
+    });
+    const current = items[index];
+    hydrateViewer(current);
+    hydrateViewer(items[(index + 1) % items.length]);
+    syncPlayback();
+  }
+
+  list.addEventListener('keydown', e => {
+    const i = items.findIndex(it => it.row === e.target);
+    const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: items.length - 1 }[e.key];
+    if (i < 0 || next === undefined) return;
+    e.preventDefault();
+    select((next + items.length) % items.length, true);
+  });
+
+  // Hide the raw fallback grid & duplicate footer (preserving them for no-JS)
+  grid.hidden = true;
+  grid.after(gallery);
+  const foot = section.querySelector('.work__more, .section__foot');
+  if (foot) foot.hidden = true;
+
+  select(0);
+
+  const warmAll = () => {
+    ensureModelViewer().then(() => {
+      const remaining = items.filter((item, i) => (
+        item.viewer && i !== activeIndex && i !== (activeIndex + 1) % items.length
+      ));
+      const warmNext = () => {
+        const nextItem = remaining.shift();
+        if (!nextItem) return;
+        hydrateViewer(nextItem);
+        if (remaining.length) scheduleNext();
+      };
+      const scheduleNext = () => {
+        if ('requestIdleCallback' in window) requestIdleCallback(warmNext, { timeout: 1500 });
+        else window.setTimeout(warmNext, 250);
+      };
+      if (remaining.length) scheduleNext();
+    });
+  };
+
+  if ('IntersectionObserver' in window) {
+    let warmed = false;
+    new IntersectionObserver(obs => {
+      sectionVisible = obs.some(e => e.isIntersecting);
+      syncPlayback();
+      if (sectionVisible && !warmed) {
+        warmed = true;
+        warmAll();
+      }
+    }, { rootMargin: '220px 0px', threshold: 0.01 }).observe(section);
+  } else {
+    warmAll();
+  }
+}

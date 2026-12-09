@@ -92,16 +92,22 @@
 
       let isIntersecting = false;
 
+      const ensureSrc = () => {
+        if (video.getAttribute('src') || !video.dataset.src) return;
+        video.src = video.dataset.src;
+      };
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           isIntersecting = entry.isIntersecting;
           if (isIntersecting) {
+            ensureSrc();
             video.play().catch(e => console.log('Video autoplay blocked:', e));
           } else {
             video.pause();
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.1, rootMargin: '240px 0px' });
       observer.observe(gogginsSection);
 
       // Hack for strict browsers (Edge / Safari): 
@@ -237,12 +243,10 @@
             progress = Math.max(0, Math.min(1, progress * 2.0));
 
             const activeCount = Math.floor(progress * words.length);
+            if (bigText._lit === activeCount) return;
+            bigText._lit = activeCount;
             words.forEach((word, index) => {
-              if (index < activeCount) {
-                word.classList.add('active');
-              } else {
-                word.classList.remove('active');
-              }
+              word.classList.toggle('active', index < activeCount);
             });
           });
 

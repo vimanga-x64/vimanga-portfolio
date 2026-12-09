@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="helpsTitle helpsDesc">
+  <title id="helpsTitle">Dense movie groups</title>
+  <desc id="helpsDesc">Three overlapping groups labeled Cast, Genre, and Studio sharing movies as nodes.</desc>
+  <style>
+    .hull { fill: currentColor; fill-opacity: 0.08; stroke: currentColor; stroke-opacity: 0.28; stroke-width: 1.25; }
+    .edge { stroke: currentColor; stroke-opacity: 0.22; stroke-width: 1.1; }
+    .node { fill: currentColor; fill-opacity: 0.88; }
+    .label { fill: currentColor; fill-opacity: 0.55; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.02em; }
+  </style>
+
+  <!-- Cast hull -->
+  <ellipse class="hull" cx="92" cy="88" rx="72" ry="48" transform="rotate(-12 92 88)"/>
+  <!-- Genre hull -->
+  <ellipse class="hull" cx="188" cy="118" rx="68" ry="44" transform="rotate(8 188 118)"/>
+  <!-- Studio hull -->
+  <ellipse class="hull" cx="268" cy="78" rx="62" ry="42" transform="rotate(-6 268 78)"/>
+
+  <!-- light pairwise edges inside groups -->
+  <g class="edge" fill="none">
+    <path d="M54 78 L78 58 L112 70 L98 102 L62 108 Z"/>
+    <path d="M158 108 L186 92 L220 112 L198 138 L164 136 Z"/>
+    <path d="M240 68 L268 52 L298 72 L278 98 L246 92 Z"/>
+  </g>
+
+  <!-- nodes -->
+  <g class="node">
+    <circle cx="54" cy="78" r="4.5"/><circle cx="78" cy="58" r="4.5"/><circle cx="112" cy="70" r="4.5"/>
+    <circle cx="98" cy="102" r="4.5"/><circle cx="62" cy="108" r="4.5"/>
+    <circle cx="148" cy="96" r="4.5"/>
+    <circle cx="158" cy="108" r="4.5"/><circle cx="186" cy="92" r="4.5"/><circle cx="220" cy="112" r="4.5"/>
+    <circle cx="198" cy="138" r="4.5"/><circle cx="164" cy="136" r="4.5"/>
+    <circle cx="240" cy="68" r="4.5"/><circle cx="268" cy="52" r="4.5"/><circle cx="298" cy="72" r="4.5"/>
+    <circle cx="278" cy="98" r="4.5"/><circle cx="246" cy="92" r="4.5"/>
+  </g>
+
+  <text class="label" x="48" y="34">Cast</text>
+  <text class="label" x="156" y="178">Genre</text>
+  <text class="label" x="278" y="34">Studio</text>
+</svg>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Chromatone: an interactive optical instrument by Vimanga Umange. Mix a spectrum of light and save the result as a wallpaper.">
+  <title>Light studio — Vimanga Umange</title>
+  <link rel="icon" href="logos/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=44">
+  <link rel="stylesheet" href="css/optics.css?v=3">
+</head>
+<body class="light-studio">
+  <a class="skip-link" href="#studio">Skip to light studio</a>
+  <header class="studio-header wrap">
+    <a class="brand" href="./"><span class="studio-mark">vu.</span> Vimanga Umange</a>
+    <a href="./" class="instrument-link">← Portfolio</a>
+  </header>
+  <main id="studio" class="wrap studio-room" data-light-rig>
+    <div class="studio-title">
+      <div><p class="plate-label">Optical experiments / № 01</p><h1>Light <em>studio.</em></h1></div>
+      <p>Three lenses. One light source. Pick a channel, shape the beam, and keep the result.</p>
+    </div>
+    <figure class="light-print" aria-label="Preview of your light composition">
+      <canvas data-light-field aria-hidden="true"></canvas>
+      <span class="print-reg" aria-hidden="true">+</span><span class="print-reg" aria-hidden="true">+</span>
+      <figcaption><span>VU—01 / Chromatone</span><strong data-plate-name>01 · Prism</strong></figcaption>
+    </figure>
+    <noscript><p>Enable JavaScript to tune the instrument and export your wallpaper.</p></noscript>
+    <div class="mixdesk">
+      <div class="instrument-mount"><signal-console></signal-console></div>
+      <section class="mixdesk-controls" aria-labelledby="exposure-head">
+        <p class="plate-label">Darkroom / Manual controls</p>
+        <h2 id="exposure-head">Make an exposure.</h2>
+        <label for="spread">Beam spread <output for="spread" data-value="spread">100%</output></label>
+        <input id="spread" data-param="spread" type="range" min="50" max="160" value="100">
+        <label for="exposure">Intensity <output for="exposure" data-value="exposure">100%</output></label>
+        <input id="exposure" data-param="exposure" type="range" min="35" max="155" value="100">
+        <div class="export-row"><button type="button" class="btn btn--primary" data-save disabled>Save wallpaper ↓</button><small>1920 × 1080 · PNG</small></div>
+        <span class="save-status" role="status" data-save-status></span>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/optics.js?v=6"></script>
+</body>
+</html>

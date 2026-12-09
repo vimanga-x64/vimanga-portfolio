@@ -1,0 +1,11 @@
+name = "vimanga-chat"
+main = "cloudflare/worker.mjs"
+compatibility_date = "2025-06-01"
+
+# Free plan: 100,000 requests/day. The API key is a secret, never a var:
+#   npx wrangler secret put GROQ_API_KEY
+[vars]
+GROQ_MODEL = "openai/gpt-oss-120b"
+
+# Add extra allowed browser origins (comma separated), e.g. a custom domain:
+# ALLOWED_ORIGINS = "https://vimanga.dev,https://www.vimanga.dev"

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('vu-v6-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
+    })();
+  </script>
+  <title>Portfolio Archive — Vimanga Umange</title>
+  <meta name="description" content="Explore earlier editions of Vimanga Umange’s portfolio, from the 2024 original to the editorial edition.">
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=44">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-prism" aria-hidden="true"></div>
+  <div class="ambient-halftone" aria-hidden="true"></div>
+
+  <header class="topbar" data-topbar>
+    <div class="wrap topbar__inner">
+      <a class="brand" href="./" aria-label="Return to current portfolio">
+        <span>Vimanga Umange</span>
+        <span class="brand__role">/ Archive</span>
+      </a>
+      <div class="topbar__actions">
+        <a class="cmd-btn" href="./">← Current portfolio</a>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme" title="Toggle light / dark theme">
+          <span class="theme-btn__icon" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" opacity=".92"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5" /></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.2A8.2 8.2 0 0 1 9.8 3.6a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.3 15.1a.7.7 0 0 0-.9-.9Z" /></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom:36px">
+      <div class="wrap">
+        <p class="section__eyebrow">Time machine / Earlier editions</p>
+        <h1 class="hero__headline" style="max-width:20ch">Portfolio archive.</h1>
+        <p class="hero__bio" style="margin-top:16px">
+          Earlier editions of this site — preserved as working snapshots from the original 3D workstation through the editorial edition.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:36px">
+      <div class="wrap">
+        <div class="archive-grid">
+          <a class="archive-card archive-card--latest" href="v5.html">
+            <div class="archive-card__media">
+              <img src="images/archive-v5.png" alt="Editorial portfolio cover" width="1061" height="962" loading="eager" decoding="async">
+            </div>
+            <div class="archive-card__body">
+              <span class="archive-card__ver">Most Recent Archive</span>
+              <h2>Editorial ↗</h2>
+              <p>Monumental SVG wordmark, interactive project card deck, pinned scroll story, and the 3D British telephone booth archive.</p>
+            </div>
+          </a>
+
+          <a class="archive-card" href="v4.html">
+            <div class="archive-card__media">
+              <img src="images/archive-v4.webp" alt="Sketchbook portfolio preview" width="1440" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="archive-card__body">
+              <span class="archive-card__ver">Archived Edition</span>
+              <h2>Sketchbook ↗</h2>
+              <p>Drifting color field, hand-drawn margin notes, and an interactive work search bar.</p>
+            </div>
+          </a>
+
+          <a class="archive-card" href="previous.html">
+            <div class="archive-card__media">
+              <img src="images/archive-v3.webp" alt="Signal Garden portfolio preview" width="1440" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="archive-card__body">
+              <span class="archive-card__ver">Archived Edition</span>
+              <h2>Signal Garden ↗</h2>
+              <p>Pastel skies, 3D hero scene, and floating project device mockups.</p>
+            </div>
+          </a>
+
+          <a class="archive-card" href="v2/">
+            <div class="archive-card__media">
+              <img src="images/archive-v2.png" alt="Studio portfolio preview" width="1440" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="archive-card__body">
+              <span class="archive-card__ver">Archived Edition</span>
+              <h2>Studio ↗</h2>
+              <p>Dark studio system, constructed geometric letterforms, and the creation-hand hero.</p>
+            </div>
+          </a>
+
+          <a class="archive-card" href="older-portfolio/">
+            <div class="archive-card__media">
+              <img src="images/archive-v1.png" alt="Original portfolio preview" width="1440" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="archive-card__body">
+              <span class="archive-card__ver">Archived Edition</span>
+              <h2>Original ↗</h2>
+              <p>Playfair display type, rotating roles, floating 3D hardware, and a macOS-style terminal.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>Vimanga Umange · Portfolio Archive</span>
+    </div>
+  </footer>
+
+  <script src="js/portfolio-v6.js?v=45" defer></script>
+</body>
+
+</html>

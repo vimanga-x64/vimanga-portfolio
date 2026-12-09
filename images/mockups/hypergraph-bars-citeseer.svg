@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 168" role="img" aria-label="CocitationCiteseer HGNN accuracy base 0.31 versus top-k 0.28">
+  <style>
+    .axis { stroke: currentColor; stroke-opacity: 0.18; stroke-width: 1; }
+    .bar-base { fill: currentColor; fill-opacity: 0.18; }
+    .bar-aug { fill: currentColor; fill-opacity: 0.55; }
+    .tick { fill: currentColor; fill-opacity: 0.45; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+    .val { fill: currentColor; fill-opacity: 0.78; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+    .delta { fill: currentColor; fill-opacity: 0.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+    .caption { fill: currentColor; fill-opacity: 0.4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+  </style>
+  <!-- same ymax=0.85 so short bars read as sparse/low; 0.31->h=38 y=94; 0.28->h=34.3 y=97.7 -->
+  <text class="caption" x="28" y="18">CocitationCiteseer · HGNN accuracy</text>
+  <text class="delta" x="340" y="18" text-anchor="end">−3.4 pp</text>
+  <line class="axis" x1="28" y1="132" x2="340" y2="132"/>
+  <rect class="bar-base" x="98" y="94" width="54" height="38" rx="2"/>
+  <rect class="bar-aug" x="208" y="97.7" width="54" height="34.3" rx="2"/>
+  <text class="val" x="125" y="88" text-anchor="middle">0.31</text>
+  <text class="val" x="235" y="91" text-anchor="middle">0.28</text>
+  <text class="tick" x="125" y="148" text-anchor="middle">Base</text>
+  <text class="tick" x="235" y="148" text-anchor="middle">Top-k</text>
+</svg>

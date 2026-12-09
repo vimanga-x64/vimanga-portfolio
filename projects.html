@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" class="projects-page">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0c">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vu-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      } catch (error) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        var projects = /projects\.html$/.test(location.pathname);
+        meta.setAttribute('content', projects
+          ? (theme === 'dark' ? '#07070c' : '#0a0a0c')
+          : (theme === 'dark' ? '#0b0b10' : '#ffffff'));
+      }
+    })();
+  </script>
+  <title>Projects — Vimanga Umange</title>
+  <meta name="description" content="Selected software engineering, applied AI, research, and product work by Vimanga Umange.">
+  <meta name="author" content="Vimanga Umange">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vimanga-x64.github.io/vimanga-portfolio/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects — Vimanga Umange">
+  <meta property="og:description" content="Software engineering, applied AI, research, and product work.">
+  <meta property="og:image" content="https://vimanga-x64.github.io/vimanga-portfolio/images/portfolio-social-card.webp">
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
+  <link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400..800&display=swap">
+  <link rel="stylesheet" href="css/v5.css?v=65">
+  <script>
+    (function (root) {
+      root.classList.add('js');
+      setTimeout(function () { if (!window.__v5) root.classList.add('v5-failed'); }, 8000);
+    })(document.documentElement);
+  </script>
+  <script src="js/page-transition.js?v=1"></script>
+</head>
+
+<body id="top" class="projects-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="page-surface" data-page-surface>
+    <header class="header" data-header>
+      <a class="logo" href="v5.html" aria-label="Vimanga Umange, return to Editorial home">vimanga<sup>™</sup></a>
+      <div class="header__right">
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+          aria-label="Switch to dark theme" title="Switch to dark theme" data-theme-toggle>
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__stars"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="theme-toggle__clouds"><i></i><i></i></span>
+            <span class="theme-toggle__thumb">
+              <i class="theme-toggle__crater theme-toggle__crater--a"></i>
+              <i class="theme-toggle__crater theme-toggle__crater--b"></i>
+              <i class="theme-toggle__crater theme-toggle__crater--c"></i>
+            </span>
+          </span>
+        </button>
+        <button class="dots" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"
+          data-menu-toggle>
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" data-menu
+      data-lenis-prevent>
+      <div class="menu__bg" aria-hidden="true"></div>
+      <a class="menu__logo" href="v5.html" tabindex="-1">vimanga<sup>™</sup></a>
+      <div class="menu__inner">
+        <nav class="menu__nav" aria-label="Primary navigation">
+          <a href="v5.html" tabindex="-1">Home</a>
+          <a class="is-current" href="projects.html" tabindex="-1">Work</a>
+          <a href="v5.html#profile" tabindex="-1">Profile</a>
+          <a href="v5.html#research" tabindex="-1">Research</a>
+          <a href="v5.html#experience" tabindex="-1">Who am I?</a>
+          <a href="v5.html#contact" tabindex="-1">Contact</a>
+        </nav>
+        <div class="menu__social">
+          <a href="mailto:vimangau@gmail.com" aria-label="Email Vimanga" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 6.2v.1"/><path d="M10 19v-6.2a2.8 2.8 0 0 1 5.6 0V19"/><path d="M10 12.5V19"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          </a>
+          <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer" aria-label="GitHub" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.3a12.3 12.3 0 0 0-6.2 0C6.4 1.6 5.3 1.9 5.3 1.9a4.7 4.7 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.8 8.9c0 5.1 3.1 6.3 6.1 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cursor" data-cursor-el aria-hidden="true"><span data-cursor-label></span></div>
+
+    <main id="main">
+      <section class="work work--archive" aria-labelledby="projects-title" data-work-section data-header-theme="dark">
+        <div class="shell">
+          <a class="projects-back" href="v5.html#work">← Back to the homepage</a>
+          <header class="work__head">
+            <h1 id="projects-title" class="work__title" data-split>
+              Selected work,<br>all in one place.
+            </h1>
+            <p class="work__sub" data-reveal>Products, research prototypes, intelligent interfaces, and operational tools—each built around a real constraint and a useful outcome.</p>
+          </header>
+
+          <div class="pgrid" data-project-grid>
+            <article class="pcard" data-bg-color="#d93829" data-project-card>
+              <div class="pcard__frame">
+                <a class="pcard__media" href="fittrack.html?edition=v5" data-cursor="Read case study">
+                  <img src="images/LandingPage-winhacks.webp" alt="FitTrack — AI wellness and recovery assistant landing page" width="1196" height="581" loading="eager" decoding="async">
+                  <span class="pcard__pill">Case study ↗</span>
+                </a>
+                <button class="pcard__expand" type="button" data-preview-open="fittrack" aria-label="Inspect full-page screenshots of FitTrack">Full page ⤢</button>
+              </div>
+              <footer class="pcard__foot">
+                <div class="pcard__brand"><span class="pcard__icon" style="--ic:#e03131">Ft</span><h2><a href="fittrack.html?edition=v5">FitTrack</a></h2></div>
+                <p class="pcard__cat">WinHacks Finalist · AI Wellness</p>
+              </footer>
+            </article>
+
+            <article class="pcard" data-bg-color="#1e62d0" data-project-card>
+              <div class="pcard__frame">
+                <a class="pcard__media" href="weatherwise.html?edition=v5" data-cursor="Read case study">
+                  <img src="images/Space_Apps_Screenshot.webp" alt="WeatherWise — interactive NASA Earth observation weather platform" width="1919" height="956" loading="eager" decoding="async">
+                  <span class="pcard__pill">Case study ↗</span>
+                </a>
+                <button class="pcard__expand" type="button" data-preview-open="weatherwise" aria-label="Inspect full-page screenshots of WeatherWise">Full page ⤢</button>
+              </div>
+              <footer class="pcard__foot">
+                <div class="pcard__brand"><span class="pcard__icon" style="--ic:#2563eb">Ww</span><h2><a href="weatherwise.html?edition=v5">WeatherWise</a></h2></div>
+                <p class="pcard__cat">NASA Space Apps · Earth Data</p>
+              </footer>
+            </article>
+
+            <article class="pcard" data-bg-color="#0b8f72" data-project-card>
+              <div class="pcard__frame">
+                <a class="pcard__media" href="https://github.com/vimanga-x64/ResearchProject-Prototype" target="_blank" rel="noopener noreferrer" data-cursor="View on GitHub">
+                  <img src="images/etutor-cover.jpg" alt="E-Tutor — adaptive AI mobile tutoring platform" width="1408" height="792" loading="lazy" decoding="async">
+                  <span class="pcard__pill">GitHub ↗</span>
+                </a>
+                <button class="pcard__expand" type="button" data-preview-open="etutor" aria-label="Inspect full-page screenshots of E-Tutor">Full screens ⤢</button>
+              </div>
+              <footer class="pcard__foot">
+                <div class="pcard__brand"><span class="pcard__icon" style="--ic:#0ca678">Et</span><h2><a href="https://github.com/vimanga-x64/ResearchProject-Prototype" target="_blank" rel="noopener noreferrer">E-Tutor</a></h2></div>
+                <p class="pcard__cat">Master’s Thesis · Hybrid POMDP</p>
+              </footer>
+            </article>
+
+            <article class="pcard" data-bg-color="#e06319" data-project-card>
+              <div class="pcard__frame">
+                <a class="pcard__media" href="https://github.com/vimanga-x64/Dhammapada_App" target="_blank" rel="noopener noreferrer" data-cursor="View on GitHub">
+                  <img src="images/dhammapada-cover.jpg" alt="Dhammapada — daily wisdom Flutter mobile application" width="1408" height="792" loading="lazy" decoding="async">
+                  <span class="pcard__pill">GitHub ↗</span>
+                </a>
+                <button class="pcard__expand" type="button" data-preview-open="dhammapada" aria-label="Inspect full-page screenshots of Dhammapada">Full screens ⤢</button>
+              </div>
+              <footer class="pcard__foot">
+                <div class="pcard__brand"><span class="pcard__icon" style="--ic:#f76707">Dh</span><h2><a href="https://github.com/vimanga-x64/Dhammapada_App" target="_blank" rel="noopener noreferrer">Dhammapada</a></h2></div>
+                <p class="pcard__cat">Flutter · Daily Reading</p>
+              </footer>
+            </article>
+
+            <article class="pcard" data-bg-color="#c92a82" data-project-card>
+              <div class="pcard__frame">
+                <a class="pcard__media" href="https://github.com/vimanga-x64/AI-Movie-Search" target="_blank" rel="noopener noreferrer" data-cursor="View on GitHub">
+                  <img src="images/movie-app.webp" alt="AI Movie Search — natural language movie discovery engine" width="1439" height="868" loading="lazy" decoding="async">
+                  <span class="pcard__pill">GitHub ↗</span>
+                </a>
+                <button class="pcard__expand" type="button" data-preview-open="movies" aria-label="Inspect full-page screenshot of AI Movie Search">Full page ⤢</button>
+              </div>
+              <footer class="pcard__foot">
+                <div class="pcard__brand"><span class="pcard__icon" style="--ic:#d6336c">Ai</span><h2><a href="https://github.com/vimanga-x64/AI-Movie-Search" target="_blank" rel="noopener noreferrer">AI Movie Search</a></h2></div>
+                <p class="pcard__cat">NLP · Semantic Discovery</p>
+              </footer>
+            </article>
+
+            <article class="pcard" data-bg-color="#6f8f12" data-project-card>
+              <div class="pcard__frame">
+                <a class="pcard__media" href="https://github.com/vimanga-x64/Free-Game-Scraper" target="_blank" rel="noopener noreferrer" data-cursor="View on GitHub">
+                  <img src="images/free-games.webp" alt="Free Game Finder — live aggregator across PC storefronts" width="1765" height="880" loading="lazy" decoding="async">
+                  <span class="pcard__pill">GitHub ↗</span>
+                </a>
+                <button class="pcard__expand" type="button" data-preview-open="games" aria-label="Inspect full-page screenshot of Free Game Scraper">Full page ⤢</button>
+              </div>
+              <footer class="pcard__foot">
+                <div class="pcard__brand"><span class="pcard__icon" style="--ic:#82c91e">Fg</span><h2><a href="https://github.com/vimanga-x64/Free-Game-Scraper" target="_blank" rel="noopener noreferrer">Free Game Scraper</a></h2></div>
+                <p class="pcard__cat">Python · Storefront APIs</p>
+              </footer>
+            </article>
+          </div>
+
+          <footer class="projects-footer">
+            <span>Designed &amp; engineered by Vimanga Umange · 2026</span>
+            <a href="v5.html#contact">Start a conversation ↗</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="pmodal" id="projectModal" aria-labelledby="pmodalTitle" data-lenis-prevent>
+    <div class="pmodal__bar">
+      <div class="pmodal__title">
+        <span class="pcard__icon" data-pmodal-icon>Ft</span>
+        <div>
+          <h2 id="pmodalTitle" data-pmodal-name>FitTrack</h2>
+          <small data-pmodal-sub>Full-page project screens</small>
+        </div>
+      </div>
+      <div class="pmodal__actions">
+        <a class="pill pill--accent pill--sm" href="fittrack.html?edition=v5" data-pmodal-link>
+          <span class="pill__bg" aria-hidden="true"></span>
+          <span class="pill__inner">
+            <span class="pill__icon-outer" aria-hidden="true">
+              <span class="pill__icon">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </span>
+            </span>
+            <span class="pill__text" data-roll>Open project</span>
+          </span>
+        </a>
+        <button class="pmodal__close" type="button" data-pmodal-close aria-label="Close preview">×</button>
+      </div>
+    </div>
+    <div class="pmodal__body" data-pmodal-body></div>
+  </dialog>
+
+  <script src="js/v5.js?v=33" defer></script>
+</body>
+
+</html>

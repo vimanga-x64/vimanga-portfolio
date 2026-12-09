@@ -8,12 +8,17 @@
   <meta name="description"
     content="FitTrack is an AI-powered wellness and recovery assistant. A deep-dive case study by Vimanga Umange.">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-EPL5BQGBMF');
+    window.addEventListener('load', function () {
+      var script = document.createElement('script');
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
+      script.async = true;
+      document.head.appendChild(script);
+    });
   </script>
   <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
@@ -24,12 +29,14 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"></noscript>
-  <link href="css/styles-fittrack.css?v=20260824a" rel="stylesheet">
+  <link href="css/styles-fittrack.css?v=20261208" rel="stylesheet">
   <link href="css/fittrack-showcase.css?v=7" rel="stylesheet">
   <link href="css/wop-feature-card.css?v=10" rel="stylesheet">
   <link href="css/case-tech-board.css?v=3" rel="stylesheet">
   <link href="css/case-art-props.css?v=3" rel="stylesheet">
   <link href="css/case-editorial-boards.css?v=1" rel="stylesheet">
+
+  <script src="js/page-transition.js?v=2"></script>
 
 </head>
 
@@ -68,9 +75,9 @@
     style="padding: 8rem 2.5rem; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--bg-dark); min-height: 100vh;">
     <div class="section-label reveal-el" style="justify-content: center; margin-bottom: 3rem;">Mindset</div>
     <div id="gogginsWrapper"
-      style="width: 100%; max-width: 1200px; transform: scale(0.5); transform-origin: center center; will-change: transform; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.3);">
-      <video id="gogginsVideo" src="videos/David_Goggins.mp4" poster="images/goggins-poster.jpg"
-          style="width: 100%; height: auto; display: block; filter: grayscale(100%); object-fit: cover;" muted
+      style="width: 100%; max-width: 1200px; transform: scale(0.5); transform-origin: center center; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.3);">
+      <video id="gogginsVideo" data-src="videos/David_Goggins.mp4?v=h264b" poster="images/goggins-poster.jpg"
+          style="width: 100%; height: auto; display: block; object-fit: cover;" muted
           loop playsinline preload="none"></video>
     </div>
   </div>
@@ -326,11 +333,11 @@
           </header>
           <div class="ft-collage ft-collage--pair">
             <figure class="ft-float ft-float--back">
-              <img src="images/Fitness_Dashbaord-Winhacks.jpg" alt="FitTrack fitness dashboard" loading="lazy">
+              <img src="images/Fitness_Dashbaord-Winhacks.webp" alt="FitTrack fitness dashboard" loading="lazy" decoding="async">
               <span class="ft-tag"><i class="ph ph-barbell"></i> Fitness</span>
             </figure>
             <figure class="ft-float ft-float--front">
-              <img src="images/Recovery-Dashboard_WInhacks.png" alt="FitTrack recovery dashboard" loading="lazy">
+              <img src="images/Recovery-Dashboard_WInhacks.webp" alt="FitTrack recovery dashboard" loading="lazy" decoding="async">
               <span class="ft-tag"><i class="ph ph-heartbeat"></i> Recovery</span>
             </figure>
           </div>
@@ -347,15 +354,15 @@
           </header>
           <div class="ft-collage ft-collage--cascade">
             <figure class="ft-float ft-float--tips">
-              <img src="images/AI_guided_recovery_tips_advice.png" alt="AI recovery insights" loading="lazy">
+              <img src="images/AI_guided_recovery_tips_advice.webp" alt="AI recovery insights" loading="lazy" decoding="async">
               <span class="ft-tag"><i class="ph ph-lightbulb"></i> Insights</span>
             </figure>
             <figure class="ft-float ft-float--energy">
-              <img src="images/EnergyGraphs-Nutrition-Stress_Levels.png" alt="Energy curve and stress load charts" loading="lazy">
+              <img src="images/EnergyGraphs-Nutrition-Stress_Levels.webp" alt="Energy curve and stress load charts" loading="lazy" decoding="async">
               <span class="ft-tag"><i class="ph ph-chart-line"></i> Energy</span>
             </figure>
             <figure class="ft-float ft-float--analysis">
-              <img src="images/DailyAnalysis-Winhacks.png" alt="AI daily analysis screen" loading="lazy">
+              <img src="images/DailyAnalysis-Winhacks.webp" alt="AI daily analysis screen" loading="lazy" decoding="async">
               <span class="ft-tag"><i class="ph ph-robot"></i> Analysis</span>
             </figure>
           </div>
@@ -642,7 +649,7 @@ pip install -r requirements.txt</pre>
 
   </main>
 
-  <script src="js/fittrack.js?v=20260824a" defer></script>
+  <script src="js/fittrack.js?v=20261208" defer></script>
   <script src="js/wop-feature-parallax.js?v=8" defer></script>
 </body>
 

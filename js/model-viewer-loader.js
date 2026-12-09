@@ -7,13 +7,14 @@
   const configureRuntime = () => {
     const ModelViewerElement = window.customElements?.get('model-viewer');
     if (!ModelViewerElement) return;
-    // The project laptop is large in the card. Full-resolution frames hitch the
-    // scroll into that section, so it renders at half scale. Smaller models stay sharp.
-    ModelViewerElement.minimumRenderScale = 0.5;
+    // Keep all 3D models at full crisp resolution by default; only legacy large
+    // multi-laptop cards render at half scale so scrolling stays smooth.
+    ModelViewerElement.minimumRenderScale = 1;
     models.forEach(model => {
       try {
         model.minimumRenderScale = model.classList.contains('project-laptop-model') ? 0.5 : 1;
       } catch (_) {}
+      applyPlayback(model);
     });
   };
 
@@ -67,6 +68,7 @@
     }, { threshold: 0.08, rootMargin: '80px 0px' });
     modelVisible.set(model, false);
     applyPlayback(model);
+    model.addEventListener('load', () => applyPlayback(model), { once: true });
     rotationObserver.observe(model);
   };
 

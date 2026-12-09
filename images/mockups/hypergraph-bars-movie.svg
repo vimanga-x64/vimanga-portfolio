@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 168" role="img" aria-label="Movie HGNN accuracy base 0.73 versus top-k 0.77">
+  <style>
+    .axis { stroke: currentColor; stroke-opacity: 0.18; stroke-width: 1; }
+    .bar-base { fill: currentColor; fill-opacity: 0.18; }
+    .bar-aug { fill: currentColor; fill-opacity: 0.72; }
+    .tick { fill: currentColor; fill-opacity: 0.45; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+    .val { fill: currentColor; fill-opacity: 0.78; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+    .delta { fill: currentColor; fill-opacity: 0.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+    .caption { fill: currentColor; fill-opacity: 0.4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; }
+  </style>
+  <!-- ymax=0.85, base=0.73 -> h=89.4 y=38.6; topk=0.77 -> h=94.3 y=33.7; plot 28..132 x, 28..132 y -->
+  <text class="caption" x="28" y="18">Movie · HGNN accuracy</text>
+  <text class="delta" x="340" y="18" text-anchor="end">+3.8 pp</text>
+  <line class="axis" x1="28" y1="132" x2="340" y2="132"/>
+  <rect class="bar-base" x="98" y="42.6" width="54" height="89.4" rx="2"/>
+  <rect class="bar-aug" x="208" y="37.7" width="54" height="94.3" rx="2"/>
+  <text class="val" x="125" y="36" text-anchor="middle">0.73</text>
+  <text class="val" x="235" y="31" text-anchor="middle">0.77</text>
+  <text class="tick" x="125" y="148" text-anchor="middle">Base</text>
+  <text class="tick" x="235" y="148" text-anchor="middle">Top-k</text>
+</svg>

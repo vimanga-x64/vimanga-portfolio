@@ -45,8 +45,6 @@
         window.requestAnimationFrame(() => {
           const windowH = window.innerHeight;
           statementSections.forEach(section => {
-            const sectionRect = section.getBoundingClientRect();
-            // Trigger area based on the actual paragraph, not the padded wrapper
             const bigText = section.querySelector('.big-text');
             if (!bigText) return;
 
@@ -69,15 +67,13 @@
             // Add a 1.25x multiplier to ensure it reaches 100% just before the element leaves the optimal reading zone
             progress = Math.max(0, Math.min(1, progress * 2.0)); // Aggressive multiplier so it finishes before pinning
 
-            const words = bigText.querySelectorAll('.reveal-word');
+            const words = bigText._words || (bigText._words = bigText.querySelectorAll('.reveal-word'));
             const activeCount = Math.floor(progress * words.length);
+            if (bigText._lit === activeCount) return;
+            bigText._lit = activeCount;
 
             words.forEach((word, index) => {
-              if (index < activeCount) {
-                word.classList.add('active');
-              } else {
-                word.classList.remove('active');
-              }
+              word.classList.toggle('active', index < activeCount);
             });
           });
           statementTicking = false;

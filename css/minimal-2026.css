@@ -3432,7 +3432,7 @@ section[id],
 
 .egg__archive a {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 8px;
   align-items: center;
   padding: 10px 6px;

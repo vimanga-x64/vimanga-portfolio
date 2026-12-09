@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="vimanga-chat-api" content="https://vimanga-chat.vimanga.workers.dev">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('vu-v6-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
+    })();
+  </script>
+  <title>E-Tutor — Vimanga Umange</title>
+  <meta name="description"
+    content="E-Tutor is my M.Sc. thesis prototype: a Flutter tutor whose policy jointly chooses what to teach, where to compute, and how rich the avatar can be.">
+  <meta name="author" content="Vimanga Umange">
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
+  <link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=44">
+  <link rel="stylesheet" href="css/editorial-pages.css?v=21">
+</head>
+
+<body id="top" class="page-case">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="read-progress" aria-hidden="true"><span class="read-progress__fill" data-read-progress></span></div>
+
+  <div class="beyond" data-footer-signoff aria-hidden="true">
+    <p>Beyond the footer</p>
+    <div class="beyond__window">
+      <h2 data-footer-message>You found the edge.</h2>
+    </div>
+    <small>Release to return ↑</small>
+  </div>
+
+  <div class="page-surface" data-page-surface>
+    <div class="ambient-halftone" aria-hidden="true"></div>
+
+    <header class="topbar" data-topbar>
+      <div class="wrap topbar__inner">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a class="topbar__back" href="./#work" aria-label="Back to work">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.5 3.5 6 8l4.5 4.5" />
+            </svg>
+            <span>Work</span>
+          </a>
+          <a class="brand" href="./" aria-label="Vimanga Umange home">
+            <span class="studio-mark" aria-hidden="true">vu.</span>
+            <span>Vimanga Umange</span>
+          </a>
+        </div>
+
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="./#work" class="is-current" aria-current="page">Work</a>
+          <a href="ai.html">AI</a>
+          <a href="about.html">About</a>
+          <a href="./#contact">Contact</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <button class="cmd-btn" type="button" data-ask-open aria-label="Ask Vimanga">
+            <span>Ask</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"
+            title="Toggle light / dark theme">
+            <span class="theme-btn__icon" aria-hidden="true">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" opacity=".92"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5" /></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.2A8.2 8.2 0 0 1 9.8 3.6a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.3 15.1a.7.7 0 0 0-.9-.9Z" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="essay-hero">
+        <div class="wrap">
+          <div class="case-open">
+            <div class="case-open__copy">
+              <div class="essay-meta">
+                <span>M.Sc. thesis · University of Windsor · 2026</span>
+                <span class="essay-meta__sep">·</span>
+                <span>8 min read</span>
+              </div>
+              <h1 class="essay-title">E-Tutor</h1>
+              <p class="essay-lede">
+                A phone tutor has to teach and survive the phone at the same time.
+                E-Tutor is the prototype behind my thesis: one learned policy that
+                chooses what to teach, where the computation runs, and how rich the avatar can be.
+              </p>
+              <ul class="case-figures">
+                <li><b>+3.6%</b><span>learning gain over a pedagogy-only tutor</span></li>
+                <li><b>−355 ms</b><span>average step latency, same comparison</span></li>
+                <li><b>98.8%</b><span>of steps answered inside 500 ms</span></li>
+                <li><b>10 / 10</b><span>pre-specified hypotheses confirmed</span></li>
+              </ul>
+              <p class="case-links">
+                <a href="papers/Thesis_Dissertation_14.pdf">Read the thesis</a>
+                <a href="https://github.com/vimanga-x64/ResearchProject-Prototype" target="_blank" rel="noopener noreferrer">View the source</a>
+              </p>
+            </div>
+            <figure class="case-phone">
+              <img src="images/ECATutor_Homescreen.webp" alt="ECA Tutor on a phone, teaching a number theory problem with a full-animation avatar" width="1076" height="2400" decoding="async" fetchpriority="high">
+              <figcaption>Number Theory · question mode</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="essay-section">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-section__eyebrow"><span>01</span> The constraint</div>
+            <h2>Rich teaching, cheap hardware</h2>
+            <div class="essay-prose">
+              <p>
+                Mobile intelligent tutoring systems want an avatar, speech, and a student model
+                that notices when someone is lost. A phone on a bus wants the opposite: a reply
+                inside about half a second, and a battery that lasts the ride. Students leave
+                the problem when the tutor cannot keep up.
+              </p>
+              <p>
+                The usual fix is a threshold. Drop to text when the battery is low. Cache what you can.
+                Send the heavy work to a server and hope the network holds. Those rules treat teaching
+                and resources as two systems that meet later. A tutor that always keeps the full 3D face
+                teaches well in principle and misses its latency budget on a weak device. A tutor that
+                always stays in text is quick, and it gives up the cues that hold attention.
+              </p>
+              <p>
+                The thesis asks whether those choices can be one decision, made on the same runtime
+                the student is holding.
+              </p>
+            </div>
+            <blockquote class="case-quote">
+              <p>Past 500 milliseconds, the pause itself becomes the lesson.</p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="essay-section">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-section__eyebrow"><span>02</span> The policy</div>
+            <h2>What to teach, where it runs, how it looks</h2>
+            <div class="essay-prose">
+              <p>
+                I formulated the session as a hybrid partially observable Markov decision process.
+                The state is split on purpose. One part is the learner: a Bayesian Knowledge Space Theory
+                estimate of mastery, cognitive load, and an affect reading. The other part is the device:
+                battery, CPU load, memory pressure, and the network. The agent never sees either perfectly.
+                It acts on a belief.
+              </p>
+              <p>
+                Every action is three choices at once. The teaching move can introduce a concept,
+                stay and practice, offer a scaffold, simplify, raise the difficulty, or call a break.
+                The work can stay on the phone, move to an edge node, or go to the cloud, at full or
+                reduced fidelity. The face can step down with the phone: full animation, a reduced
+                model, a 2D face, a still portrait, or text.
+              </p>
+              <p>
+                A modified Deep Q-Network learns that joint policy inside the Dart and Flutter process
+                the app already runs. The reward is explicit about the trade. It pays for learning gain,
+                penalizes latency once a step crosses 500 milliseconds, charges for energy, and checks
+                that the modality still fits the network in front of it. The weight between pedagogy
+                and efficiency can be fixed or left adaptive. In the final sweep, adaptive weighting
+                was the strongest setting.
+              </p>
+            </div>
+            <div class="case-triad">
+              <div>
+                <h3>Teach</h3>
+                <p>A new concept, more practice, a hint, an easier step, a harder one, or a break.</p>
+              </div>
+              <div>
+                <h3>Compute</h3>
+                <p>On the phone, at the edge, or in the cloud, at full fidelity or reduced.</p>
+              </div>
+              <div>
+                <h3>Face</h3>
+                <p>Full animation, a reduced model, a 2D face, a still portrait, or text.</p>
+              </div>
+            </div>
+          </div>
+          <div class="essay-col essay-col--wide">
+            <figure class="avatar-ladder">
+              <figcaption>
+                <span>The face, stepped down</span>
+                Same tutor. Less of it, as the phone runs out of room.
+              </figcaption>
+              <ol>
+                <li>
+                  <img src="images/ECATutor_Full3D_cropped.webp" alt="Full animation avatar" width="1280" height="1071" loading="lazy" decoding="async">
+                  <b>Full</b>
+                  <small>3D, full motion</small>
+                </li>
+                <li>
+                  <img src="images/ECATutor_Compressed3D_cropped.webp" alt="Reduced animation avatar at a lower frame rate" width="1266" height="1055" loading="lazy" decoding="async">
+                  <b>Reduced</b>
+                  <small>Lower detail, 30 fps</small>
+                </li>
+                <li>
+                  <img src="images/ECATutor_2DSprite1_cropped.webp" alt="2D animated avatar" width="1280" height="1091" loading="lazy" decoding="async">
+                  <b>Animated</b>
+                  <small>2D face</small>
+                </li>
+                <li>
+                  <img src="images/ECATutor_StaticImage1_cropped.webp" alt="Static portrait avatar" width="1280" height="841" loading="lazy" decoding="async">
+                  <b>Still</b>
+                  <small>A single portrait</small>
+                </li>
+                <li>
+                  <img src="images/ECATutor_TextOnly1_Cropped.webp" alt="Text-only tutor mode, with no avatar" width="1280" height="652" loading="lazy" decoding="async">
+                  <b>Text</b>
+                  <small>No face at all</small>
+                </li>
+              </ol>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="essay-section">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-section__eyebrow"><span>03</span> The app</div>
+            <h2>The controller lives in the tutor</h2>
+            <div class="essay-prose">
+              <p>
+                ECA Tutor is that runtime, not a slide deck wrapped around a Python notebook.
+                The Flutter app monitors the phone, keeps the knowledge graph, speaks when speech
+                is the right modality, and renders the avatar in a local WebView so a session can
+                continue without a round trip. Question mode, the research instrumentation, and the
+                policy share one codebase.
+              </p>
+              <p>
+                That mattered for the evaluation. The experiments are not a reimplementation in another
+                language. They call the same POMDP, the same network, the same knowledge graph, and the
+                same offloading rules the prototype uses. Three device classes and three network conditions
+                are crossed on purpose, so a policy trained for one phone and one connection can be asked
+                what it does on another.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="essay-section">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-section__eyebrow"><span>04</span> The result</div>
+            <h2>Faster, and still teaching</h2>
+            <div class="essay-prose">
+              <p>
+                The study is 337,500 episodes against four baselines: pedagogy-only, compute-only,
+                a hand-written heuristic, and a static weighted mix. The student model is synthetic.
+                Read the percentages as a ranking on that simulator, not as a classroom effect size.
+              </p>
+            </div>
+            <table class="case-table">
+              <thead>
+                <tr>
+                  <th scope="col">Against pedagogy-only</th>
+                  <th scope="col">Hybrid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Learning gain</td>
+                  <td>0.1517 vs 0.1464</td>
+                </tr>
+                <tr>
+                  <td>Step latency</td>
+                  <td>239.9 ms vs 594.7 ms</td>
+                </tr>
+                <tr>
+                  <td>Learning difference</td>
+                  <td>+3.6%, p = 0.0102</td>
+                </tr>
+                <tr>
+                  <td>Latency difference</td>
+                  <td>−354.8 ms</td>
+                </tr>
+                <tr>
+                  <td>Energy</td>
+                  <td>Cohen’s d = 1.041</td>
+                </tr>
+                <tr>
+                  <td>Steps under 500 ms</td>
+                  <td>98.8% of 6,622,919</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="essay-prose">
+              <p>
+                Pedagogy-only keeps the richest avatar and pays for it. Compute-only is the fastest
+                policy in the set, at 63.7 ms, and it has the weakest learning gain, 0.0934, because
+                it abandons the tutor’s face. The hybrid is the one that improves learning and latency
+                together. Curriculum adherence stayed at 100%. Under a slow 4G link the modality stayed
+                appropriate, and learning was retained. A policy moved to a new device and network
+                matched fine-tuned performance across 72 directed context pairs, without retraining first.
+              </p>
+              <p>
+                All ten hypotheses written before the run were confirmed. The flat result across the
+                pedagogy-efficiency weight was the surprise: once the reward was specified carefully,
+                the network had already absorbed the trade, and turning the knob barely moved learning gain.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="essay-section">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-section__eyebrow"><span>05</span> The paper</div>
+            <h2>Hybrid POMDP for mobile ITS</h2>
+            <div class="essay-prose">
+              <p>
+                The full argument is the thesis,
+                <a href="papers/Thesis_Dissertation_14.pdf">Hybrid POMDP for Mobile ITS with Co-optimized Pedagogical Effectiveness and Mobile Performance</a>.
+                I defended it on 28 August 2026. Dr. Xiaobu Yuan supervised the work.
+                The source for the prototype is on
+                <a href="https://github.com/vimanga-x64/ResearchProject-Prototype" target="_blank" rel="noopener noreferrer">GitHub</a>.
+              </p>
+              <p>
+                What I would not claim from the simulator is a guaranteed gain in a real class.
+                The learner is stochastic, the affect model is simplified, and a person can leave
+                a session for reasons no reward function named. The result is that a single policy
+                can carry both jobs, on the runtime a student would actually open.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer-frame">
+      <div class="wrap">
+        <div class="footer-tagline">
+          <span class="footer-tagline__meta">Made in Ontario, Canada</span>
+          <div class="garden" data-garden aria-hidden="true"></div>
+          <span class="footer-tagline__meta footer-tagline__meta--right"><time data-local-time>Eastern time</time> · <time data-central-time>Central time</time> · © <span data-year>2026</span></span>
+        </div>
+
+        <footer class="footer-slab">
+          <div class="footer-slab__main">
+            <nav class="footer-slab__links" aria-label="Social profiles and archive">
+              <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8.1 19H5.2v-9.3h2.9V19ZM6.65 8.45a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36ZM19 19h-2.9v-4.53c0-1.08-.02-2.47-1.5-2.47-1.51 0-1.74 1.18-1.74 2.4V19H10v-9.3h2.78v1.27h.04c.39-.73 1.33-1.5 2.74-1.5 2.93 0 3.44 1.93 3.44 4.44V19Z"/></svg>
+                <span>in/vimanga-umange</span>
+              </a>
+              <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                <span>github.com/vimanga-x64</span>
+              </a>
+              <a href="papers/Thesis_Dissertation_14.pdf">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5"/></svg>
+                <span>Thesis PDF</span>
+              </a>
+              <a href="#top" class="footer-slab__top">
+                <span aria-hidden="true">↑</span>
+                <span>Back to top</span>
+              </a>
+            </nav>
+
+            <div class="booth">
+              <p class="booth__note">Earlier versions <span aria-hidden="true">↓</span></p>
+              <a class="booth__trigger" href="archive.html" aria-label="Open the portfolio archive">
+                <model-viewer class="booth__model" src="models_for_hero/telephone_booth.glb?v=20260923"
+                  alt="A red British telephone booth" camera-orbit="28deg 78deg 108%" camera-target="auto 6.1m auto"
+                  field-of-view="27deg" exposure="1.05" environment-image="neutral" tone-mapping="neutral"
+                  shadow-intensity=".9" shadow-softness=".6" interpolation-decay="200"
+                  auto-rotate auto-rotate-delay="0" rotation-per-second="5deg"
+                  disable-zoom interaction-prompt="none" loading="lazy">
+                  <span class="booth__progress-hidden" slot="progress-bar" aria-hidden="true"></span>
+                </model-viewer>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-slab__rule" aria-hidden="true"></div>
+
+          <div class="footer-slab__foot">
+            <span>Designed &amp; engineered by Vimanga Umange</span>
+            <span>Tap the red telephone booth for archive</span>
+          </div>
+
+          <div class="footer-slab__fade" aria-hidden="true">
+            <div class="footer-slab__dither" data-footer-dither></div>
+            <div class="footer-slab__wordmark">Vimanga Umange</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <svg class="overscroll-arc" data-overscroll-arc viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L0 100 Q50 -100 100 100 L100 0 Z" />
+    </svg>
+  </div>
+
+  <aside class="ai-chat" id="askModal" role="dialog" aria-labelledby="askModalTitle" aria-hidden="true" hidden>
+    <button class="ai-chat__head" type="button" data-ask-close aria-label="Close chat with Vimanga">
+      <span class="ai-chat__title" id="askModalTitle">Chat with Vimanga <span class="ai-chat__arrow" aria-hidden="true">→</span></span>
+      <span class="ai-chat__bust" aria-hidden="true">
+        <span class="ai-chat__figure" data-chat-avatar>
+          <img src="images/vimanga-character-cutout.webp" width="768" height="1024" alt="" decoding="async" loading="lazy">
+          <span class="ai-chat__eye ai-chat__eye--left"><i></i></span>
+          <span class="ai-chat__eye ai-chat__eye--right"><i></i></span>
+        </span>
+      </span>
+    </button>
+    <div class="ai-chat__body">
+      <div class="ai-chat__log" data-ask-log aria-live="polite">
+        <div class="ai-chat__msg ai-chat__msg--bot">
+          Hey, I’m Vimanga. Well, an AI version, trained on my own answers. Ask me about my work, or say the word and I’ll show you around.
+        </div>
+      </div>
+      <form class="ai-chat__form" data-ask-form>
+        <label class="sr-only" for="askInput">Ask Vimanga a question</label>
+        <input id="askInput" type="text" placeholder="Show me around" autocomplete="off">
+        <button class="ai-chat__send" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11m0 0L5.5 9M10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="js/portfolio-v6.js?v=45" defer></script>
+  <script src="js/editorial-pages.js?v=1" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261208" defer></script>
+</body>
+
+</html>

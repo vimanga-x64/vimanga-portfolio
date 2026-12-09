@@ -43,7 +43,7 @@
     type="model/gltf-binary" crossorigin>
   <link rel="preload" href="assets/everything_bagel-loader.glb?v=20260923" as="fetch" type="model/gltf-binary"
     crossorigin>
-  <link rel="stylesheet" href="css/revision-2026.css?v=205">
+  <link rel="stylesheet" href="css/revision-2026.css?v=206">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -61,6 +61,7 @@
     heroPreload.fetchPriority = 'high';
     document.head.appendChild(heroPreload);
   </script>
+  <script src="js/page-transition.js?v=1"></script>
 </head>
 
 <body>
@@ -1108,11 +1109,20 @@
         <div class="portfolio-archive__content">
           <h2 id="portfolioArchiveTitle">Looking for a different site? Go back in time...</h2>
           <div class="portfolio-archive__versions">
+            <a class="archive-version archive-version--v4" href="v4.html">
+              <span class="archive-version__preview"><img src="images/archive-v4.webp" loading="lazy" decoding="async"
+                  alt="Homepage of the sketchbook portfolio, with a drifting colour field and hand-drawn notes"></span>
+              <span class="archive-version__meta">
+                <small>Sketchbook</small>
+                <strong>Vimanga Umange.</strong>
+                <span>A drifting colour field, hand-drawn doodles and a search bar for asking about my work.</span>
+              </span>
+            </a>
             <a class="archive-version archive-version--v1" href="older-portfolio/">
               <span class="archive-version__preview"><img src="images/archive-v1.png" loading="lazy" decoding="async"
                   alt="Homepage of Vimanga Umange's original portfolio, with Playfair display type and a 3D workstation"></span>
               <span class="archive-version__meta">
-                <small>v1 · Original</small>
+                <small>Original</small>
                 <strong>Vimanga Umange.</strong>
                 <span>Playfair headline, rotating titles, floating 3D hardware, and a macOS terminal.</span>
               </span>
@@ -1121,12 +1131,13 @@
               <span class="archive-version__preview"><img src="images/archive-v2.png" loading="lazy" decoding="async"
                   alt="Homepage of the studio portfolio, with constructed letterforms and a creation-hand hero"></span>
               <span class="archive-version__meta">
-                <small>v2 · Studio</small>
+                <small>Studio</small>
                 <strong>Vimanga Umange.</strong>
                 <span>Dark studio system, constructed letterforms, and the creation-hand hero.</span>
               </span>
             </a>
           </div>
+          <a class="archive-current" href="./">← Back to the current site</a>
         </div>
       </div>
     </div>

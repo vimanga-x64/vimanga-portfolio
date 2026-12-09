@@ -8,9 +8,16 @@
   const endpoint = form.action;
 
   const setSubmitLabel = text => {
-    const defaultLabel = submitLabel?.querySelector('[data-contact-submit-label-default]');
-    if (defaultLabel) defaultLabel.textContent = text;
-    else if (submitLabel) submitLabel.textContent = text;
+    if (!submitLabel) return;
+    if (submitLabel.hasAttribute('data-roll') && typeof window.__v5SetRollText === 'function') {
+      window.__v5SetRollText(submitLabel, text);
+    } else {
+      submitLabel.textContent = text;
+    }
+  };
+
+  const setSubmitIcon = icon => {
+    submit?.querySelectorAll('b').forEach(node => { node.textContent = icon; });
   };
 
   const setStatus = (message, state = '') => {
@@ -43,14 +50,14 @@
       form.classList.remove('is-sending');
       form.classList.add('is-sent');
       setSubmitLabel('Message sent');
-      submit.querySelector('b').textContent = '✓';
+      setSubmitIcon('✓');
       setStatus('Thanks — I’ll get back to you soon.', 'success');
 
       setTimeout(() => {
         form.classList.remove('is-sent');
         submit.disabled = false;
         setSubmitLabel('Send message');
-        submit.querySelector('b').textContent = '↗';
+        setSubmitIcon('↗');
       }, 3200);
     } catch (error) {
       console.error('Contact form submission failed:', error);

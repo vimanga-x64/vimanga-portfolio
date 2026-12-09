@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="vimanga-chat-api" content="https://vimanga-chat.vimanga.workers.dev">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('vu-v6-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
+    })();
+  </script>
+  <title>Applied AI &amp; Systems — Vimanga Umange</title>
+  <meta name="description"
+    content="Deep dive into Vimanga Umange's applied AI research and engineering: Hybrid POMDP edge-cloud mobile tutoring, hypergraph neural networks, low-resource NLP, and clinical ML.">
+  <meta name="author" content="Vimanga Umange">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
+  <link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=44">
+  <link rel="stylesheet" href="css/editorial-pages.css?v=21">
+</head>
+
+<body id="top" class="page-ai">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="read-progress" aria-hidden="true"><span class="read-progress__fill" data-read-progress></span></div>
+
+  <!-- Fixed under-layer revealed only by pulling past the real page bottom -->
+  <div class="beyond" data-footer-signoff aria-hidden="true">
+    <p>Beyond the footer</p>
+    <div class="beyond__window">
+      <h2 data-footer-message>You found the edge.</h2>
+    </div>
+    <small>Release to return ↑</small>
+  </div>
+
+  <div class="page-surface" data-page-surface>
+    <div class="ambient-halftone" aria-hidden="true"></div>
+
+    <!-- ============================================================ HEADER -->
+    <header class="topbar" data-topbar>
+      <div class="wrap topbar__inner">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a class="topbar__back" href="./" aria-label="Back to home">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.5 3.5 6 8l4.5 4.5" />
+            </svg>
+            <span>Back</span>
+          </a>
+          <a class="brand" href="./" aria-label="Vimanga Umange home">
+            <span class="studio-mark" aria-hidden="true">vu.</span>
+            <span>Vimanga Umange</span>
+          </a>
+        </div>
+
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="./#work">Work</a>
+          <a href="ai.html" class="is-current" aria-current="page">AI</a>
+          <a href="about.html">About</a>
+          <a href="./#contact">Contact</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <button class="cmd-btn" type="button" data-ask-open aria-label="Ask Vimanga">
+            <span>Ask</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme"
+            title="Toggle light / dark theme">
+            <span class="theme-btn__icon" aria-hidden="true">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" opacity=".92"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5" /></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.2A8.2 8.2 0 0 1 9.8 3.6a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.3 15.1a.7.7 0 0 0-.9-.9Z" /></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ======================================================= ESSAY HERO -->
+      <section class="essay-hero">
+        <div class="wrap">
+          <div class="essay-col">
+            <div class="essay-meta">
+              <span>Updated December 2026</span>
+              <span class="essay-meta__sep">·</span>
+              <span>6 min read</span>
+            </div>
+
+            <h1 class="essay-title">
+              Applied <em>AI.</em>
+            </h1>
+
+            <p class="essay-subtitle">
+              Hybrid POMDP, hypergraphs, and shipping under constraints.
+            </p>
+
+            <div class="spec-ledger" aria-label="Research and systems summary">
+              <div class="spec-cell">
+                <span class="spec-cell__k">
+                  <span class="spec-ico" aria-hidden="true" data-ico="papers"></span>
+                  Papers
+                </span>
+                <span class="spec-cell__v"><strong>4</strong> + 1 thesis (top 15%)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell__k">
+                  <span class="spec-ico" aria-hidden="true" data-ico="gain"></span>
+                  Gain
+                </span>
+                <span class="spec-cell__v"><strong>+44%</strong> learning gain</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell__k">
+                  <span class="spec-ico" aria-hidden="true" data-ico="clock"></span>
+                  SLO
+                </span>
+                <span class="spec-cell__v"><strong>98.68%</strong> under 500&nbsp;ms</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell__k">
+                  <span class="spec-ico" aria-hidden="true" data-ico="trade"></span>
+                  Trade
+                </span>
+                <span class="spec-cell__v">Depth vs. RTT &amp; battery</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell__k">
+                  <span class="spec-ico" aria-hidden="true" data-ico="stack"></span>
+                  Stack
+                </span>
+                <span class="spec-cell__v">PyTorch · FastAPI · Flutter</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell__k">
+                  <span class="spec-ico" aria-hidden="true" data-ico="warn"></span>
+                  Still hard
+                </span>
+                <span class="spec-cell__v">Cold starts &amp; silent drift</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= ESSAY BODY -->
+      <div class="essay-body">
+        <div class="wrap">
+          <div class="essay-col">
+
+            <div class="essay-prose">
+              <p class="essay-lede">
+                Most models look sharp in a notebook with warm caches and clean inputs.
+                I care about what happens after: on a phone with 18% battery, a bus with no
+                signal, or a clinic dataset that refuses to behave.
+              </p>
+              <p>
+                That instinct comes from three years keeping aerospace production systems
+                upright. For my M.Sc. at Windsor I took the same allergy to fragile
+                abstractions into reinforcement learning, <span class="buzz buzz--graph">hypergraphs<svg class="glyph glyph-nodes" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4.2" cy="13" r="1.45"/><circle cx="9" cy="4.4" r="1.45"/><circle cx="13.8" cy="13" r="1.45"/><path d="M4.2 13 9 4.4 13.8 13Z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></span>, and the messy work
+                of putting AI into real apps.
+              </p>
+            </div>
+
+            <!-- Interactive paper folders (Blake-style labeled sheets) -->
+            <div class="paper-folders" data-paper-folders aria-label="Research folders">
+              <a class="paper-folder paper-folder--thesis" href="papers/Thesis_Dissertation_13.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="paper-folder__back" aria-hidden="true"></span>
+                <span class="paper-folder__tab" aria-hidden="true"></span>
+                <span class="paper-folder__sheets" aria-hidden="true">
+                  <span class="paper-sheet" style="--tilt:-9deg; --lift:18px; --z:1">
+                    <em>dqn</em>
+                    <span class="paper-sheet__body">edge cloud tradeoff · avatar fidelity · battery aware routing</span>
+                  </span>
+                  <span class="paper-sheet" style="--tilt:7deg; --lift:12px; --z:2">
+                    <em>pomdp</em>
+                    <span class="paper-sheet__body">belief update · pedagogical action · on-device quantized policy</span>
+                  </span>
+                  <span class="paper-sheet paper-sheet--front" style="--tilt:-1.5deg; --lift:4px; --z:3">
+                    <em>thesis</em>
+                    <span class="paper-sheet__body">hybrid POMDP tutor · +44% gain · 98.68% under 500ms SLO</span>
+                  </span>
+                </span>
+                <span class="paper-folder__face">
+                  <span class="paper-folder__glyph" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M16 8v8l5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </span>
+                </span>
+              </a>
+
+              <a class="paper-folder paper-folder--graph" href="older-portfolio/papers/8720 Project_paper.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="paper-folder__back" aria-hidden="true"></span>
+                <span class="paper-folder__tab" aria-hidden="true"></span>
+                <span class="paper-folder__sheets" aria-hidden="true">
+                  <span class="paper-sheet" style="--tilt:-8deg; --lift:16px; --z:1">
+                    <em>motif</em>
+                    <span class="paper-sheet__body">dense clusters · bridge nodes · citation regimes</span>
+                  </span>
+                  <span class="paper-sheet" style="--tilt:6deg; --lift:10px; --z:2">
+                    <em>top-k</em>
+                    <span class="paper-sheet__body">subgraph augmentation · when densifying helps · when it hurts</span>
+                  </span>
+                  <span class="paper-sheet paper-sheet--front" style="--tilt:1deg; --lift:3px; --z:3">
+                    <em>hypergraph</em>
+                    <span class="paper-sheet__body">higher-order edges · movie profit +4% · sparse tradeoffs</span>
+                  </span>
+                </span>
+                <span class="paper-folder__face">
+                  <span class="paper-folder__glyph" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><circle cx="8" cy="10" r="2.4" fill="currentColor"/><circle cx="24" cy="8" r="2.4" fill="currentColor"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/><circle cx="22" cy="18" r="2.4" fill="currentColor"/><path d="M8 10h8M24 8l-6 10M16 22l6-4M10 12l10 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  </span>
+                </span>
+              </a>
+
+              <a class="paper-folder paper-folder--nlp" href="older-portfolio/papers/COMP8730_Evaluation-4.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="paper-folder__back" aria-hidden="true"></span>
+                <span class="paper-folder__tab" aria-hidden="true"></span>
+                <span class="paper-folder__sheets" aria-hidden="true">
+                  <span class="paper-sheet" style="--tilt:-7deg; --lift:17px; --z:1">
+                    <em>heart</em>
+                    <span class="paper-sheet__body">calibration first · logistic baseline · TabNet under tune</span>
+                  </span>
+                  <span class="paper-sheet" style="--tilt:8deg; --lift:11px; --z:2">
+                    <em>tabnet</em>
+                    <span class="paper-sheet__body">clinical indicators · reliability over headline AUC</span>
+                  </span>
+                  <span class="paper-sheet paper-sheet--front" style="--tilt:-2deg; --lift:4px; --z:3">
+                    <em>glossing</em>
+                    <span class="paper-sheet__body">character Transformer · low-resource morphemes · segmentation</span>
+                  </span>
+                </span>
+                <span class="paper-folder__face">
+                  <span class="paper-folder__glyph" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M7 8h18v16H7z" stroke="currentColor" stroke-width="1.6"/><path d="M11 13h10M11 17h8M11 21h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <!-- ========== TUTOR ========== -->
+            <section class="essay-block" id="thesis">
+              <h2>The tutor that has to fit in 500&nbsp;ms.</h2>
+              <div class="essay-prose">
+                <p>
+                  Mobile tutoring usually splits into two camps that never talk. One side
+                  optimizes pedagogy: which hint actually helps. The other side frets about
+                  <span class="buzz buzz--time">latency<svg class="glyph glyph-clock" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.25"/><g class="hand"><path d="M9 9.2 V5.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></g></svg></span>, battery, and flaky wireless. Put a cloud-heavy tutor on a real
+                  phone and those worlds collide. A perfect hint that arrives two seconds
+                  late still breaks focus.
+                </p>
+                <p>
+                  My thesis framed the whole loop as a
+                  <strong>Hybrid POMDP</strong> steered by a Deep Q-Network. Every turn, one
+                  policy picks three levers together: the teaching move, whether to run on
+                  device or in the cloud, and how fancy the avatar gets to look.
+                </p>
+              </div>
+
+              <!-- Latency scrubber: real iPhone 15 frame (MIT, html5-device-mockups) -->
+              <div class="live-demo" data-latency-demo>
+                <div class="lat-stage">
+                  <div class="phone-mock" aria-hidden="true" data-lat-phone>
+                    <div class="phone-mock__screen">
+                      <div class="phone-mock__status">
+                        <span>9:41</span>
+                        <span class="phone-mock__glyphs">
+                          <span class="phone-mock__signal" data-lat-bars><i></i><i></i><i></i><i></i></span>
+                          <svg class="phone-mock__wifi" viewBox="0 0 16 12" data-lat-wifi aria-hidden="true">
+                            <path d="M8 10.6a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3Z" fill="currentColor"/>
+                            <path d="M4.7 7.2a5 5 0 0 1 6.6 0M2.4 4.8a8 8 0 0 1 11.2 0" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                          </svg>
+                          <span class="phone-mock__batt" data-lat-batt><b></b></span>
+                        </span>
+                      </div>
+
+                      <div class="phone-mock__app">
+                        <header class="phone-mock__nav">
+                          <span>eTutor</span>
+                          <span class="phone-mock__rtt"><span data-lat-ms>26</span>&nbsp;ms</span>
+                        </header>
+
+                        <div class="phone-mock__chip" data-live-chip>
+                          <i></i>
+                          <span data-net-label>Campus Wi-Fi</span>
+                        </div>
+
+                        <div class="phone-mock__card">
+                          <p class="phone-mock__q">Solve for <em>x</em></p>
+                          <p class="phone-mock__eq">2x + 5 = 17</p>
+                        </div>
+
+                        <div class="phone-mock__bubble" data-lat-bubble>Worked example ready</div>
+
+                        <div class="phone-mock__dock">
+                          <button type="button" tabindex="-1">Hint</button>
+                          <button type="button" tabindex="-1" class="is-primary">Check</button>
+                        </div>
+                      </div>
+                    </div>
+                    <img class="phone-mock__frame" src="images/mockups/iphone15-black.svg" width="716" height="1476" alt="" decoding="async">
+                  </div>
+
+                  <div class="lat-readout">
+                    <p class="lat-readout__kicker">Turn latency</p>
+                    <div class="lat-readout__ms">
+                      <span data-turn-ms>180</span>
+                      <small>ms</small>
+                    </div>
+                    <div class="lat-badge" data-lat-verdict>
+                      <i aria-hidden="true"></i>
+                      <span>passes 500 ms SLO</span>
+                    </div>
+                    <p class="lat-readout__note" data-lat-note>Healthy Wi-Fi. The policy spends budget on a richer cloud hint and a full avatar.</p>
+                  </div>
+                </div>
+
+                <label class="scrub">
+                  <span class="scrub__label">Drag the network slower until the tutor breaks.</span>
+                  <input type="range" min="0" max="100" value="18" data-lat-range aria-label="Network difficulty">
+                  <span class="scrub__ends"><span>Fast Wi-Fi</span><span>Dead air</span></span>
+                </label>
+              </div>
+
+              <div class="essay-prose">
+                <p>
+                  Try the three real conditions below. Same policy, different phone reality.
+                </p>
+              </div>
+
+              <div class="scene-tabs" data-pomdp-demo>
+                <div class="scene-tabs__list" role="tablist" aria-label="Mobile tutoring scenarios">
+                  <button class="scene-tab" type="button" role="tab" aria-selected="true" data-pomdp-tab="lte">
+                    <span class="scene-tab__ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M4 18h2V10H4zm5 0h2V6H9zm5 0h2v-4h-2zm5 0h2V3h-2z" fill="currentColor" opacity=".35"/><path d="M4 18h2v-2H4z" fill="currentColor"/></svg>
+                    </span>
+                    Weak LTE
+                  </button>
+                  <button class="scene-tab" type="button" role="tab" aria-selected="false" data-pomdp-tab="wifi">
+                    <span class="scene-tab__ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M12 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/><path d="M8.5 14a6 6 0 0 1 7 0M5.5 11a10 10 0 0 1 13 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    Campus Wi-Fi
+                  </button>
+                  <button class="scene-tab" type="button" role="tab" aria-selected="false" data-pomdp-tab="offline">
+                    <span class="scene-tab__ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M3 3l18 18M8.5 14a6 6 0 0 1 2.2-1.5M15.4 12.6A6 6 0 0 1 15.5 14M5.5 11a10 10 0 0 1 4.1-2.3M18.2 9.4A10 10 0 0 1 18.5 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    Offline
+                  </button>
+                </div>
+
+                <div class="scene-panel">
+                  <div class="scene-stats" data-pomdp-context></div>
+                  <div class="scene-picks">
+                    <div class="scene-pick">
+                      <span class="scene-pick__k">Teach</span>
+                      <strong data-pomdp-pedagogy>Scaffolded Hint</strong>
+                      <span data-pomdp-pedagogy-sub></span>
+                    </div>
+                    <div class="scene-pick">
+                      <span class="scene-pick__k">Compute</span>
+                      <strong data-pomdp-compute>On-Device Quantized</strong>
+                      <span data-pomdp-compute-sub></span>
+                    </div>
+                    <div class="scene-pick">
+                      <span class="scene-pick__k">Avatar</span>
+                      <strong data-pomdp-avatar>Static Crisp 2D</strong>
+                      <span data-pomdp-avatar-sub></span>
+                    </div>
+                  </div>
+                  <div class="scene-meter">
+                    <div class="scene-meter__top">
+                      <span><strong data-pomdp-latency>142 ms</strong> turn</span>
+                      <span data-pomdp-gain>+38% expected gain</span>
+                    </div>
+                    <div class="demo-bar" aria-hidden="true">
+                      <div class="demo-bar__fill" data-pomdp-bar style="width:24%"></div>
+                      <div class="demo-bar__slo"></div>
+                    </div>
+                    <p class="scene-explain" data-pomdp-explain></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="essay-prose">
+                <p>
+                  The joint policy landed a <strong>+44% relative lift in normalized learning
+                  gain</strong> while keeping <strong>98.68%</strong> of steps under the
+                  500&nbsp;ms ceiling.
+                  <a href="papers/Thesis_Dissertation_13.pdf" target="_blank" rel="noopener noreferrer">Thesis PDF ↗</a>
+                </p>
+              </div>
+            </section>
+
+            <!-- ========== HYPERGRAPH ========== -->
+            <section class="essay-block" id="hypergraph">
+              <h2>When denser graphs help, and when they quietly hurt.</h2>
+              <div class="essay-prose">
+                <p>
+                  Ordinary graphs only wire pairs of nodes. Real systems rarely stay that
+                  tidy: a cast shares a film, authors co-write a paper, metabolites join a
+                  pathway. Hypergraph nets model those group edges directly.
+                </p>
+                <p>
+                  In <em>Top-k Densest Subgraph Augmentation for Hypergraph Neural Networks</em>
+                  we asked a blunt question: does amplifying dense motifs help
+                  generalization, or does it drown the <span class="buzz buzz--bridge">bridges<svg class="glyph glyph-bridge" viewBox="0 0 18 18" aria-hidden="true"><circle cx="3.4" cy="9" r="1.45"/><circle class="mid" cx="9" cy="9" r="1.45"/><circle cx="14.6" cy="9" r="1.45"/><path d="M4.9 9h2.6M10.5 9h2.6" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></span> that actually matter?
+                </p>
+              </div>
+
+              <div class="compare-grid" aria-label="Hypergraph densification tradeoffs">
+                <article class="compare-card">
+                  <p class="compare-card__tag">Movie-profit prediction</p>
+                  <figure class="compare-card__figure">
+                    <svg class="hg-fig" viewBox="0 0 360 128" role="img" aria-label="Three separate hyperedges labeled Cast, Genre, and Studio">
+                      <g class="ring" fill="none">
+                        <circle cx="64" cy="74" r="40"/>
+                        <circle cx="180" cy="74" r="40"/>
+                        <circle cx="296" cy="74" r="40"/>
+                      </g>
+                      <g class="link" fill="none">
+                        <path d="M64 54 83 68 75 92 53 92 45 68Z"/>
+                        <path d="M180 54 199 68 191 92 169 92 161 68Z"/>
+                        <path d="M296 54 315 68 307 92 285 92 277 68Z"/>
+                      </g>
+                      <g class="dot">
+                        <circle cx="64" cy="54" r="3.1"/><circle cx="83" cy="68" r="3.1"/><circle cx="75" cy="92" r="3.1"/><circle cx="53" cy="92" r="3.1"/><circle cx="45" cy="68" r="3.1"/>
+                        <circle cx="180" cy="54" r="3.1"/><circle cx="199" cy="68" r="3.1"/><circle cx="191" cy="92" r="3.1"/><circle cx="169" cy="92" r="3.1"/><circle cx="161" cy="68" r="3.1"/>
+                        <circle cx="296" cy="54" r="3.1"/><circle cx="315" cy="68" r="3.1"/><circle cx="307" cy="92" r="3.1"/><circle cx="285" cy="92" r="3.1"/><circle cx="277" cy="68" r="3.1"/>
+                      </g>
+                      <text x="64" y="18" text-anchor="middle">Cast</text>
+                      <text x="180" y="18" text-anchor="middle">Genre</text>
+                      <text x="296" y="18" text-anchor="middle">Studio</text>
+                    </svg>
+                    <div class="hg-meter" aria-label="HGNN accuracy rising from 0.73 to 0.77">
+                      <div class="hg-meter__head"><span>HGNN accuracy</span><strong>+3.8 pp</strong></div>
+                      <div class="hg-meter__row"><span>Base</span><span class="hg-meter__track"><i style="--w:73%"></i></span><b>0.73</b></div>
+                      <div class="hg-meter__row"><span>Top-k</span><span class="hg-meter__track"><i style="--w:77%"></i></span><b>0.77</b></div>
+                    </div>
+                  </figure>
+                  <h3>Dense groups helped</h3>
+                  <p>
+                    Studios, genres, and casts already act as real group edges.
+                    Amplifying those motifs raised HGNN accuracy from 0.73 to 0.77
+                    (<span class="compare-card__stat">+3.8 pp</span>).
+                  </p>
+                </article>
+                <article class="compare-card">
+                  <p class="compare-card__tag">Citation &amp; structural nets</p>
+                  <figure class="compare-card__figure">
+                    <svg class="hg-fig" viewBox="0 0 360 128" role="img" aria-label="Two communities joined by one bridge node">
+                      <g class="ring" fill="none">
+                        <circle cx="86" cy="74" r="42"/>
+                        <circle cx="274" cy="74" r="42"/>
+                      </g>
+                      <g class="link" fill="none">
+                        <path d="M86 52 108 68 100 96 72 96 64 68Z"/>
+                        <path d="M274 52 296 68 288 96 260 96 252 68Z"/>
+                      </g>
+                      <path class="link link--bridge" d="M128 74 H232" fill="none"/>
+                      <g class="dot">
+                        <circle cx="86" cy="52" r="3.1"/><circle cx="108" cy="68" r="3.1"/><circle cx="100" cy="96" r="3.1"/><circle cx="72" cy="96" r="3.1"/><circle cx="64" cy="68" r="3.1"/>
+                        <circle cx="274" cy="52" r="3.1"/><circle cx="296" cy="68" r="3.1"/><circle cx="288" cy="96" r="3.1"/><circle cx="260" cy="96" r="3.1"/><circle cx="252" cy="68" r="3.1"/>
+                      </g>
+                      <circle class="dot dot--bridge" cx="180" cy="74" r="4.2"/>
+                      <text x="86" y="18" text-anchor="middle">Community A</text>
+                      <text x="274" y="18" text-anchor="middle">Community B</text>
+                      <text x="180" y="112" text-anchor="middle">bridge</text>
+                    </svg>
+                    <div class="hg-meter" aria-label="HGNN accuracy falling from 0.31 to 0.28 on CocitationCiteseer">
+                      <div class="hg-meter__head"><span>Citeseer accuracy</span><strong>−3.4 pp</strong></div>
+                      <div class="hg-meter__row"><span>Base</span><span class="hg-meter__track"><i style="--w:31%"></i></span><b>0.31</b></div>
+                      <div class="hg-meter__row"><span>Top-k</span><span class="hg-meter__track"><i style="--w:28%"></i></span><b>0.28</b></div>
+                    </div>
+                  </figure>
+                  <h3>Sparse bridges got lost</h3>
+                  <p>
+                    On CocitationCiteseer the same densification drowned bridge
+                    structure classification needed: HGNN accuracy dropped from
+                    0.31 to 0.28 (<span class="compare-card__stat">−3.4 pp</span>).
+                  </p>
+                </article>
+              </div>
+
+              <div class="essay-prose">
+                <p>
+                  Reporting both regimes mattered more than cherry-picking a single table.
+                  <a href="older-portfolio/papers/8720 Project_paper.pdf" target="_blank" rel="noopener noreferrer">Hypergraph paper ↗</a>
+                </p>
+              </div>
+            </section>
+
+            <!-- ========== MORE PAPERS ========== -->
+            <section class="essay-block" id="papers">
+              <h2>Two more corners.</h2>
+              <div class="essay-prose">
+                <p>
+                  The rest of the graduate work sat at opposite ends of reliability: teaching
+                  Transformers to survive tiny linguistic datasets, and checking whether
+                  fancy tabular models beat a calibrated <span class="buzz buzz--rule">baseline<svg class="glyph glyph-rule" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13.2h12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path class="ticks" d="M5.2 13.2V8.6M9 13.2V6.4M12.8 13.2V9.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span> in healthcare.
+                </p>
+              </div>
+
+              <div class="paper-row-live">
+                <a class="paper-tile" href="older-portfolio/papers/COMP8730_Evaluation-4.pdf" target="_blank" rel="noopener noreferrer">
+                  <span class="paper-tile__art" aria-hidden="true">
+                    <img src="images/paper-previews/glossing.png" alt="" width="704" height="911" loading="lazy" decoding="async">
+                  </span>
+                  <span class="paper-tile__meta">NLP · 2026</span>
+                  <strong>Interlinear glossing</strong>
+                  <span>Character-level Transformer for low-resource morpheme glosses.</span>
+                </a>
+                <a class="paper-tile" href="older-portfolio/papers/COMP8740_FinalProject.pdf" target="_blank" rel="noopener noreferrer">
+                  <span class="paper-tile__art" aria-hidden="true">
+                    <img src="images/paper-previews/heart-ai.png" alt="" width="704" height="911" loading="lazy" decoding="async">
+                  </span>
+                  <span class="paper-tile__meta">Clinical ML · 2025</span>
+                  <strong>Heart-disease benchmarks</strong>
+                  <span>From logistic regression to TabNet, scored on calibration, not just AUC.</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- ========== SHIPPING ========== -->
+            <section class="essay-block" id="shipping">
+              <h2>How the research shows up in shipped software.</h2>
+              <div class="essay-prose">
+                <p>
+                  FitTrack, WeatherWise, eTutor: same four habits, borrowed from the factory
+                  years. Hover each one.
+                </p>
+              </div>
+
+              <div class="habit-row" data-habit-row>
+                <button class="habit" type="button" data-habit>
+                  <span class="habit__ico" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none"><rect x="5" y="5" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M9 14l3.2 3.2L19 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <strong>Rails</strong>
+                  <span>Clamp model output. Keep business logic testable.</span>
+                </button>
+                <button class="habit" type="button" data-habit>
+                  <span class="habit__ico" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M14 9v5.5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <strong>Latency</strong>
+                  <span>p95 on real devices. Degrade when the network stalls.</span>
+                </button>
+                <button class="habit" type="button" data-habit>
+                  <span class="habit__ico" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none"><path d="M7 19V9h4.5a3.2 3.2 0 0 1 0 6.4H7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.5 19l5-10 5 10M18.2 15.5h6.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <strong>Baseline</strong>
+                  <span>Beat a boring heuristic before paying for a heavier model.</span>
+                </button>
+                <button class="habit" type="button" data-habit>
+                  <span class="habit__ico" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3" fill="currentColor"/><path d="M14 5v2.5M14 20.5V23M5 14h2.5M20.5 14H23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <strong>Legible</strong>
+                  <span>Show confidence and an escape hatch. No magic boxes.</span>
+                </button>
+              </div>
+            </section>
+
+            <a class="next-essay" href="about.html">
+              <div>
+                <div class="next-essay__eyebrow">Keep reading</div>
+                <div class="next-essay__title">A bit about me.</div>
+                <div class="next-essay__sub">Wichita IT, Windsor research, matcha, and the long walks.</div>
+              </div>
+              <span class="next-essay__arrow" aria-hidden="true">→</span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================ FOOTER -->
+    <div class="footer-frame">
+      <div class="wrap">
+        <div class="footer-tagline">
+          <span class="footer-tagline__meta">Made in Ontario, Canada</span>
+          <div class="garden" data-garden aria-hidden="true"></div>
+          <span class="footer-tagline__meta footer-tagline__meta--right"><time data-local-time>Eastern time</time> · <time data-central-time>Central time</time> · © <span data-year>2026</span></span>
+        </div>
+
+        <footer class="footer-slab">
+          <div class="footer-slab__main">
+            <nav class="footer-slab__links" aria-label="Social profiles and archive">
+              <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8.1 19H5.2v-9.3h2.9V19ZM6.65 8.45a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36ZM19 19h-2.9v-4.53c0-1.08-.02-2.47-1.5-2.47-1.51 0-1.74 1.18-1.74 2.4V19H10v-9.3h2.78v1.27h.04c.39-.73 1.33-1.5 2.74-1.5 2.93 0 3.44 1.93 3.44 4.44V19Z"/></svg>
+                <span>in/vimanga-umange</span>
+              </a>
+              <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                <span>github.com/vimanga-x64</span>
+              </a>
+              <a href="https://medium.com/@vishudha98" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg>
+                <span>medium.com/@vishudha98</span>
+              </a>
+              <a href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M12 11v6m0 0-2.2-2.2M12 17l2.2-2.2"/></svg>
+                <span>Resume PDF</span>
+              </a>
+              <a href="#top" class="footer-slab__top">
+                <span aria-hidden="true">↑</span>
+                <span>Back to top</span>
+              </a>
+            </nav>
+
+            <div class="booth">
+              <p class="booth__note">Earlier versions <span aria-hidden="true">↓</span></p>
+              <a class="booth__trigger" href="archive.html" aria-label="Open the portfolio archive">
+                <model-viewer class="booth__model" src="models_for_hero/telephone_booth.glb?v=20260923"
+                  alt="A red British telephone booth" camera-orbit="28deg 78deg 108%" camera-target="auto 6.1m auto"
+                  field-of-view="27deg" exposure="1.05" environment-image="neutral" tone-mapping="neutral"
+                  shadow-intensity=".9" shadow-softness=".6" interpolation-decay="200"
+                  auto-rotate auto-rotate-delay="0" rotation-per-second="5deg"
+                  disable-zoom interaction-prompt="none" loading="lazy">
+                  <span class="booth__progress-hidden" slot="progress-bar" aria-hidden="true"></span>
+                </model-viewer>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-slab__rule" aria-hidden="true"></div>
+
+          <div class="footer-slab__foot">
+            <span>Designed &amp; engineered by Vimanga Umange</span>
+            <span>Tap the red telephone booth for archive</span>
+          </div>
+
+          <div class="footer-slab__fade" aria-hidden="true">
+            <div class="footer-slab__dither" data-footer-dither></div>
+            <div class="footer-slab__wordmark">Vimanga Umange</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <svg class="overscroll-arc" data-overscroll-arc viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L0 100 Q50 -100 100 100 L100 0 Z" />
+    </svg>
+  </div><!-- /page-surface -->
+
+  <!-- ================================== FLOATING AI CHAT (cyze.dev nod) -->
+  <aside class="ai-chat" id="askModal" role="dialog" aria-labelledby="askModalTitle" aria-hidden="true" hidden>
+    <button class="ai-chat__head" type="button" data-ask-close aria-label="Close chat with Vimanga">
+      <span class="ai-chat__title" id="askModalTitle">Chat with Vimanga <span class="ai-chat__arrow" aria-hidden="true">→</span></span>
+      <span class="ai-chat__bust" aria-hidden="true">
+        <span class="ai-chat__figure" data-chat-avatar>
+          <img src="images/vimanga-character-cutout.webp" width="768" height="1024" alt="" decoding="async" loading="lazy">
+          <span class="ai-chat__eye ai-chat__eye--left"><i></i></span>
+          <span class="ai-chat__eye ai-chat__eye--right"><i></i></span>
+        </span>
+      </span>
+    </button>
+
+    <div class="ai-chat__body">
+      <div class="ai-chat__log" data-ask-log aria-live="polite">
+        <div class="ai-chat__msg ai-chat__msg--bot">
+          Hey, I’m Vimanga. Well, an AI version, trained on my own answers. Ask me about my work, or say the word and I’ll show you around.
+        </div>
+      </div>
+
+      <form class="ai-chat__form" data-ask-form>
+        <label class="sr-only" for="askInput">Ask Vimanga a question</label>
+        <input id="askInput" type="text" placeholder="Show me around" autocomplete="off">
+        <button class="ai-chat__send" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11m0 0L5.5 9M10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="js/portfolio-v6.js?v=45" defer></script>
+  <script src="js/editorial-pages.js?v=5" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261208" defer></script>
+</body>
+
+</html>

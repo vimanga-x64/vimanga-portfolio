@@ -8,12 +8,17 @@
   <meta name="description"
     content="WeatherWise is a NASA Space Apps 2025 project. An interactive weather intelligence platform powered by NASA Earth observation data.">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-EPL5BQGBMF');
+    window.addEventListener('load', function () {
+      var script = document.createElement('script');
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
+      script.async = true;
+      document.head.appendChild(script);
+    });
   </script>
   <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
@@ -29,6 +34,7 @@
   <link href="css/case-tech-board.css?v=3" rel="stylesheet">
   <link href="css/case-art-props.css?v=3" rel="stylesheet">
   <link href="css/case-editorial-boards.css?v=1" rel="stylesheet">
+  <script src="js/page-transition.js?v=2"></script>
 </head>
 
 <body>
@@ -302,7 +308,7 @@
           </header>
           <div class="ww-collage ww-collage--forecast">
             <figure class="ww-sheet ww-sheet--forecast">
-              <img src="images/Nasa-Weathewise_Weather_Recommendation.jpg" alt="WeatherWise weather recommendations" loading="lazy">
+              <img src="images/Nasa-Weathewise_Weather_Recommendation.webp" alt="WeatherWise weather recommendations" loading="lazy" decoding="async">
               <span class="ww-chip ww-chip--ideal ww-chip--br"><i class="ph ph-check-circle"></i> Ideal</span>
             </figure>
           </div>
@@ -319,11 +325,11 @@
           </header>
           <div class="ww-collage ww-collage--deck">
             <figure class="ww-sheet ww-sheet--layers">
-              <img src="images/Nasa-Weathewise_Weather_Recommendation_with_ActiveLayers.jpg" alt="WeatherWise active satellite layers" loading="lazy">
+              <img src="images/Nasa-Weathewise_Weather_Recommendation_with_ActiveLayers.webp" alt="WeatherWise active satellite layers" loading="lazy" decoding="async">
               <span class="ww-chip ww-chip--bl"><i class="ph ph-stack"></i> Active Layers</span>
             </figure>
             <figure class="ww-sheet ww-sheet--activities">
-              <img src="images/Nasa-Weathewise_Activites.jpg" alt="WeatherWise activity selection" loading="lazy">
+              <img src="images/Nasa-Weathewise_Activites.webp" alt="WeatherWise activity selection" loading="lazy" decoding="async">
               <span class="ww-chip ww-chip--tr"><i class="ph ph-person-simple-hike"></i> Activities</span>
             </figure>
           </div>
@@ -643,7 +649,7 @@
 
   </main>
 
-  <script src="js/weatherwise.js?v=20260913e" defer></script>
+  <script src="js/weatherwise.js?v=20261208" defer></script>
   <script src="js/weatherwise-showcase.js?v=1" defer></script>
 </body>
 

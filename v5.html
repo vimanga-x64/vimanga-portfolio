@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vu-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      } catch (error) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        var projects = /projects\.html$/.test(location.pathname);
+        meta.setAttribute('content', projects
+          ? (theme === 'dark' ? '#07070c' : '#0a0a0c')
+          : (theme === 'dark' ? '#0b0b10' : '#ffffff'));
+      }
+    })();
+  </script>
+  <title>Vimanga Umange — MSc Computer Science</title>
+  <meta name="description"
+    content="Recent MSc Computer Science graduate in Windsor, Canada, with a background in IT and freelance app development.">
+  <meta name="author" content="Vimanga Umange">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://vimanga-x64.github.io/vimanga-portfolio/v5.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vimanga Umange — MSc Computer Science">
+  <meta property="og:description"
+    content="Thoughtful software for complicated problems. Selected products, research, and systems work.">
+  <meta property="og:image" content="https://vimanga-x64.github.io/vimanga-portfolio/images/portfolio-social-card.webp">
+  <meta property="og:url" content="https://vimanga-x64.github.io/vimanga-portfolio/v5.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Google tag loads after the page is up so it does not compete with first paint -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-EPL5BQGBMF');
+    window.addEventListener('load', function () {
+      var script = document.createElement('script');
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
+      script.async = true;
+      document.head.appendChild(script);
+    });
+  </script>
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
+  <link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400..800&family=Sacramento&display=swap">
+  <link rel="preload" as="image" href="images/LandingPage-winhacks.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/v5.css?v=74">
+  <script>
+    (function (root) {
+      root.classList.add('js');
+      setTimeout(function () { if (!window.__v5) root.classList.add('v5-failed'); }, 8000);
+    })(document.documentElement);
+  </script>
+  <script src="js/page-transition.js?v=1"></script>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================ OPENING -> HERO FLIP -->
+  <div class="hero-opening" data-hero-opening aria-hidden="true">
+    <div class="hero-opening__ground" data-opening-ground>
+      <div class="shell hero-opening__hud" data-opening-hud>
+        <span>VIMANGA UMANGE · PORTFOLIO ’26</span>
+        <span data-opening-count>00%</span>
+      </div>
+    </div>
+    <div class="hero-opening__pos" data-opening-pos>
+      <div class="hero-opening__scale" data-opening-scale>
+        <div class="hero-opening__veil" data-opening-veil style="--veil:0">
+          <div class="hero-opening__veil-in">
+            <svg class="wordmark-svg" viewBox="0 0 1320 420" role="img" aria-label="Vimanga Umange">
+              <g class="wordmark-svg__top">
+                <text x="0" y="192" textLength="1310" lengthAdjust="spacingAndGlyphs">VIMANGA</text>
+              </g>
+              <g class="wordmark-svg__bottom">
+                <text x="70" y="394" textLength="1180" lengthAdjust="spacingAndGlyphs">UMANGE</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Fixed under-layer revealed only by pulling past the real page bottom -->
+  <div class="footer__signoff" data-footer-signoff aria-hidden="true">
+    <p>Beyond the footer</p>
+    <div class="footer__message-window">
+      <h2 data-footer-message>You found the edge.</h2>
+    </div>
+    <small>Release to return ↑</small>
+  </div>
+
+  <div class="page-surface" data-page-surface>
+  <!-- ============================================================ HEADER -->
+  <header class="header" data-header>
+    <a class="logo" href="#top" aria-label="Vimanga Umange, back to the top">vimanga<sup>™</sup></a>
+    <div class="header__right">
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+        aria-label="Switch to dark theme" title="Switch to dark theme" data-theme-toggle>
+        <span class="theme-toggle__track" aria-hidden="true">
+          <span class="theme-toggle__stars"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="theme-toggle__clouds"><i></i><i></i></span>
+          <span class="theme-toggle__thumb">
+            <i class="theme-toggle__crater theme-toggle__crater--a"></i>
+            <i class="theme-toggle__crater theme-toggle__crater--b"></i>
+            <i class="theme-toggle__crater theme-toggle__crater--c"></i>
+          </span>
+        </span>
+      </button>
+      <button class="dots" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"
+        data-menu-toggle>
+        <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================== MENU -->
+  <div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" data-menu
+    data-lenis-prevent>
+    <div class="menu__bg" aria-hidden="true"></div>
+    <a class="menu__logo" href="#top" tabindex="-1">vimanga<sup>™</sup></a>
+    <div class="menu__inner">
+      <nav class="menu__nav" aria-label="Primary navigation">
+        <a class="is-current" href="#top" tabindex="-1">Home</a>
+        <a href="#work" tabindex="-1">Work</a>
+        <a href="#profile" tabindex="-1">Profile</a>
+        <a href="#research" tabindex="-1">Research</a>
+        <a href="#experience" tabindex="-1">Who am I?</a>
+        <a href="#contact" tabindex="-1">Contact</a>
+      </nav>
+      <div class="menu__social">
+        <a href="mailto:vimangau@gmail.com" aria-label="Email Vimanga" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 6.2v.1"/><path d="M10 19v-6.2a2.8 2.8 0 0 1 5.6 0V19"/><path d="M10 12.5V19"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </a>
+        <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer" aria-label="GitHub" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.5 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.3a12.3 12.3 0 0 0-6.2 0C6.4 1.6 5.3 1.9 5.3 1.9a4.7 4.7 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.8 8.9c0 5.1 3.1 6.3 6.1 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" data-cursor-el aria-hidden="true"><span data-cursor-label></span></div>
+
+  <main id="main">
+
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="home" aria-labelledby="hero-title" data-header-theme="light">
+      <div class="shell hero__shell">
+        <!-- Top architectural bar -->
+        <div class="hero__topbar" data-hero-chrome>
+          <div class="hero__identity">
+            <strong>Software engineer — Windsor, Canada</strong>
+            <span>Building intelligent software &amp; AI systems that ship</span>
+          </div>
+          <nav class="hero__topbar-nav" aria-label="Profiles">
+            <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer" data-cursor="GitHub ↗">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer" data-cursor="LinkedIn ↗">LinkedIn ↗</a>
+            <a href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF ↗">Résumé ↗</a>
+          </nav>
+        </div>
+
+        <!-- Monumental Wordmark Stage (target of the loader FLIP handoff) -->
+        <div class="hero__stage">
+          <h1 id="hero-title" class="sr-only">Vimanga Umange — Software Engineer &amp; Applied AI</h1>
+
+          <div class="hero__portrait" data-hero-portrait aria-hidden="true">
+            <div class="hero__portrait-tilt">
+              <img src="images/vimanga-character-cutout.png" width="768" height="1024" alt="" decoding="async">
+              <span class="portrait__eye portrait__eye--left"><i></i></span>
+              <span class="portrait__eye portrait__eye--right"><i></i></span>
+            </div>
+          </div>
+
+          <div class="hero__wordmark-wrap" data-hero-target>
+            <svg class="wordmark-svg" viewBox="0 0 1320 420" role="img" aria-label="Vimanga Umange">
+              <g class="wordmark-svg__top">
+                <text x="0" y="192" textLength="1310" lengthAdjust="spacingAndGlyphs">VIMANGA</text>
+              </g>
+              <g class="wordmark-svg__bottom">
+                <text x="70" y="394" textLength="1180" lengthAdjust="spacingAndGlyphs">UMANGE</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Hand-drawn margin notes -->
+          <svg class="hero-doodle hero-doodle--arrow" viewBox="0 0 140 120" aria-hidden="true">
+            <path pathLength="1" d="M12 108 C 30 96 34 74 52 58 S 88 38 118 28" />
+            <path pathLength="1" d="M118 28 c -9 -1 -17 -3 -24 -8" />
+            <path pathLength="1" d="M118 28 c -3 8 -8 15 -14 20" />
+          </svg>
+          <svg class="hero-doodle hero-doodle--spark" viewBox="0 0 90 80" aria-hidden="true">
+            <path pathLength="1" d="M40 8 C 38 22 34 28 20 31 C 34 34 38 40 40 54 C 42 40 46 34 60 31 C 46 28 42 22 40 8 Z" />
+            <path pathLength="1" d="M68 56 c -2 7 -5 10 -12 11 c 7 2 10 5 12 12 c 2 -7 5 -10 12 -11 c -7 -2 -10 -5 -12 -12 Z" />
+          </svg>
+          <svg class="hero-doodle hero-doodle--aster" viewBox="0 0 52 52" aria-hidden="true">
+            <path pathLength="1" d="M28 5 C 28 15 27 26 24 47" />
+            <path pathLength="1" d="M6 14 C 15 19 26 23 46 27" />
+            <path pathLength="1" d="M9 44 C 17 38 27 28 39 15" />
+          </svg>
+        </div>
+
+        <!-- Bottom architectural rule + intro bar -->
+        <div class="hero__intro" data-hero-intro>
+          <div class="hero__tool-stack" data-tool-stack aria-label="A rotating selection of tools I use">
+            <span class="sr-only">Full stack: React, TypeScript, Python, PyTorch, JavaScript, Node.js, FastAPI, Flask, OpenAI, TensorFlow, Hugging Face, PostgreSQL, MongoDB, Firebase, Docker, Google Cloud, Git, GitHub Pages, Vercel, Render, Tailwind CSS, Three.js, Vite, Java, C++, C#, Flutter, .NET, REST APIs, and SQL.</span>
+            <div class="hero__tool-slots">
+              <span class="hero__tool-slot" data-tool-slot>
+                <span class="hero__tool-value"><img data-tool-icon src="logos/react_light.svg" alt=""><strong data-tool-name>React</strong></span>
+              </span>
+              <span class="hero__tool-slot" data-tool-slot>
+                <span class="hero__tool-value"><img data-tool-icon src="logos/typescript.svg" alt=""><strong data-tool-name>TypeScript</strong></span>
+              </span>
+              <span class="hero__tool-slot" data-tool-slot>
+                <span class="hero__tool-value"><img data-tool-icon src="logos/python.svg" alt=""><strong data-tool-name>Python</strong></span>
+              </span>
+              <span class="hero__tool-slot" data-tool-slot>
+                <span class="hero__tool-value"><img data-tool-icon src="logos/pytorch.svg" alt=""><strong data-tool-name>PyTorch</strong></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero__cta">
+            <a class="pill pill--accent" href="#work" data-magnetic>
+              <span class="pill__bg" aria-hidden="true"></span>
+              <span class="pill__inner">
+                <span class="pill__icon-outer" aria-hidden="true">
+                  <span class="pill__icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3Z" /></svg>
+                  </span>
+                </span>
+                <span class="pill__text" data-roll>Explore selected work</span>
+              </span>
+            </a>
+            <a class="pill pill--ink" href="#contact" data-magnetic>
+              <span class="pill__bg" aria-hidden="true"></span>
+              <span class="pill__inner">
+                <span class="pill__icon-outer" aria-hidden="true">
+                  <span class="pill__icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z" /><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></svg>
+                  </span>
+                </span>
+                <span class="pill__text" data-roll>Start a conversation</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================== PINNED SCROLL STORY ("What in the world wide web…") -->
+    <section class="story" id="about" aria-labelledby="story-title" data-story data-header-theme="light">
+      <div class="story__sticky" data-story-sticky>
+        <div class="shell story__stage">
+          <h2 id="story-title" class="story__title" data-story-h1>
+            What turns complex research<br>into useful software?
+          </h2>
+
+          <div class="story__cards" data-story-cards>
+            <!-- 1. Green WhatsApp bubble -->
+            <div class="scard scard--whatsapp" data-story-card="0">
+              <p>Research can prove an idea works. Engineering makes it dependable.</p>
+              <span class="scard__time">8:21 <svg viewBox="0 0 18 11" aria-hidden="true"><path d="M1 5.5 4.5 9 12 1.5M6.5 5.5 10 9l7-7.5" fill="none" stroke="#3497f9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+
+            <!-- 2. Claude-style AI chat card with live Thinking -> reply -->
+            <div class="scard scard--claude" data-story-card="1">
+              <div class="claude__prompt">Why not let AI generate the whole system?</div>
+              <div class="claude__row">
+                <span class="claude__spark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" stroke="#d97757" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="claude__thinking" data-claude-thinking>Thinking…</span>
+              </div>
+              <p class="claude__reply" data-claude-reply>Someone still has to understand, test, and maintain it.</p>
+              <div class="claude__bar" data-claude-bar aria-hidden="true">
+                <span>⧉</span><span>👍</span><span>👎</span><span>↻</span><small>Just now</small>
+              </div>
+            </div>
+
+            <!-- 3. Google Slides / onboarding doc window with yellow canvas & big white arrow -->
+            <div class="scard scard--docs" data-story-card="2">
+              <div class="docs__chrome" aria-hidden="true">
+                <span class="docs__icon"></span>
+                <span class="docs__name">Architecture_v14_FINAL.deck</span>
+                <span class="docs__pill">Share</span>
+              </div>
+              <div class="docs__toolbar" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="docs__canvas">
+                <svg class="docs__arrow" viewBox="0 0 120 120" aria-hidden="true">
+                  <path d="M18 102 102 18M42 18h60v60" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+                <p>Research asks whether an idea works. Production asks how it behaves under real constraints.</p>
+                <p>Latency, security, data, maintenance, and the people relying on it all shape the final system.</p>
+              </div>
+            </div>
+
+            <!-- 4. Tilted yellow sticky note -->
+            <div class="scard scard--note" data-story-card="3">
+              <p>A system is only successful when people can understand it, trust it, and use it.</p>
+              <p>That part matters.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rising purple dome overlay ("That's where I come in") -->
+        <div class="story__cover" data-story-cover aria-hidden="false">
+          <svg class="story__arc story__arc--top" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 190 Q720 -160 1440 190 L1440 260 L0 260 Z" />
+          </svg>
+          <div class="story__cover-inner">
+            <h2 class="story__comein" data-story-h2>That’s where I work best</h2>
+            <div class="story__pitch" data-story-pitch>
+              <p>I started in production IT — users, networks, identity, servers, the operational data organizations rely on every day. It taught me that software isn’t finished when it runs; it’s finished when people can trust it.</p>
+              <p>Graduate research in AI added the other lens: frame precise questions, test ideas rigorously, and measure whether the system actually improves the outcome.</p>
+              <p>Now I work between those worlds — research discipline, operational judgment, and software that’s useful beyond the demo.</p>
+            </div>
+            <div class="story__signature" data-story-signature aria-label="Signed by Vimanga Umange">
+              <model-viewer class="story__signature-pen" src="assets/luxury_pen.glb"
+                alt="A luxury fountain pen" camera-orbit="31deg 70deg 48%" camera-target="auto auto auto"
+                field-of-view="22deg" min-field-of-view="12deg" exposure="1.05"
+                environment-image="neutral" tone-mapping="neutral"
+                shadow-intensity="1" shadow-softness=".8" interaction-prompt="none" loading="lazy">
+                <span class="story__signature-progress" slot="progress-bar" aria-hidden="true"></span>
+              </model-viewer>
+              <span>Vimanga Umange</span>
+            </div>
+          </div>
+          <svg class="story__arc story__arc--bottom" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L1440 0 L1440 10 Q720 350 0 10 Z" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= WORK -->
+    <section class="work work--home" id="work" aria-labelledby="work-title" data-work-section data-header-theme="dark">
+      <div class="shell">
+        <header class="work__head">
+          <h2 id="work-title" class="work__title" data-split>
+            Selected work,<br>built to be used.
+          </h2>
+          <p class="work__sub" data-reveal>Case studies, research prototypes, and open-source tools — each one started from a real constraint and ended as a working product.</p>
+        </header>
+
+        <div class="deck" data-deck data-reveal>
+          <button class="deck__nav deck__nav--prev" type="button" data-deck-prev aria-label="Previous project">‹</button>
+
+          <div class="deck__stage" data-deck-stage>
+            <a class="deck__card is-center" href="fittrack.html?edition=v5" data-deck-card data-key="fittrack" data-icon="Ft"
+              data-name="FitTrack" data-cat="WinHacks Finalist · AI Wellness" data-visit="Read case study ↗"
+              aria-label="FitTrack — open the case study">
+              <img src="images/LandingPage-winhacks.webp" alt="FitTrack — AI wellness and recovery assistant" width="1196"
+                height="581" loading="eager" decoding="async">
+            </a>
+            <a class="deck__card is-r1" href="weatherwise.html?edition=v5" data-deck-card data-key="weatherwise" data-icon="Ww"
+              data-name="WeatherWise" data-cat="NASA Space Apps · Earth Data" data-visit="Read case study ↗"
+              aria-label="WeatherWise — open the case study">
+              <img src="images/Space_Apps_Screenshot.webp" alt="WeatherWise — NASA Earth observation weather platform"
+                width="1919" height="956" loading="eager" decoding="async">
+            </a>
+            <a class="deck__card is-r2" href="https://github.com/vimanga-x64/ResearchProject-Prototype" target="_blank"
+              rel="noopener noreferrer" data-deck-card data-key="etutor" data-icon="Et" data-name="E-Tutor"
+              data-cat="Master’s Thesis · Hybrid POMDP" data-visit="View on GitHub ↗" aria-label="E-Tutor — view on GitHub">
+              <img src="images/etutor-cover.jpg" alt="E-Tutor — adaptive AI mobile tutoring platform" width="1408"
+                height="792" loading="lazy" decoding="async">
+            </a>
+            <a class="deck__card is-r3" href="https://github.com/vimanga-x64/Dhammapada_App" target="_blank"
+              rel="noopener noreferrer" data-deck-card data-key="dhammapada" data-icon="Dh" data-name="Dhammapada"
+              data-cat="Flutter · Daily Reading" data-visit="View on GitHub ↗" aria-label="Dhammapada — view on GitHub">
+              <img src="images/dhammapada-cover.jpg" alt="Dhammapada — daily wisdom Flutter mobile application" width="1408"
+                height="792" loading="lazy" decoding="async">
+            </a>
+            <a class="deck__card is-l2" href="https://github.com/vimanga-x64/AI-Movie-Search" target="_blank"
+              rel="noopener noreferrer" data-deck-card data-key="movies" data-icon="Ai" data-name="AI Movie Search"
+              data-cat="NLP · Semantic Discovery" data-visit="View on GitHub ↗" aria-label="AI Movie Search — view on GitHub">
+              <img src="images/movie-app.webp" alt="AI Movie Search — natural language movie discovery engine" width="1439"
+                height="868" loading="lazy" decoding="async">
+            </a>
+            <a class="deck__card is-l3" href="https://github.com/vimanga-x64/Free-Game-Scraper" target="_blank"
+              rel="noopener noreferrer" data-deck-card data-key="games" data-icon="Fg" data-name="Free Game Scraper"
+              data-cat="Python · Storefront APIs" data-visit="View on GitHub ↗" aria-label="Free Game Scraper — view on GitHub">
+              <img src="images/free-games.webp" alt="Free Game Finder — live aggregator across PC storefronts" width="1765"
+                height="880" loading="lazy" decoding="async">
+            </a>
+          </div>
+
+          <button class="deck__nav deck__nav--next" type="button" data-deck-next aria-label="Next project">›</button>
+        </div>
+
+        <div class="deck__caption" data-deck-caption>
+          <div class="deck__meta">
+            <span class="pcard__icon" data-deck-icon style="--ic:#e03131">Ft</span>
+            <p class="deck__titles" aria-live="polite">
+              <strong data-deck-name>FitTrack</strong>
+              <span data-deck-cat>WinHacks Finalist · AI Wellness</span>
+            </p>
+          </div>
+          <div class="deck__actions">
+            <a class="pill pill--accent pill--sm" data-deck-visit href="fittrack.html?edition=v5" data-cursor="Open ↗"><span
+                data-roll>Read case study ↗</span></a>
+            <button class="pill pill--ink pill--sm" type="button" data-deck-screens data-preview-open="fittrack"
+              data-cursor="Inspect"><span data-roll>Full screens ⤢</span></button>
+          </div>
+          <div class="deck__dots" data-deck-dots aria-label="Projects"></div>
+        </div>
+
+        <p class="deck__archive"><a href="projects.html">See everything in the full archive ↗</a></p>
+      </div>
+    </section>
+
+    <!-- ======================================= PROFILE + EVIDENCE BENTO -->
+    <section class="simple" id="profile" aria-labelledby="stack-title" data-header-theme="light">
+      <div class="shell">
+        <div class="cweet__head" data-reveal>
+          <h2 id="stack-title" class="cweet__title">Built for the<br>whole stack.</h2>
+          <p class="cweet__sub">Researchers love the rigor. Designers love the polish. Engineers love the clean APIs. Ops teams love the zero-downtime rollouts.<br><br>And users love the final result.</p>
+        </div>
+
+        <div class="bento" data-bento>
+          <article class="bento__card bento__card--photo">
+            <img src="images/Profile_Pic.webp" alt="Vimanga Umange" loading="lazy">
+            <div class="bento__caption">
+              <strong>Vimanga Umange</strong>
+              <span>Windsor, ON · M.Sc. CS (AI)</span>
+            </div>
+          </article>
+
+          <article class="bento__card bento__card--quote">
+            <span class="bento__qmark" aria-hidden="true">“</span>
+            <p><strong>44% relative improvement in normalized learning gain</strong> with a Deep Q-Network controller that jointly chooses pedagogy, compute placement, and avatar fidelity—while keeping <strong>98.68% of steps under 500&nbsp;ms.</strong></p>
+            <footer>
+              <strong>Master’s Thesis</strong>
+              <span>University of Windsor · 2026</span>
+            </footer>
+          </article>
+
+          <article class="bento__card bento__card--feature">
+            <img src="images/Matcha.webp" alt="Matcha fuel" loading="lazy">
+            <div class="bento__badge">
+              <strong>Daily driver</strong>
+            </div>
+          </article>
+
+          <article class="bento__card bento__card--stat bento__card--mint">
+            <b>100+</b>
+            <p>Computer Networks students supported across labs, packet analysis &amp; office hours.</p>
+            <small>Graduate Assistant · UWindsor</small>
+          </article>
+
+          <article class="bento__card bento__card--stat bento__card--dark">
+            <b>40%</b>
+            <p>reduction in scrap parts after building a Python inventory workflow &amp; zero-downtime domain migration.</p>
+            <small>IT Specialist · Etezazi Industries</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= RESEARCH -->
+    <section class="research" id="research" aria-labelledby="research-title" data-header-theme="light">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal><b>(04)</b> Research &amp; publications</p>
+          <h2 id="research-title" class="display" data-split>Research worth <em>building on.</em></h2>
+          <p class="section-head__sub" data-reveal style="--d:2">Four papers across adaptive learning, hypergraph neural
+            networks, low-resource NLP and clinical machine learning.</p>
+        </header>
+
+        <ol class="papers">
+          <li data-reveal>
+            <a class="paper" href="older-portfolio/papers/8720 Project_paper.pdf" target="_blank"
+              rel="noopener noreferrer" data-cursor="Read PDF">
+              <span class="paper__n">01</span>
+              <span class="paper__main">
+                <small>Graph learning · 2026</small>
+                <h3>Top-k Densest Subgraph Augmentation for Hypergraph Neural Networks</h3>
+                <p>Density-based augmentation can strengthen natural clusters, but may erase useful sparse signals.
+                  Gains of up to 4% on movie-profit prediction and very different outcomes on benchmark networks.</p>
+                <span class="paper__who">Izmailov, Gowthaman, Shirodkar &amp; Umange</span>
+              </span>
+              <span class="paper__arrow" aria-hidden="true">↗</span>
+              <img class="paper__peek" src="images/paper-previews/hypergraph.png" alt="" width="704" height="911"
+                loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="paper" href="older-portfolio/papers/COMP8730_Evaluation-4.pdf" target="_blank"
+              rel="noopener noreferrer" data-cursor="Read PDF">
+              <span class="paper__n">02</span>
+              <span class="paper__main">
+                <small>Natural language processing · 2026</small>
+                <h3>Transformer-Based Automated Interlinear Glossing for Low-Resource Languages</h3>
+                <p>A character-level Transformer combining unsupervised morpheme segmentation, relative positional
+                  encoding and translation cues.</p>
+                <span class="paper__who">Kaceli &amp; Umange</span>
+              </span>
+              <span class="paper__arrow" aria-hidden="true">↗</span>
+              <img class="paper__peek" src="images/paper-previews/glossing.png" alt="" width="704" height="911"
+                loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="paper" href="papers/Thesis_Dissertation_13.pdf" target="_blank" rel="noopener noreferrer"
+              data-cursor="Read PDF">
+              <span class="paper__n">03</span>
+              <span class="paper__main">
+                <small>Adaptive learning · Master’s thesis</small>
+                <h3>Hybrid POMDP for Mobile Intelligent Tutoring Systems</h3>
+                <p>A Deep Q-Network controller jointly selects pedagogical actions, compute placement and avatar
+                  fidelity. 44% relative improvement in normalized learning gain; 98.68% of steps under 500 ms.</p>
+                <span class="paper__who">Umange</span>
+              </span>
+              <span class="paper__arrow" aria-hidden="true">↗</span>
+              <img class="paper__peek" src="images/paper-previews/thesis.png" alt="" width="704" height="911"
+                loading="lazy" decoding="async">
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="paper" href="older-portfolio/papers/COMP8740_FinalProject.pdf" target="_blank"
+              rel="noopener noreferrer" data-cursor="Read PDF">
+              <span class="paper__n">04</span>
+              <span class="paper__main">
+                <small>Health AI · 2025</small>
+                <h3>Comparing Machine Learning Approaches for Heart Disease Indicators</h3>
+                <p>From logistic regression to TabNet: which models most reliably detect heart-disease indicators, and
+                  how systematic tuning changes the answer.</p>
+                <span class="paper__who">Umange &amp; Buch</span>
+              </span>
+              <span class="paper__arrow" aria-hidden="true">↗</span>
+              <img class="paper__peek" src="images/paper-previews/heart-ai.png" alt="" width="704" height="911"
+                loading="lazy" decoding="async">
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================= EXPERIENCE -->
+    <section class="experience" id="experience" aria-labelledby="experience-title" data-header-theme="light">
+      <div class="shell">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal><b>(05)</b> Experience &amp; education</p>
+          <h2 id="experience-title" class="display" data-split>From production IT to <em>applied AI.</em></h2>
+          <p class="section-head__sub" data-reveal style="--d:2">Teaching networks at Windsor, running infrastructure at
+            Etezazi, and publishing AI research along the way.</p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline__item" data-reveal>
+            <time>2025 — Now</time>
+            <div>
+              <h3>Graduate Assistant</h3>
+              <p class="timeline__org">University of Windsor · Canada</p>
+            </div>
+            <p>Supporting 100+ Computer Networks students through labs, assessments and office hours. Teaching routing,
+              TCP/IP, Wireshark, Cisco Packet Tracer and network security.</p>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <time>2021 — 2024</time>
+            <div>
+              <h3>IT Specialist</h3>
+              <p class="timeline__org">Etezazi Industries · USA</p>
+            </div>
+            <p>Migrated 100+ users to a new domain with zero downtime. Managed identity, VPN, firewall, server and
+              database infrastructure. Built a Python inventory workflow that reduced scrap parts by 40%.</p>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <time>2021</time>
+            <div>
+              <h3>IT Intern</h3>
+              <p class="timeline__org">Etezazi Industries · USA</p>
+            </div>
+            <p>Resolved 200+ IT requests through centralized monitoring. Supported operational databases and wrote SQL
+              reporting queries.</p>
+          </li>
+        </ol>
+
+        <div class="education">
+          <article class="edu edu--ink" data-reveal>
+            <img class="edu__flag-image" src="images/Flag_of_Canada.svg" alt="" aria-hidden="true">
+            <span class="edu__year">2026</span>
+            <h3>M.Sc. Computer Science</h3>
+            <p>University of Windsor · Specialization in Artificial Intelligence</p>
+            <small>Top 15% of program · Thesis on adaptive mobile intelligent tutoring systems</small>
+          </article>
+          <article class="edu edu--accent" data-reveal style="--d:1">
+            <img class="edu__flag-image" src="images/Flag_of_the_United_States.svg" alt="" aria-hidden="true">
+            <span class="edu__year">2021</span>
+            <h3>B.Sc. Computer Science</h3>
+            <p>Wichita State University · Wichita, Kansas</p>
+            <small>The technical foundation behind my work in software and intelligent systems</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== READY TO GET STARTED? (CTA) -->
+    <section class="ready" id="contact" aria-labelledby="ready-title" data-header-theme="light">
+      <div class="shell">
+        <div class="ready__card" data-reveal>
+          <div class="ready__intro">
+            <p class="eyebrow"><b>(06)</b> Let’s make something useful</p>
+            <h2 id="ready-title" class="ready__title">Have a problem worth <span class="ready__nowrap"><em>solving?</em><span class="ready__spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6c.75 5.9 4.55 9.7 10.4 10.4-5.85.7-9.65 4.5-10.4 10.4-.75-5.9-4.55-9.7-10.4-10.4C7.45 11.3 11.25 7.5 12 1.6z"/></svg></span></span></h2>
+            <p class="ready__sub">Tell me what you’re building, where it is stuck, or what role you need filled. I usually reply within two working days.</p>
+            <div class="ready__actions">
+              <a class="pill pill--accent" href="mailto:vimangau@gmail.com" data-magnetic>
+                <span class="pill__bg" aria-hidden="true"></span>
+                <span class="pill__inner">
+                  <span class="pill__icon-outer" aria-hidden="true">
+                    <span class="pill__icon">
+                      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                    </span>
+                  </span>
+                  <span class="pill__text" data-roll>Email me directly</span>
+                </span>
+              </a>
+              <a class="ready__resume" href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">Or view my résumé ↗</a>
+            </div>
+          </div>
+
+          <form class="ready__form" id="contactFormWrap" data-contact-form action="https://formspree.io/f/xvgwddda" method="post" aria-label="Send a message">
+            <p class="ready__form-title">Send a proper message <span aria-hidden="true">↘</span></p>
+            <div class="contact-form__row">
+              <label class="field">
+                <span>Name</span>
+                <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required>
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" name="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required>
+              </label>
+            </div>
+            <label class="field field--area">
+              <span>Message</span>
+              <textarea name="message" rows="4" maxlength="2500" placeholder="Tell me about the role, team, or problem you’re working on…" required></textarea>
+            </label>
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="contact-form__footer">
+              <button class="pill pill--ink" type="submit" data-contact-submit>
+                <span class="pill__bg" aria-hidden="true"></span>
+                <span class="pill__inner">
+                  <span class="pill__text" data-contact-submit-label data-roll>Send message</span>
+                  <span class="pill__icon-outer" aria-hidden="true">
+                    <span class="pill__icon"><b>→</b><b>→</b></span>
+                  </span>
+                </span>
+              </button>
+              <p class="contact-form__status" data-contact-status aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================== FOOTER -->
+  <footer class="footer" data-header-theme="light">
+    <div class="shell footer__grid">
+      <div class="footer__brand">
+        <a class="logo logo--footer" href="#top">vimanga<sup>™</sup></a>
+        <div class="footer__badge">
+          <span>M.Sc.</span>
+          <small>Computer Science · AI</small>
+        </div>
+        <p class="footer__tag">I build software that ships — and keeps working.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Footer navigation">
+        <a class="is-current" href="#top">Home</a>
+        <a href="#work">Work</a>
+        <a href="#profile">Profile</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Who am I?</a>
+      </nav>
+
+      <div class="footer__col footer__col--accent">
+        <button class="footer__copy" type="button" data-copy="vimangau@gmail.com">
+          <span>vimangau@gmail.com</span>
+          <small data-copy-hint>Click to copy</small>
+        </button>
+        <a href="https://www.linkedin.com/in/vimanga-umange" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/vimanga-x64" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://medium.com/@vishudha98" target="_blank" rel="noopener noreferrer">Medium</a>
+        <a href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+      </div>
+
+      <!-- The telephone booth: previous portfolio versions live in here -->
+      <div class="booth">
+        <p class="booth__note">Earlier versions of this site <span aria-hidden="true">↓</span></p>
+        <button class="booth__trigger" id="archiveTrigger" type="button" aria-label="Open the portfolio archive"
+          aria-haspopup="dialog" aria-controls="archive" aria-expanded="false">
+          <model-viewer class="booth__model" src="models_for_hero/telephone_booth.glb?v=20260923"
+            alt="A red British telephone booth" camera-orbit="28deg 78deg 108%" camera-target="auto 6.1m auto"
+            field-of-view="27deg" exposure="1.05" environment-image="neutral" tone-mapping="neutral"
+            shadow-intensity=".9" shadow-softness=".6" interpolation-decay="200" auto-rotate auto-rotate-delay="0"
+            rotation-per-second="5deg" disable-zoom interaction-prompt="none" loading="lazy">
+            <span class="booth__progress-hidden" slot="progress-bar" aria-hidden="true"></span>
+          </model-viewer>
+        </button>
+      </div>
+    </div>
+
+    <div class="shell footer__meta">
+      <span>Designed &amp; engineered by Vimanga Umange</span>
+      <span>Windsor, Canada · <time data-local-time>--:--</time></span>
+      <span>© <span data-year>2026</span></span>
+    </div>
+  </footer>
+  <svg class="overscroll-arc" data-overscroll-arc viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 L0 100 Q50 -100 100 100 L100 0 Z" />
+  </svg>
+  </div>
+
+  <!-- ==================================== FULL-PAGE SCREENSHOT DRAWER -->
+  <dialog class="pmodal" id="projectModal" aria-labelledby="pmodalTitle" data-lenis-prevent>
+    <div class="pmodal__bar">
+      <div class="pmodal__title">
+        <span class="pcard__icon" data-pmodal-icon>Ft</span>
+        <div>
+          <h2 id="pmodalTitle" data-pmodal-name>FitTrack</h2>
+          <small data-pmodal-sub>Full-page project screens</small>
+        </div>
+      </div>
+      <div class="pmodal__actions">
+        <a class="pill pill--accent pill--sm" href="fittrack.html?edition=v5" data-pmodal-link>
+          <span class="pill__bg" aria-hidden="true"></span>
+          <span class="pill__inner">
+            <span class="pill__icon-outer" aria-hidden="true">
+              <span class="pill__icon">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </span>
+            </span>
+            <span class="pill__text" data-roll>Open project</span>
+          </span>
+        </a>
+        <button class="pmodal__close" type="button" data-pmodal-close aria-label="Close preview">×</button>
+      </div>
+    </div>
+    <div class="pmodal__body" data-pmodal-body></div>
+  </dialog>
+
+  <!-- ===================================================== ARCHIVE DIALOG -->
+  <dialog class="archive" id="archive" aria-labelledby="archive-title" data-lenis-prevent>
+    <button class="archive__close" type="button" data-archive-close aria-label="Close the archive">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="archive__inner">
+      <header class="archive__head">
+        <p class="eyebrow eyebrow--light"><b>☎</b> The telephone booth</p>
+        <h2 id="archive-title">Looking for a different site? <em>Go back in time…</em></h2>
+        <p><a href="archive.html" data-no-transition>Open the full site archive ↗</a></p>
+      </header>
+      <div class="archive__grid">
+        <a class="version" href="v4.html" style="--c:#f3efe6">
+          <span class="version__preview"><img src="images/archive-v4.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Homepage of the sketchbook portfolio, with a drifting colour field and hand-drawn notes"></span>
+          <span class="version__meta">
+            <small>Sketchbook</small>
+            <strong>The previous version of this site.</strong>
+            <span>A drifting colour field, hand-drawn doodles and a search bar for asking about my work.</span>
+          </span>
+        </a>
+        <a class="version" href="previous.html" style="--c:#0f2a1f">
+          <span class="version__preview"><img src="images/archive-v3.webp" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Homepage of the Signal Garden portfolio"></span>
+          <span class="version__meta">
+            <small>Signal Garden</small>
+            <strong>Vimanga Umange.</strong>
+            <span>Pastel skies, a 3D hero and project devices floating on the page.</span>
+          </span>
+        </a>
+        <a class="version" href="v2/" style="--c:#14161d">
+          <span class="version__preview"><img src="images/archive-v2.png" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Homepage of the studio portfolio, with constructed letterforms and a creation-hand hero"></span>
+          <span class="version__meta">
+            <small>Studio</small>
+            <strong>Vimanga Umange.</strong>
+            <span>Dark studio system, constructed letterforms, and the creation-hand hero.</span>
+          </span>
+        </a>
+        <a class="version" href="older-portfolio/" style="--c:#e9e4dc">
+          <span class="version__preview"><img src="images/archive-v1.png" width="1440" height="900" loading="lazy" decoding="async"
+              alt="Homepage of Vimanga Umange's original portfolio, with Playfair display type and a 3D workstation"></span>
+          <span class="version__meta">
+            <small>Original</small>
+            <strong>Vimanga Umange.</strong>
+            <span>Playfair headline, rotating titles, floating 3D hardware, and a macOS terminal.</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/model-viewer-loader.js?v=20261007g" defer></script>
+  <script src="js/contact-form.js?v=20261109" defer></script>
+  <script src="js/v5.js?v=33" defer></script>
+</body>
+
+</html>

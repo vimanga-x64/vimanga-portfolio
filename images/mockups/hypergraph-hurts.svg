@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="hurtsTitle hurtsDesc">
+  <title id="hurtsTitle">Sparse bridges washed out</title>
+  <desc id="hurtsDesc">Two dense communities connected by a single bridge node. Densification thickens the communities and weakens the bridge.</desc>
+  <style>
+    .hull { fill: currentColor; fill-opacity: 0.1; stroke: currentColor; stroke-opacity: 0.3; stroke-width: 1.25; }
+    .edge { stroke: currentColor; stroke-opacity: 0.28; stroke-width: 1.15; }
+    .bridge-edge { stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.35; stroke-dasharray: 3 3; }
+    .node { fill: currentColor; fill-opacity: 0.88; }
+    .bridge { fill: currentColor; fill-opacity: 1; }
+    .label { fill: currentColor; fill-opacity: 0.55; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.02em; }
+    .callout { fill: currentColor; fill-opacity: 0.72; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
+  </style>
+
+  <!-- community hulls -->
+  <ellipse class="hull" cx="88" cy="96" rx="70" ry="56"/>
+  <ellipse class="hull" cx="272" cy="96" rx="70" ry="56"/>
+
+  <!-- intra edges -->
+  <g class="edge" fill="none">
+    <path d="M48 78 L78 58 L118 70 L108 104 L72 118 L46 100 Z"/>
+    <path d="M242 78 L272 58 L312 70 L302 104 L266 118 L240 100 Z"/>
+  </g>
+
+  <!-- bridge edges (thin / dashed) -->
+  <g class="bridge-edge" fill="none">
+    <path d="M118 96 L180 96"/>
+    <path d="M180 96 L242 96"/>
+  </g>
+
+  <!-- community nodes -->
+  <g class="node">
+    <circle cx="48" cy="78" r="4.5"/><circle cx="78" cy="58" r="4.5"/><circle cx="118" cy="70" r="4.5"/>
+    <circle cx="108" cy="104" r="4.5"/><circle cx="72" cy="118" r="4.5"/><circle cx="46" cy="100" r="4.5"/>
+    <circle cx="88" cy="88" r="4.5"/>
+    <circle cx="242" cy="78" r="4.5"/><circle cx="272" cy="58" r="4.5"/><circle cx="312" cy="70" r="4.5"/>
+    <circle cx="302" cy="104" r="4.5"/><circle cx="266" cy="118" r="4.5"/><circle cx="240" cy="100" r="4.5"/>
+    <circle cx="272" cy="88" r="4.5"/>
+  </g>
+
+  <!-- bridge node -->
+  <circle class="bridge" cx="180" cy="96" r="6.5"/>
+  <circle cx="180" cy="96" r="11" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+
+  <text class="label" x="48" y="28">Community A</text>
+  <text class="label" x="248" y="28">Community B</text>
+  <text class="callout" x="154" y="168">bridge signal</text>
+  <path d="M180 152 L180 108" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="currentColor" fill-opacity="0.45"/>
+    </marker>
+  </defs>
+</svg>
