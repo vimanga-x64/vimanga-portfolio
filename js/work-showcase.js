@@ -429,7 +429,6 @@ export function installWorkShowcase(grid) {
     row.setAttribute('aria-controls', `work-panel-${entry.cfg.key}`);
     row.setAttribute('aria-selected', 'false');
     row.innerHTML = `
-      <span class="work-row__index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
       <span class="work-row__text">
         <strong class="work-row__name"></strong>
         <span class="work-row__desc"></span>
