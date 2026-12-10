@@ -237,7 +237,7 @@ const PROJECTS = [
       flipY: true,
       insetX: 0,
       insetY: 0,
-      orbit: '180deg 78deg 112%',
+      orbit: '180deg 78deg 72%',
       minOrbit: '150deg 62deg auto',
       maxOrbit: '210deg 92deg auto',
       fov: '24deg',
