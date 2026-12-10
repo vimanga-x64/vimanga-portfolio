@@ -30,8 +30,9 @@ npm run dev               # http://127.0.0.1:4173
 ```
 
 The server prints whether a key was found. Without a key the endpoint returns
-`503` and the widget uses the keyword fallback - useful for UI work. To force
-that path without a key:
+`503` for model-only questions (curated recruiter answers still work) and the
+widget uses the keyword fallback - useful for UI work. To force that path
+without a key:
 
 ```bash
 CHAT_MOCK=1 npm run dev
