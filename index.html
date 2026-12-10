@@ -19,10 +19,21 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
     })();
-    // Every load: the intro curtain waits in CSS before the first paint.
+    // The intro is an opening moment, not a page loader: it plays on the first
+    // arrival in a tab, then stays away when the visitor comes back from a case
+    // study (or any other page of this site). Decided before the first paint so
+    // the curtain never flashes.
     (function () {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce) document.documentElement.classList.add('intro-pending');
+      var seen = false;
+      try { seen = sessionStorage.getItem('vu-intro-seen') === '1'; } catch (e) {}
+      var fromSite = false;
+      try {
+        fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin;
+      } catch (e) {}
+      if (reduce || seen || fromSite) return;
+      document.documentElement.classList.add('intro-pending');
+      try { sessionStorage.setItem('vu-intro-seen', '1'); } catch (e) {}
     })();
   </script>
   <title>Vimanga Umange — Software Engineer &amp; Applied AI</title>
@@ -58,8 +69,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/portfolio-v6.css?v=77">
-  <link rel="stylesheet" href="css/optics.css?v=8">
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=84">
+  <link rel="stylesheet" href="css/optics.css?v=13">
 </head>
 
 <body id="top">
@@ -638,6 +649,14 @@
 
           <form class="contact-card" id="contactFormWrap" data-contact-form action="https://formspree.io/f/xvgwddda"
             method="post" aria-label="Send a message" data-reveal>
+            <div class="contact-card__letterhead" aria-hidden="true">
+              <p class="contact-card__airmail">Air mail · Par avion</p>
+              <div class="contact-card__postage">
+                <!-- Public domain: Troides magellanus stamp, Philippines, 1969. -->
+                <img class="contact-card__stamp" src="images/stamp-butterfly.webp" alt="" width="256" height="172" loading="lazy" decoding="async">
+                <span class="contact-card__cancels"></span>
+              </div>
+            </div>
             <div class="form-row">
               <label class="field">
                 <span>Name</span>
@@ -662,6 +681,7 @@
               </button>
               <p class="form-status" data-contact-status aria-live="polite"></p>
             </div>
+            <p class="contact-card__signoff" aria-hidden="true">Vimanga.</p>
           </form>
         </div>
       </div>
@@ -790,7 +810,7 @@
   <script src="js/contact-form.js?v=20261109" defer></script>
   <script src="js/portfolio-v6.js?v=62" defer></script>
   <script src="js/model-viewer-loader.js?v=20261208" defer></script>
-  <script type="module" src="js/optics.js?v=17"></script>
+  <script type="module" src="js/optics.js?v=23"></script>
 </body>
 
 </html>

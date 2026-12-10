@@ -53,31 +53,31 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #faf9f6;
-  --bg-elev: #ffffff;
-  --bg-elev-2: #f1efe9;
-  --bg-glass: rgba(250, 249, 246, 0.78);
-  --surface-sheen: rgba(255, 255, 255, 0.9);
-  --border: rgba(16, 18, 23, 0.085);
-  --border-strong: rgba(16, 18, 23, 0.17);
-  --ink: #121317;
-  --ink-2: #4e525e;
-  --ink-3: #6b707e;
-  --ink-inv: #faf9f6;
+  --bg: #f6f1e7;
+  --bg-elev: #fffdf7;
+  --bg-elev-2: #efe9dd;
+  --bg-glass: rgba(246, 241, 231, 0.78);
+  --surface-sheen: rgba(255, 253, 247, 0.9);
+  --border: rgba(58, 48, 32, 0.10);
+  --border-strong: rgba(58, 48, 32, 0.20);
+  --ink: #191612;
+  --ink-2: #514b41;
+  --ink-3: #6e6759;
+  --ink-inv: #f6f1e7;
 
   --ac-amber: #b87400;
   --ac-sky: #1766c2;
   --ac-mint: #0e8254;
   --ac-coral: #cc4c2e;
   --ac-violet: #6c3fd1;
-  --ac-pill-bg: rgba(16, 18, 23, 0.045);
-  --ac-pill-hover: rgba(16, 18, 23, 0.09);
+  --ac-pill-bg: rgba(58, 48, 32, 0.05);
+  --ac-pill-hover: rgba(58, 48, 32, 0.10);
   --garden: #5c86ff;
 
-  --grid-line: rgba(16, 18, 23, 0.045);
-  --grid-glow: rgba(16, 18, 23, 0.16);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 16px 38px -26px rgba(16, 18, 23, 0.22);
-  --shadow-float: 0 24px 60px -22px rgba(16, 18, 23, 0.28);
+  --grid-line: rgba(58, 48, 32, 0.05);
+  --grid-glow: rgba(58, 48, 32, 0.16);
+  --shadow-card: 0 1px 0 rgba(255, 253, 247, 0.8) inset, 0 16px 38px -26px rgba(58, 48, 32, 0.22);
+  --shadow-float: 0 24px 60px -22px rgba(58, 48, 32, 0.28);
 }
 
 /* Fallback fade when the circular reveal is unavailable */
@@ -236,7 +236,7 @@ img, svg { display: block; max-width: 100%; }
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  background-image: radial-gradient(rgba(18, 19, 23, 0.24) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(58, 48, 32, 0.22) 1px, transparent 1px);
   background-size: 9px 9px;
   mask-image: radial-gradient(85% 85% at 92% 10%, #000 0%, rgba(0, 0, 0, 0.4) 38%, transparent 74%);
   -webkit-mask-image: radial-gradient(85% 85% at 92% 10%, #000 0%, rgba(0, 0, 0, 0.4) 38%, transparent 74%);
@@ -361,11 +361,11 @@ img, svg { display: block; max-width: 100%; }
 }
 
 :root[data-theme="light"] .topnav {
-  --pill-glass: rgba(255, 255, 255, 0.62);
-  border-color: rgba(16, 18, 23, 0.09);
+  --pill-glass: rgba(255, 253, 247, 0.66);
+  border-color: rgba(58, 48, 32, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 28px -16px rgba(16, 18, 23, 0.25);
+    inset 0 1px 0 rgba(255, 253, 247, 0.9),
+    0 12px 28px -16px rgba(58, 48, 32, 0.22);
 }
 
 .topnav a {
@@ -386,7 +386,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 :root[data-theme="light"] .topnav a:hover {
-  background: rgba(16, 18, 23, 0.05);
+  background: rgba(58, 48, 32, 0.06);
 }
 
 .topnav a.is-active,
@@ -420,12 +420,12 @@ img, svg { display: block; max-width: 100%; }
 
 :root[data-theme="light"] .topnav__thumb {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55)),
-    rgba(16, 18, 23, 0.04);
-  border-color: rgba(16, 18, 23, 0.08);
+    linear-gradient(180deg, rgba(255, 253, 247, 0.95), rgba(255, 253, 247, 0.55)),
+    rgba(58, 48, 32, 0.04);
+  border-color: rgba(58, 48, 32, 0.10);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 6px 16px -10px rgba(16, 18, 23, 0.28);
+    inset 0 1px 0 rgba(255, 253, 247, 0.9),
+    0 6px 16px -10px rgba(58, 48, 32, 0.25);
 }
 
 .topnav__thumb.is-visible {
@@ -475,11 +475,11 @@ img, svg { display: block; max-width: 100%; }
 }
 
 :root[data-theme="light"] .cmd-btn {
-  --pill-glass: rgba(255, 255, 255, 0.62);
-  border-color: rgba(16, 18, 23, 0.09);
+  --pill-glass: rgba(255, 253, 247, 0.66);
+  border-color: rgba(58, 48, 32, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 28px -16px rgba(16, 18, 23, 0.25);
+    inset 0 1px 0 rgba(255, 253, 247, 0.9),
+    0 12px 28px -16px rgba(58, 48, 32, 0.22);
 }
 
 .cmd-btn:hover {
@@ -489,7 +489,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 :root[data-theme="light"] .cmd-btn:hover {
-  border-color: rgba(16, 18, 23, 0.16);
+  border-color: rgba(58, 48, 32, 0.18);
 }
 
 .cmd-btn kbd {
@@ -523,11 +523,11 @@ img, svg { display: block; max-width: 100%; }
 }
 
 :root[data-theme="light"] .theme-btn {
-  --pill-glass: rgba(255, 255, 255, 0.62);
-  border-color: rgba(16, 18, 23, 0.09);
+  --pill-glass: rgba(255, 253, 247, 0.66);
+  border-color: rgba(58, 48, 32, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 28px -16px rgba(16, 18, 23, 0.25);
+    inset 0 1px 0 rgba(255, 253, 247, 0.9),
+    0 12px 28px -16px rgba(58, 48, 32, 0.22);
 }
 
 .theme-btn:hover {
@@ -536,7 +536,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 :root[data-theme="light"] .theme-btn:hover {
-  border-color: rgba(16, 18, 23, 0.16);
+  border-color: rgba(58, 48, 32, 0.18);
 }
 
 .theme-btn__icon {
@@ -1231,9 +1231,9 @@ a.kw:hover {
 
 [data-theme="light"] .paper-row:hover .paper-row__preview,
 [data-theme="light"] .paper-row:focus-visible .paper-row__preview {
-  border-color: rgba(25, 25, 23, 0.24);
-  background: #fffefb;
-  box-shadow: 14px 20px 34px rgba(25, 25, 23, 0.16), 0 3px 6px rgba(25, 25, 23, 0.08);
+  border-color: rgba(58, 48, 32, 0.26);
+  background: #fffdf7;
+  box-shadow: 14px 20px 34px rgba(58, 48, 32, 0.16), 0 3px 6px rgba(58, 48, 32, 0.08);
 }
 
 .paper-list > li:nth-child(even) .paper-row:hover .paper-row__preview,
@@ -1244,7 +1244,7 @@ a.kw:hover {
 
 [data-theme="light"] .paper-list > li:nth-child(even) .paper-row:hover .paper-row__preview,
 [data-theme="light"] .paper-list > li:nth-child(even) .paper-row:focus-visible .paper-row__preview {
-  box-shadow: -14px 20px 34px rgba(25, 25, 23, 0.16), 0 3px 6px rgba(25, 25, 23, 0.08);
+  box-shadow: -14px 20px 34px rgba(58, 48, 32, 0.16), 0 3px 6px rgba(58, 48, 32, 0.08);
 }
 
 .paper-row:hover .paper-row__sheet::after,
@@ -1649,8 +1649,8 @@ a.kw:hover {
 
 [data-theme="light"] .edu {
   border-color: var(--border);
-  background: #ffffff;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 14px 32px -24px rgba(20, 20, 19, 0.22);
+  background: var(--bg-elev);
+  box-shadow: 0 1px 0 rgba(255, 253, 247, 0.95) inset, 0 14px 32px -24px rgba(58, 48, 32, 0.22);
 }
 
 .edu:hover,
@@ -1671,8 +1671,8 @@ a.kw:hover {
 [data-theme="light"] .edu:hover,
 [data-theme="light"] .edu:focus-visible {
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 24px 44px -26px rgba(20, 20, 19, 0.28);
+    0 1px 0 rgba(255, 253, 247, 0.95) inset,
+    0 24px 44px -26px rgba(58, 48, 32, 0.28);
 }
 
 .edu__year {
@@ -1833,8 +1833,8 @@ a.kw:hover {
 }
 
 [data-theme="light"] .app-tile {
-  background: #ffffff;
-  box-shadow: 0 4px 12px -8px rgba(20, 20, 19, 0.16);
+  background: var(--bg-elev);
+  box-shadow: 0 4px 12px -8px rgba(58, 48, 32, 0.16);
 }
 
 .app-tile img {
@@ -1897,7 +1897,7 @@ a.kw:hover {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(72px, 10vh, 108px) 0;
+  padding: clamp(56px, 8vh, 88px) 0;
 }
 
 .contact-field {
@@ -1916,15 +1916,14 @@ a.kw:hover {
   margin-bottom: 0;
 }
 
-/* The form starts level with the eyebrow, so the heading sits beside it
-   instead of above an empty right column. */
+/* The head spans the full width, then the note and form sit side by side. */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   grid-template-areas:
-    "head form"
+    "head head"
     "note form";
-  gap: 36px 56px;
+  gap: 32px 56px;
   align-items: start;
 }
 
@@ -2166,29 +2165,141 @@ a.kw:hover {
   transform: translate(2px, -2px);
 }
 
-/* Form — frosted twilight glass surface with specular top rim */
+/* Form — an airmail envelope: striped edge, stamp and postmark. */
 .contact-card {
   grid-area: form;
   position: relative;
-  padding: 28px 30px 30px;
-  border-radius: 22px;
-  background: color-mix(in oklab, var(--bg-elev) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid color-mix(in oklab, var(--ink) 11%, transparent);
+  padding: 24px 30px 22px;
+  border-radius: 5px;
+  background:
+    radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.05), transparent 58%),
+    var(--bg-elev);
+  border: 1px solid var(--border-strong);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 28px 64px -30px rgba(0, 0, 0, 0.78);
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 2px 3px rgba(0, 0, 0, 0.35),
+    0 32px 70px -34px rgba(0, 0, 0, 0.95);
   display: grid;
-  gap: 16px;
+  gap: 17px;
+  --air-red: #8f3a33;
+  --air-blue: #34507e;
+  --air-paper: #1b1d23;
 }
 
 [data-theme="light"] .contact-card {
-  background: color-mix(in oklab, #ffffff 82%, transparent);
-  border-color: var(--border-strong);
+  background:
+    radial-gradient(120% 90% at 8% 0%, rgba(255, 255, 255, 0.92), transparent 60%),
+    linear-gradient(180deg, #fffdf7 0%, #fdf7ea 100%);
+  border-color: rgba(30, 26, 18, 0.13);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 24px 50px -30px rgba(20, 20, 19, 0.16);
+    5px 6px 0 -1px #f2ebdc,
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 28px 54px -32px rgba(63, 50, 25, 0.34);
+  --air-red: #c8443a;
+  --air-blue: #2f4f9e;
+  --air-paper: #fdf8ec;
+}
+
+/* Airmail edge: red and blue bars running around the card. */
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 8px;
+  border-radius: inherit;
+  background: repeating-linear-gradient(135deg,
+    var(--air-red) 0 11px,
+    var(--air-paper) 11px 22px,
+    var(--air-blue) 22px 33px,
+    var(--air-paper) 33px 44px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Paper tooth: one grain layer above the surface, below the writing. */
+.contact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: var(--grain);
+}
+
+[data-theme="light"] .contact-card::after { opacity: 0.04; }
+
+.contact-card > :not(.sr-only) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stamp and postmark sit at the top right, like a posted letter. */
+.contact-card__letterhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-card__airmail {
+  padding-top: 4px;
+  font: 400 9px/1.5 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.contact-card__postage {
+  position: relative;
+  flex: none;
+  width: 76px;
+  height: 55px;
+}
+
+/* A real stamp: a public-domain 1969 butterfly issue, perforations included. */
+.contact-card__stamp {
+  display: block;
+  width: 76px;
+  height: auto;
+  transform: rotate(-3deg);
+  border-radius: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] .contact-card__stamp {
+  box-shadow: 0 3px 7px rgba(30, 26, 18, 0.22);
+}
+
+/* Cancellation bars: the postmark that crosses the stamp. */
+.contact-card__cancels {
+  position: absolute;
+  top: 18px;
+  right: 42px;
+  width: 70px;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg,
+    color-mix(in oklab, var(--ink) 38%, transparent) 0 1px,
+    transparent 1px 6px);
+  transform: rotate(-7deg);
+  opacity: 0.5;
+}
+
+.contact-card__signoff {
+  justify-self: end;
+  margin-top: -4px;
+  padding-right: 2px;
+  font: italic 400 19px/1 var(--serif);
+  color: var(--ink-2);
+  letter-spacing: 0.005em;
 }
 
 .contact-card__head {
@@ -2231,47 +2342,48 @@ a.kw:hover {
   gap: 7px;
 }
 
+/* Field labels use the body font, so they do not read as postal lettering. */
 .field span {
-  font: 500 11px/1 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-3);
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
 }
 
+/* Boxed fields: the parts you type in read as inputs, not as lettering. */
 .field input,
 .field textarea {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: 11px 13px;
   border: 1px solid var(--border-strong);
-  background: color-mix(in oklab, var(--bg) 68%, transparent);
-  font-size: 14px;
-  line-height: 1.5;
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--bg) 55%, transparent);
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--ink);
   transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background-color 0.22s var(--ease);
 }
 
 [data-theme="light"] .field input,
 [data-theme="light"] .field textarea {
-  background: color-mix(in oklab, var(--bg) 75%, #ffffff);
+  background: color-mix(in oklab, var(--bg-elev) 62%, transparent);
+  border-color: rgba(58, 48, 32, 0.18);
 }
 
 .field textarea {
   resize: vertical;
-  min-height: 124px;
+  min-height: 116px;
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: var(--ink-3);
+  color: color-mix(in oklab, var(--ink-3) 82%, transparent);
 }
 
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  background: var(--bg);
-  border-color: color-mix(in oklab, var(--ac-violet) 52%, var(--border-strong));
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ac-violet) 14%, transparent);
+  border-color: var(--ac-sky);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ac-sky) 16%, transparent);
 }
 
 .form-foot {
@@ -3406,7 +3518,10 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
       "note"
       "form";
   }
-  .contact-card { padding: 22px 20px 24px; }
+  .contact-card { padding: 20px 18px 20px; }
+  .contact-card__postage { width: 62px; height: 46px; }
+  .contact-card__stamp { width: 62px; }
+  .contact-card__cancels { top: 14px; right: 34px; width: 56px; }
   .edu-cards {
     grid-template-columns: 1fr;
   }
@@ -3471,9 +3586,9 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
     box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.58), 0 2px 5px rgba(0, 0, 0, 0.35);
   }
   [data-theme="light"] .paper-row__preview {
-    border-color: rgba(25, 25, 23, 0.16);
-    background: #fffefb;
-    box-shadow: 0 8px 18px rgba(25, 25, 23, 0.1), 0 2px 4px rgba(25, 25, 23, 0.07);
+    border-color: rgba(58, 48, 32, 0.18);
+    background: #fffdf7;
+    box-shadow: 0 8px 18px rgba(58, 48, 32, 0.10), 0 2px 4px rgba(58, 48, 32, 0.07);
   }
   .paper-row__sheet {
     opacity: 1;
@@ -3500,7 +3615,8 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
 /* Headings carry more weight than the body copy under them. Work already
    gets this size from optics.css, so only the other two are set here. */
 #research .section__title,
-#experience .section__title {
+#experience .section__title,
+#contact .section__title {
   font-size: clamp(37px, 4vw, 55px);
 }
 
@@ -3514,7 +3630,7 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
 
   [data-theme="light"] .paper-row__sheet {
     opacity: 0.86;
-    box-shadow: 0 14px 24px -16px rgba(20, 20, 19, 0.5), 0 2px 6px rgba(20, 20, 19, 0.08);
+    box-shadow: 0 14px 24px -16px rgba(58, 48, 32, 0.45), 0 2px 6px rgba(58, 48, 32, 0.10);
   }
 }
 
@@ -3529,5 +3645,50 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
 }
 
 [data-theme="light"] .grain {
-  opacity: 0.022;
+  opacity: 0.028;
+}
+
+/* ==========================================================================
+   Research desk 2026 — each sheet settles onto the page as its row arrives
+   ========================================================================== */
+
+/* The sheet waits low and slightly turned, then lifts into its rest tilt. */
+.paper-list > li .paper-row__sheet {
+  opacity: 0;
+  transform: translateY(16px) rotate(-2.4deg) scale(0.94);
+  box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.35);
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .paper-list > li .paper-row__sheet {
+  box-shadow: 0 4px 8px -4px rgba(58, 48, 32, 0.18);
+}
+
+.paper-list > li:nth-child(even) .paper-row__sheet {
+  transform: translateY(16px) rotate(2.4deg) scale(0.94);
+}
+
+.paper-list > li.is-visible .paper-row__sheet {
+  opacity: 0.8;
+  transform: translateY(0) rotate(0deg) scale(1);
+  box-shadow: 0 16px 28px -16px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] .paper-list > li.is-visible .paper-row__sheet {
+  opacity: 0.94;
+  box-shadow: 0 16px 26px -16px rgba(58, 48, 32, 0.45), 0 2px 6px rgba(58, 48, 32, 0.10);
+}
+
+/* Hover still lifts the whole sheet frame; the sheet lies flat inside it. */
+.paper-list > li.is-visible .paper-row:hover .paper-row__sheet,
+.paper-list > li.is-visible .paper-row:focus-visible .paper-row__sheet {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .paper-list > li.is-visible .paper-row__sheet { opacity: 1; }
 }

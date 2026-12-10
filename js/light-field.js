@@ -45,7 +45,7 @@ function rgbToOklab(r, g, b) {
 }
 
 const DARK_BG_LAB = rgbToOklab(16, 17, 20);      // #101114
-const LIGHT_BG_LAB = rgbToOklab(250, 249, 246);  // #faf9f6
+const LIGHT_BG_LAB = rgbToOklab(246, 241, 231);  // #f6f1e7
 
 const VERT_SRC = `#version 300 es
 precision highp float;
@@ -480,7 +480,7 @@ function mountFallback2D(canvas, target, studio) {
 
 export function expose(pixels, width, height, { channel = 0, spread = 100, exposure = 100, paper = false, ceiling = false } = {}) {
   const stops = lenses[channel].stops.map(hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)));
-  const bg = paper ? [250, 249, 246] : [16, 17, 20];
+  const bg = paper ? [246, 241, 231] : [16, 17, 20];
   const divisions = 2048, lut = new Float32Array(divisions * 4);
   for (let k = 0; k < divisions; k++) {
     const t = k / (divisions - 1), f = t * (stops.length - 1);

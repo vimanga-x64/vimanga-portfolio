@@ -234,9 +234,7 @@ signal-console {
 .instrument-link { color:var(--ink); font-size:12px; border-bottom:1px solid var(--border-strong); }
 
 /* Selected work — apek.me-inspired list + frameless centered 3D object stage. */
-#work { padding-block:clamp(44px, 5.5vw, 84px); }
-#work .section__head { margin-bottom:clamp(22px, 3vw, 38px); }
-#work .section__title { font-size:clamp(37px, 4vw, 55px); letter-spacing:-.045em; }
+#work .section__title { font-size:clamp(37px, 4vw, 55px); letter-spacing:-.02em; }
 #work .section__sub { max-width:38ch; }
 
 .work-gallery {
@@ -261,8 +259,8 @@ signal-console {
 }
 :root[data-theme="light"] .work-row:hover,
 :root[data-theme="light"] .work-row.is-active {
-  background:linear-gradient(135deg, rgba(16,18,23,.05), rgba(16,18,23,.042));
-  border-color:rgba(16,18,23,.14);
+  background:linear-gradient(135deg, rgba(58,48,32,.05), rgba(58,48,32,.042));
+  border-color:rgba(58,48,32,.16);
   box-shadow:0 8px 22px -16px rgba(16,18,23,.18);
 }
 
@@ -343,6 +341,17 @@ signal-console {
   background:radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--row-accent, #000) 11%, transparent) 0%, transparent 66%);
 }
 
+/* Soft ground shadow so the laptop sits on the page, not in the air. */
+.work-layer__visual::after {
+  content:""; position:absolute; left:20%; right:20%; bottom:3%; height:28px;
+  border-radius:50%; pointer-events:none; z-index:0;
+  background:radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 70%);
+  filter:blur(12px);
+}
+:root[data-theme="light"] .work-layer__visual::after {
+  background:radial-gradient(ellipse at center, rgba(74, 58, 34, 0.32), transparent 70%);
+}
+
 /* Interactive GLB <model-viewer> stage — bigger & dead-center */
 .work-model-wrap {
   position:relative; width:100%; max-width:640px; height:450px; margin-inline:auto;
@@ -364,6 +373,9 @@ signal-console {
   object-fit:contain; opacity:.7; box-shadow:0 30px 60px -24px rgba(0,0,0,.55);
   transition:opacity .35s var(--ease); pointer-events:none;
 }
+:root[data-theme="light"] .work-model-fallback {
+  box-shadow:0 24px 48px -24px rgba(58,48,32,.35);
+}
 .work-model-wrap.is-ready .work-model-fallback { opacity:0; }
 
 /* 3D Handheld iPhone (E-Tutor — matched to laptop stage presence) */
@@ -375,7 +387,7 @@ signal-console {
   animation:work-float 9s ease-in-out infinite;
 }
 :root[data-theme="light"] .work-handheld {
-  filter:drop-shadow(0 22px 26px rgba(16,18,23,.22));
+  filter:drop-shadow(0 22px 26px rgba(58,48,32,.22));
 }
 .work-handheld__hand {
   position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none;
