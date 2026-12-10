@@ -28,6 +28,7 @@
   --ac-pill-bg: rgba(255, 255, 255, 0.06);
   --ac-pill-hover: rgba(255, 255, 255, 0.11);
   --garden: #658dff;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* Grid & prism atmosphere */
   --grid-line: rgba(255, 255, 255, 0.035);
@@ -1602,10 +1603,7 @@ a.kw:hover {
   padding: 34px 34px 30px;
   border-radius: 22px;
   border: 1px solid var(--border);
-  background:
-    radial-gradient(420px 220px at 96% 0%, color-mix(in oklab, var(--edu-tint) 12%, transparent), transparent 70%),
-    radial-gradient(320px 200px at 4% 100%, color-mix(in oklab, var(--edu-tint-2, var(--edu-tint)) 9%, transparent), transparent 72%),
-    var(--bg-elev);
+  background: var(--bg-elev);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.08) inset,
     0 16px 36px -24px rgba(0, 0, 0, 0.72);
@@ -1614,13 +1612,14 @@ a.kw:hover {
               box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Colour stays off the card at rest. The flag's hue only answers on hover. */
 .edu::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(420px 240px at 88% 8%, color-mix(in oklab, var(--edu-tint-2, var(--edu-tint)) 22%, transparent), transparent 70%);
+  background: radial-gradient(430px 240px at 86% 6%, color-mix(in oklab, var(--edu-tint) 24%, transparent), transparent 72%);
   opacity: 0;
   transition: opacity 0.5s var(--ease);
 }
@@ -1638,30 +1637,19 @@ a.kw:hover {
   mask-image: radial-gradient(65% 65% at 88% 12%, #000, transparent 72%);
 }
 
-/* Flag hues from the cards' own countries: Canada red and white, the United
-   States red, white and blue. */
+/* Flag hues from the cards' own countries: Canada red, and the blue of the
+   United States flag. One hue each, so no colour mixes into mud. */
 .edu--sky {
   --edu-tint: #d5232e;
-  --edu-tint-2: #ffffff;
-  --edu-year: #d5232e;
-  /* White rim, like the flag's white band. */
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.22) inset,
-    0 16px 36px -24px rgba(0, 0, 0, 0.72);
 }
 
 .edu--violet {
   --edu-tint: #3a63c8;
-  --edu-tint-2: #d5232e;
-  --edu-year: #3a63c8;
 }
 
 [data-theme="light"] .edu {
   border-color: var(--border);
-  background:
-    radial-gradient(420px 220px at 96% 0%, color-mix(in oklab, var(--edu-tint) 11%, transparent), transparent 70%),
-    radial-gradient(320px 200px at 4% 100%, color-mix(in oklab, var(--edu-tint-2, var(--edu-tint)) 10%, transparent), transparent 72%),
-    #ffffff;
+  background: #ffffff;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 14px 32px -24px rgba(20, 20, 19, 0.22);
 }
 
@@ -1924,17 +1912,24 @@ a.kw:hover {
 }
 
 .section--field .section__head {
-  margin-bottom: 38px;
+  grid-area: head;
+  margin-bottom: 0;
 }
 
+/* The form starts level with the eyebrow, so the heading sits beside it
+   instead of above an empty right column. */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-areas:
+    "head form"
+    "note form";
   gap: 36px 56px;
   align-items: start;
 }
 
 .profile-note {
+  grid-area: note;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -2173,6 +2168,7 @@ a.kw:hover {
 
 /* Form — frosted twilight glass surface with specular top rim */
 .contact-card {
+  grid-area: form;
   position: relative;
   padding: 28px 30px 30px;
   border-radius: 22px;
@@ -3275,7 +3271,7 @@ html.intro-pending { overflow: hidden; scrollbar-gutter: stable; }
   z-index: 6;
   pointer-events: none;
   opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: var(--grain);
 }
 
 .intro__sky {
@@ -3403,6 +3399,13 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
   }
   .exp-flow { padding-left: 26px; }
   .exp-ledger__row::before { left: -10px; top: 32px; }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "note"
+      "form";
+  }
   .contact-card { padding: 22px 20px 24px; }
   .edu-cards {
     grid-template-columns: 1fr;
@@ -3488,4 +3491,43 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
   [data-reveal] { opacity: 1; transform: none; }
   html.intro-pending .intro { display: none !important; animation: none; }
   html.intro-pending .page-surface { opacity: 1; translate: none; animation: none; }
+}
+
+/* ==========================================================================
+   Character pass 2026 — larger headings, paper at rest, grain
+   ========================================================================== */
+
+/* Headings carry more weight than the body copy under them. Work already
+   gets this size from optics.css, so only the other two are set here. */
+#research .section__title,
+#experience .section__title {
+  font-size: clamp(37px, 4vw, 55px);
+}
+
+/* Paper sheets rest in view, so the research list is not only text. */
+@media (hover: hover) {
+  .paper-row__sheet {
+    opacity: 0.62;
+    transform: translateY(4px) scale(0.95);
+    box-shadow: 0 16px 28px -16px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  [data-theme="light"] .paper-row__sheet {
+    opacity: 0.86;
+    box-shadow: 0 14px 24px -16px rgba(20, 20, 19, 0.5), 0 2px 6px rgba(20, 20, 19, 0.08);
+  }
+}
+
+/* Film grain over the page: the black becomes a material, not a void. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: var(--grain);
+}
+
+[data-theme="light"] .grain {
+  opacity: 0.022;
 }

@@ -344,7 +344,7 @@ signal-console {
 
 .work-layer__visual {
   position:relative; flex:1; display:grid; place-items:center;
-  min-height:430px; max-height:465px; overflow:hidden;
+  min-height:465px; max-height:465px; overflow:hidden;
 }
 /* Soft studio ambient glow + ground shadow beneath centered 3D object (no card box) */
 .work-layer__visual::before {
@@ -358,7 +358,7 @@ signal-console {
 
 /* Interactive GLB <model-viewer> stage — bigger & dead-center */
 .work-model-wrap {
-  position:relative; width:100%; height:450px;
+  position:relative; width:100%; max-width:640px; height:450px; margin-inline:auto;
   display:grid; place-items:center;
 }
 .work-glb {
