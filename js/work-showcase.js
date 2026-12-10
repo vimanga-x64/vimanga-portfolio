@@ -1,6 +1,7 @@
 // Interactive 3D Selected Work gallery inspired by apek.me ("Stuff I made"),
 // pairing bespoke multi-layered app icons with Vimanga's saved 3D device models
-// (MacBook Pro M5, 2021 iMac, 3D handheld iPhone, 3D landscape tablet, and dual titanium iPhones).
+// (MacBook Pro M5, ASUS gaming monitor, 3D handheld iPhone, 3D landscape tablet,
+// and dual titanium iPhones).
 
 const MODEL_VIEWER_CDN = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
 
@@ -29,15 +30,23 @@ function ensureModelViewer() {
 }
 
 const tonedCache = new Map();
-function prepareScreenTexture(src, { insetX = 0, insetY = 0, flipY = false, saturation = 0.88 } = {}) {
+function prepareScreenTexture(src, { insetX = 0, insetY = 0, flipY = false, saturation = 1 } = {}) {
   const key = `${src}|${insetX}|${insetY}|${flipY}|${saturation}`;
   if (tonedCache.has(key)) return tonedCache.get(key);
+
+  // Straight-on screens need no pixel work at all - let model-viewer decode the
+  // original asset directly instead of adding a canvas re-encode.
+  if (!insetX && !insetY && !flipY && saturation === 1) {
+    const direct = Promise.resolve(src);
+    tonedCache.set(key, direct);
+    return direct;
+  }
 
   const task = new Promise((resolve, reject) => {
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
-      const maxW = 1600;
+      const maxW = 2048;
       const scale = Math.min(1, maxW / img.naturalWidth);
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -47,9 +56,11 @@ function prepareScreenTexture(src, { insetX = 0, insetY = 0, flipY = false, satu
 
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.fillStyle = '#0d0f13';
+      ctx.fillStyle = '#0b0d12';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.filter = `saturate(${saturation}) contrast(1.02) brightness(.98)`;
+      // Preserve the screenshot's own contrast and colour; only adjust if a
+      // device needs it. Re-encoding edges to PNG keeps small UI text sharp.
+      if (saturation !== 1) ctx.filter = `saturate(${saturation})`;
       if (flipY) {
         ctx.translate(0, canvas.height);
         ctx.scale(1, -1);
@@ -61,7 +72,7 @@ function prepareScreenTexture(src, { insetX = 0, insetY = 0, flipY = false, satu
       ctx.filter = 'none';
 
       try {
-        canvas.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : src), 'image/webp', 0.94);
+        canvas.toBlob(blob => resolve(blob ? URL.createObjectURL(blob) : src), 'image/png');
       } catch (_) {
         resolve(src);
       }
@@ -107,13 +118,15 @@ async function applyModelScreen(viewer, config) {
     const pbr = material.pbrMetallicRoughness;
 
     if (pbr) {
-      pbr.setBaseColorFactor([0.88, 0.88, 0.88, 1]);
+      // The display is self-lit: keep only a trace of ambient/base colour so
+      // scene lighting cannot grey out or double-expose the screenshot.
+      pbr.setBaseColorFactor([0.04, 0.04, 0.04, 1]);
       pbr.setMetallicFactor(0);
-      pbr.setRoughnessFactor(0.95);
+      pbr.setRoughnessFactor(0.9);
       pbr.baseColorTexture?.setTexture(texture);
     }
     material.emissiveTexture?.setTexture(texture);
-    const glow = config.glow ?? 0.36;
+    const glow = config.glow ?? 1;
     material.setEmissiveFactor?.([glow, glow, glow]);
 
     // Keep MacBook keycaps crisp and matte instead of smeared glossy highlights.
@@ -158,9 +171,7 @@ const PROJECTS = [
       kind: 'glb',
       modelClass: 'work-glb--macbook',
       src: 'laptop-model/source/macbook_pro_14_inch_M5.glb',
-      screen: 'images/LandingPage-winhacks.webp',
-      saturation: 0.78,
-      glow: 0.36,
+      screen: 'images/LandingPage-winhacks.webp?v=20261209',
       matteKeys: true,
       orbit: '0deg 75deg 66%',
       minOrbit: '-30deg 65deg auto',
@@ -179,9 +190,7 @@ const PROJECTS = [
       kind: 'glb',
       modelClass: 'work-glb--macbook',
       src: 'laptop-model/source/macbook_pro_14_inch_M5.glb',
-      screen: 'images/Space_Apps_Screenshot.webp',
-      saturation: 0.86,
-      glow: 0.36,
+      screen: 'images/Space_Apps_Screenshot.webp?v=20261209',
       matteKeys: true,
       orbit: '0deg 75deg 66%',
       minOrbit: '-30deg 65deg auto',
@@ -221,21 +230,19 @@ const PROJECTS = [
     subtitle: 'Live free PC game giveaway aggregator',
     stage: {
       kind: 'glb',
-      modelClass: 'work-glb--imac',
-      src: 'assets/imac_2021.glb',
-      screen: 'images/free-games.webp',
+      modelClass: 'work-glb--monitor',
+      src: 'assets/asus_pc_gaming_monitor.glb',
+      screen: 'images/free-games.webp?v=20261209',
       screenMaterial: 'Screen',
       flipY: true,
       insetX: 0,
-      insetY: 0.18,
-      saturation: 0.88,
-      glow: 0.34,
-      orbit: '90deg 89deg 76%',
-      minOrbit: '52deg 70deg auto',
-      maxOrbit: '128deg 102deg auto',
-      fov: '23deg',
-      exposure: '1.05',
-      alt: '3D 2021 iMac displaying the Free Game Scraper interface',
+      insetY: 0,
+      orbit: '180deg 78deg 112%',
+      minOrbit: '150deg 62deg auto',
+      maxOrbit: '210deg 92deg auto',
+      fov: '24deg',
+      exposure: '1.08',
+      alt: '3D ASUS gaming monitor displaying the Free Game Finder interface',
       hint: 'Drag to inspect'
     }
   }
@@ -526,7 +533,7 @@ export function installWorkShowcase(grid) {
       item.layer.classList.toggle('is-shown', active);
       item.layer.setAttribute('aria-hidden', String(!active));
       if (active && item.viewer?.dataset.defaultOrbit) {
-        // Keep laptops and iMac facing the user cleanly each time they come into view
+        // Keep laptops and monitors facing the user cleanly each time they come into view
         item.viewer.cameraOrbit = item.viewer.dataset.defaultOrbit;
       }
       if (active && focus) item.row.focus();

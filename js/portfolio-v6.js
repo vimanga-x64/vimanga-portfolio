@@ -455,11 +455,11 @@
       link: 'fittrack.html',
       phones: false,
       shots: [
-        'images/LandingPage-winhacks.webp',
-        'images/Fitness_Dashbaord-Winhacks.webp',
-        'images/Recovery-Dashboard_WInhacks.webp',
-        'images/DailyAnalysis-Winhacks.webp',
-        'images/AI_guided_recovery_tips_advice.webp',
+        'images/LandingPage-winhacks.webp?v=20261209',
+        'images/Fitness_Dashbaord-Winhacks.webp?v=20261209',
+        'images/Recovery-Dashboard_WInhacks.webp?v=20261209',
+        'images/DailyAnalysis-Winhacks.webp?v=20261209',
+        'images/AI_guided_recovery_tips_advice.webp?v=20261209',
       ],
     },
     weatherwise: {
@@ -470,10 +470,10 @@
       link: 'weatherwise.html',
       phones: false,
       shots: [
-        'images/Space_Apps_Screenshot.webp',
-        'images/Nasa-Weathewise_Weather_Recommendation.webp',
-        'images/Nasa-Weathewise_Weather_Recommendation_with_ActiveLayers.webp',
-        'images/Nasa-Weathewise_Activites.webp',
+        'images/Space_Apps_Screenshot.webp?v=20261209',
+        'images/Nasa-Weathewise_Weather_Recommendation.webp?v=20261209',
+        'images/Nasa-Weathewise_Weather_Recommendation_with_ActiveLayers.webp?v=20261209',
+        'images/Nasa-Weathewise_Activites.webp?v=20261209',
       ],
     },
     etutor: {
@@ -517,7 +517,7 @@
       sub: 'Python · Storefront API Aggregator',
       link: 'https://github.com/vimanga-x64/Free-Game-Scraper',
       phones: false,
-      shots: ['images/free-games.webp'],
+      shots: ['images/free-games.webp?v=20261209'],
     },
   };
 
