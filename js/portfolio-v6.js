@@ -131,11 +131,47 @@
 
     transition.ready.then(() => {
       if (finished || activeTransition !== transition) return;
+
+      /* The snapshot's box is not always the viewport measured in CSS pixels:
+         when the page overflows it is the scroll area, and on some scaled
+         displays it is sized in device pixels. Divide by the box we are really
+         clipping, otherwise the circle opens toward the page corner instead of
+         the toggle. */
+      const boxPx = (pseudo) => {
+        const style = getComputedStyle(document.documentElement, pseudo);
+        const px = (value) => {
+          const match = /^([\d.]+)px$/.exec(String(value || '').trim());
+          return match ? parseFloat(match[1]) : 0;
+        };
+        return { w: px(style.width), h: px(style.height) };
+      };
+      const groupBox = boxPx('::view-transition-group(root)');
+      const newBox = boxPx('::view-transition-new(root)');
+      const boxW = groupBox.w || newBox.w || window.innerWidth;
+      const boxH = groupBox.h || newBox.h || window.innerHeight;
+
+      const atX = (x / boxW) * 100;
+      const atY = (y / boxH) * 100;
+      // Keep the 0% hold in the same coordinate space, in case the animation
+      // attaches a frame after the class is dropped.
+      root.style.setProperty('--theme-origin-x', `${atX}%`);
+      root.style.setProperty('--theme-origin-y', `${atY}%`);
+      // Radius that just covers the farthest corner. A percentage circle radius
+      // resolves against sqrt(w² + h²) / sqrt(2), so normalise by that.
+      const reach = Math.hypot(
+        Math.max(x, boxW - x),
+        Math.max(y, boxH - y)
+      );
+      const radius = Math.min(
+        (reach * Math.SQRT2 / Math.hypot(boxW, boxH)) * 100 * 1.02,
+        220
+      );
+
       const anim = document.documentElement.animate(
         {
           clipPath: [
-            `circle(0% at ${xPct}% ${yPct}%)`,
-            `circle(150% at ${xPct}% ${yPct}%)`,
+            `circle(0% at ${atX}% ${atY}%)`,
+            `circle(${radius}% at ${atX}% ${atY}%)`,
           ],
         },
         {
