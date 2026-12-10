@@ -18,6 +18,90 @@
   const $$ = (sel, scope = document) => [...scope.querySelectorAll(sel)];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ------------------------------------------------------- Intro curtain */
+  // Every load: the monarchs cross the name, the curtain lifts, and the page
+  // rises into place. Only reduced-motion visitors go straight to the page.
+  const introEl = $('[data-intro]');
+  const introPage = $('[data-page-surface]');
+  if (introEl && root.classList.contains('intro-pending') && !reducedMotion) {
+    const introVideo = $('[data-intro-butterflies]', introEl);
+    const net = navigator.connection;
+    // Save limited data: the name and loader still carry the intro.
+    const leanNet = !!net && (net.saveData === true || /(^|-)2g$/.test(net.effectiveType || ''));
+    let introLoaded = false;
+    let introExiting = false;
+
+    // The intro always opens at the top, even after a mid-page reload.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const pinTop = () => {
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = previous;
+    };
+    pinTop();
+
+    if (introPage) introPage.setAttribute('inert', '');
+
+    const playIntroFilm = () => {
+      if (!introVideo) return;
+      const src = introVideo.dataset.src;
+      if (src && !introVideo.currentSrc) {
+        introVideo.src = src;
+        introVideo.load();
+      }
+      introVideo.playbackRate = 0.9;
+      const attempt = introVideo.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+    };
+
+    const finishIntro = () => {
+      if (introExiting) return;
+      introExiting = true;
+      root.classList.add('intro-leaving');
+      window.setTimeout(() => { if (introVideo) introVideo.pause(); }, 520);
+      window.setTimeout(() => {
+        introEl.hidden = true;
+        introEl.classList.remove('is-visible');
+        root.classList.remove('intro-pending', 'intro-leaving');
+        if (introPage) introPage.removeAttribute('inert');
+        pinTop();
+        // Release the decoder and its buffers once the curtain is gone.
+        if (introVideo) {
+          introVideo.pause();
+          introVideo.removeAttribute('src');
+          introVideo.load();
+        }
+        window.dispatchEvent(new Event('intro:done'));
+      }, 1250);
+    };
+
+    const settleIntro = () => {
+      if (introLoaded || introExiting) return;
+      introLoaded = true;
+      finishIntro();
+    };
+
+    requestAnimationFrame(() => {
+      introEl.classList.add('is-visible');
+      if (!leanNet) playIntroFilm();
+    });
+
+    // Let the moment breathe, but never hold the page hostage to slow assets.
+    const MIN_DWELL = 1650;
+    const HARD_CAP = 2600;
+    window.setTimeout(settleIntro, MIN_DWELL);
+    window.setTimeout(settleIntro, HARD_CAP);
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', () => window.setTimeout(settleIntro, MIN_DWELL), { once: true });
+    }
+  } else if (introEl && root.classList.contains('intro-pending')) {
+    // No motion allowed (or no controller): show the page immediately.
+    introEl.hidden = true;
+    root.classList.remove('intro-pending', 'intro-leaving');
+    if (introPage) introPage.removeAttribute('inert');
+  }
+
   /* ------------------------------------------------------------- Theme */
   const themeBtn = $('[data-theme-toggle]');
   const themeMeta = $('meta[name="theme-color"]');
@@ -710,7 +794,7 @@
         return 'For my WSU GO senior capstone I worked on a four-person team building a cross-platform student-management prototype. As a Graduate Assistant I also supported 100+ Computer Networks students, which meant explaining technical tradeoffs clearly. I’m comfortable owning a piece and keeping the rest of the team in the loop.';
       }
       if (/why.*(hire|you)|strength|tell me about yourself|introduce yourself|pitch|about you/.test(q)) {
-        return 'I bring 3+ years of production IT ownership plus an M.Sc. in AI (top 15%). I’ve led a zero-downtime migration for 100+ users, cut scrap parts by 40%, sped up data-log retrieval by 60%, and my thesis controller delivered a 44% relative learning gain. I like shipping end-to-end systems that hold up under real constraints.';
+        return 'I bring 3+ years of production IT ownership plus an M.Sc. in AI (top 15%). I’ve led a zero-downtime migration for 100+ users, cut scrap parts by 40%, and my thesis controller delivered a 44% relative learning gain. I like shipping end-to-end systems that hold up under real constraints.';
       }
       if (/thesis|pomdp|dqn|tutor|e-tutor|latency|research|paper|publish/.test(q)) {
         return 'My M.Sc. thesis (University of Windsor, 2026) built a Hybrid POMDP solved with a Deep Q-Network for mobile intelligent tutoring. It jointly picks pedagogy, edge/cloud compute placement, and avatar fidelity — a 44% relative gain in normalized learning with 98.68% of steps under 500 ms. I also co-authored papers on Hypergraph Neural Networks, low-resource Transformer glossing, and clinical ML.';
@@ -721,8 +805,8 @@
       if (/challenge|pressure|team|conflict|deadline|proud|failure|leadership|collaborat|tell me about a time/.test(q)) {
         return 'A good example is my zero-downtime domain migration for 100+ users at Etezazi Industries — I kept services running through the cutover in a defense-manufacturing environment. My thesis is another: a DQN controller that met a 500 ms threshold in 98.68% of steps. I like owning the outcome when the constraints are real.';
       }
-      if (/etezazi|arimac|work|experience|job|intern|information technology|it specialist|windsor|teach|assistant/.test(q)) {
-        return 'I was a Graduate Assistant at the University of Windsor (2025 – Aug 2026), supporting 100+ Computer Networks students. Before that I was IT Specialist (2021–2024) and IT Intern (2021) at Etezazi Industries in the US — I led a zero-downtime 100+ user domain migration, ran server/network/VPN infrastructure, and built a Python inventory workflow that cut scrap parts by 40%. Earlier I was a software engineering intern at Arimac Digital in Sri Lanka.';
+      if (/etezazi|work|experience|job|intern|information technology|it specialist|windsor|teach|assistant/.test(q)) {
+        return 'I was a Graduate Assistant at the University of Windsor (2025 – Aug 2026), supporting 100+ Computer Networks students. Before that I was IT Specialist (2021–2024) and IT Intern (2021) at Etezazi Industries in the US — I led a zero-downtime 100+ user domain migration, ran server/network/VPN infrastructure, and built a Python inventory workflow that cut scrap parts by 40%.';
       }
       if (/project|fittrack|weatherwise|dhammapada|movie|game|built|portfolio/.test(q)) {
         return 'My favorite builds: FitTrack (WinHacks Finalist AI wellness assistant), WeatherWise (NASA Space Apps Earth-observation weather platform), E-Tutor (my thesis adaptive tutoring app), Dhammapada (a calm Flutter daily reader), AI Movie Search (semantic NLP discovery), Free Game Scraper (a Python storefront aggregator), and WSU GO (my Flutter senior capstone).';
@@ -736,7 +820,7 @@
       if (/archive|older|previous|v5|v4|booth/.test(q)) {
         return 'Earlier editions of my portfolio (Original, Studio, Signal Garden, Sketchbook, and Editorial) live at archive.html — tap the red telephone booth in the footer to browse them.';
       }
-      return 'I’m a software engineer and M.Sc. Computer Science (AI) grad in Windsor, Canada with 3+ years in production IT and applied AI research. Ask me about my thesis, stack, Etezazi or Arimac experience, projects, education, or availability — or say “Show me around”.';
+      return 'I’m a software engineer and M.Sc. Computer Science (AI) grad in Windsor, Canada with 3+ years in production IT and applied AI research. Ask me about my thesis, stack, Etezazi experience, projects, education, or availability — or say “Show me around”.';
     };
 
     const appendMsg = (text, who) => {
@@ -1029,19 +1113,15 @@
   if (fieldCanvas && fieldCanvas.getContext) {
     const ctx = fieldCanvas.getContext('2d');
     const host = fieldCanvas.parentElement;
-    const palette = [];
-    let w = 0, h = 0, dpr = 1, stars = [], motes = [], raf = 0, visible = false, last = 0;
+    const palette = { star: '#f4f6ff' };
+    let w = 0, h = 0, dpr = 1, stars = [], raf = 0, visible = false, last = 0;
     let isLight = false;
     const mouse = { x: -9999, y: -9999, on: false };
 
     const readTheme = () => {
-      const cs = getComputedStyle(document.documentElement);
       isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      palette.length = 0;
-      ['--ac-sky', '--ac-violet', '--ac-mint'].forEach((v) => {
-        palette.push(cs.getPropertyValue(v).trim() || '#8ab4ff');
-      });
-      palette.star = isLight ? '#383b4a' : '#eef1ff';
+      // Only dots now: white on the dark field, near-black on the light one.
+      palette.star = isLight ? '#2b2e3a' : '#f4f6ff';
     };
 
     const seed = () => {
@@ -1049,33 +1129,17 @@
       const starCount = Math.round(Math.min(130, Math.max(48, area / 7600)));
       stars = Array.from({ length: starCount }, () => {
         const layer = Math.random(); // 0 = distant, 1 = closer
-        const tinted = Math.random() < 0.24;
-        const glint = tinted && layer > 0.78 && Math.random() < 0.45;
         return {
           x: Math.random() * w,
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * (0.04 + layer * 0.06),
           vy: -(0.025 + layer * 0.075),
-          r: 0.55 + layer * (tinted ? 1.15 : 0.75),
-          c: tinted ? palette[Math.floor(Math.random() * palette.length)] : null,
-          glint,
+          r: 0.5 + layer * 1.05,
           t: Math.random() * Math.PI * 2,
           s: 0.35 + Math.random() * 0.9,
           maxA: 0.3 + layer * 0.55
         };
       });
-
-      const moteCount = Math.round(Math.min(12, Math.max(6, area / 95000)));
-      motes = Array.from({ length: moteCount }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.05,
-        vy: -(0.015 + Math.random() * 0.03),
-        r: 18 + Math.random() * 28,
-        c: palette[Math.floor(Math.random() * palette.length)],
-        t: Math.random() * Math.PI * 2,
-        s: 0.25 + Math.random() * 0.35
-      }));
     };
 
     const resize = () => {
@@ -1093,29 +1157,8 @@
     const draw = (dt) => {
       ctx.clearRect(0, 0, w, h);
 
-      // Soft ambient dust motes for quiet depth
-      for (const m of motes) {
-        if (dt) {
-          m.t += dt * 0.0006 * m.s;
-          m.x += m.vx * dt * 0.05;
-          m.y += m.vy * dt * 0.05;
-          if (m.y < -m.r) { m.y = h + m.r; m.x = Math.random() * w; }
-          if (m.x < -m.r) m.x = w + m.r;
-          if (m.x > w + m.r) m.x = -m.r;
-        }
-        const a = (isLight ? 0.09 : 0.075) * (0.6 + 0.4 * Math.sin(m.t));
-        const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
-        g.addColorStop(0, m.c);
-        g.addColorStop(1, 'transparent');
-        ctx.globalAlpha = a;
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Crisp twilight stars with gentle cursor shimmer
-      const themeScale = isLight ? 0.62 : 0.92;
+      // Plain dots with a gentle cursor shimmer — no glow, no colour.
+      const themeScale = isLight ? 0.7 : 0.92;
       for (const s of stars) {
         let boost = 0;
         if (dt) {
@@ -1142,34 +1185,12 @@
 
         const twinkle = 0.38 + 0.62 * (0.5 + 0.5 * Math.sin(s.t));
         const alpha = Math.min(1, s.maxA * twinkle * themeScale + boost);
-        const col = s.c || palette.star;
 
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = col;
+        ctx.fillStyle = palette.star;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
-
-        if (s.c) {
-          ctx.globalAlpha = alpha * (isLight ? 0.16 : 0.22);
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 3.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Delicate 4-point starlight cross on a handful of foreground stars
-        if (s.glint && alpha > 0.35) {
-          const arm = s.r * (3.6 + boost * 3);
-          ctx.globalAlpha = alpha * (isLight ? 0.35 : 0.5);
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(s.x - arm, s.y);
-          ctx.lineTo(s.x + arm, s.y);
-          ctx.moveTo(s.x, s.y - arm);
-          ctx.lineTo(s.x, s.y + arm);
-          ctx.stroke();
-        }
       }
       ctx.globalAlpha = 1;
     };
@@ -1215,8 +1236,6 @@
 
     new MutationObserver(() => {
       readTheme();
-      stars.forEach((s) => { if (s.c) s.c = palette[Math.floor(Math.random() * palette.length)]; });
-      motes.forEach((m) => { m.c = palette[Math.floor(Math.random() * palette.length)]; });
       draw(0);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }

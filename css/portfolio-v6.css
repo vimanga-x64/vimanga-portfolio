@@ -16,7 +16,7 @@
   --border-strong: rgba(255, 255, 255, 0.16);
   --ink: #f3f3f0;
   --ink-2: #a3a7b3;
-  --ink-3: #6c717e;
+  --ink-3: #787e8c;
   --ink-inv: #101114;
 
   /* Editorial keyword & telemetry accents */
@@ -61,7 +61,7 @@
   --border-strong: rgba(16, 18, 23, 0.17);
   --ink: #121317;
   --ink-2: #4e525e;
-  --ink-3: #7f8492;
+  --ink-3: #6b707e;
   --ink-inv: #faf9f6;
 
   --ac-amber: #b87400;
@@ -746,6 +746,14 @@ a.kw:hover {
 }
 
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --cta-bloom-x: 58%;
+  --cta-bloom-edge: #ff7f98;
+  --cta-bloom-coral: #ff9a80;
+  --cta-bloom-middle: #ffbf7d;
+  --cta-bloom-center: #48cfb8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -766,9 +774,79 @@ a.kw:hover {
   color: var(--ink-inv);
 }
 
-.btn--primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+/* Layered CTA bloom — pastel colour fields roll open through the pill on
+   hover, closing again when the pointer leaves. */
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: var(--cta-bloom-x);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.btn::before {
+  width: 96%;
+  background: var(--cta-bloom-coral);
+  transition: transform 0.7s 0.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.btn::after {
+  width: 74%;
+  background: var(--cta-bloom-middle);
+  transition: transform 0.75s 0.12s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Label and arrow stay above the colour fields. */
+.btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn > .cta-bloom {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--cta-bloom-x);
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cta-bloom-center);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  color: #0b0b0a;
+  background: var(--cta-bloom-edge);
+  transform: translateY(-2px);
+}
+
+.btn--primary:hover::before,
+.btn--primary:focus-visible::before,
+.btn--primary:hover::after,
+.btn--primary:focus-visible::after {
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0s;
+}
+
+.btn--primary:hover > .cta-bloom,
+.btn--primary:focus-visible > .cta-bloom {
+  transform: translate(-50%, -50%) scale(3.1);
+  transition-duration: 0.54s;
+  transition-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .btn::after,
+  .btn > .cta-bloom { transition: none; }
 }
 
 .btn--ghost {
@@ -1284,6 +1362,35 @@ a.kw:hover {
   max-width: 66ch;
 }
 
+/* Short duty lines under an entry — the systems the role actually ran. */
+.exp-ledger__points {
+  display: grid;
+  gap: 3px;
+  margin-top: 10px;
+  max-width: 66ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  list-style: none;
+}
+
+.exp-ledger__points li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.exp-ledger__points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.64em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
 .exp-ledger__date {
   display: inline-flex;
   align-items: center;
@@ -1432,6 +1539,7 @@ a.kw:hover {
 .exp-flow.flow-ready .is-in .exp-ledger__main > :nth-child(1) { transition-delay: 0.1s; }
 .exp-flow.flow-ready .is-in .exp-ledger__main > :nth-child(2) { transition-delay: 0.17s; }
 .exp-flow.flow-ready .is-in .exp-ledger__main > :nth-child(3) { transition-delay: 0.24s; }
+.exp-flow.flow-ready .is-in .exp-ledger__main > :nth-child(4) { transition-delay: 0.3s; }
 .exp-flow.flow-ready .is-in .exp-ledger__date { transition-delay: 0.3s; }
 
 .exp-ledger__row::after {
@@ -1483,6 +1591,7 @@ a.kw:hover {
 
 .edu {
   --edu-tint: var(--ac-sky);
+  --edu-year: var(--ink);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1494,7 +1603,8 @@ a.kw:hover {
   border-radius: 22px;
   border: 1px solid var(--border);
   background:
-    radial-gradient(420px 220px at 96% 0%, color-mix(in oklab, var(--edu-tint) 7%, transparent), transparent 70%),
+    radial-gradient(420px 220px at 96% 0%, color-mix(in oklab, var(--edu-tint) 12%, transparent), transparent 70%),
+    radial-gradient(320px 200px at 4% 100%, color-mix(in oklab, var(--edu-tint-2, var(--edu-tint)) 9%, transparent), transparent 72%),
     var(--bg-elev);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.08) inset,
@@ -1510,7 +1620,7 @@ a.kw:hover {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(420px 240px at 88% 8%, color-mix(in oklab, var(--edu-tint) 22%, transparent), transparent 70%);
+  background: radial-gradient(420px 240px at 88% 8%, color-mix(in oklab, var(--edu-tint-2, var(--edu-tint)) 22%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity 0.5s var(--ease);
 }
@@ -1528,14 +1638,29 @@ a.kw:hover {
   mask-image: radial-gradient(65% 65% at 88% 12%, #000, transparent 72%);
 }
 
+/* Flag hues from the cards' own countries: Canada red and white, the United
+   States red, white and blue. */
+.edu--sky {
+  --edu-tint: #d5232e;
+  --edu-tint-2: #ffffff;
+  --edu-year: #d5232e;
+  /* White rim, like the flag's white band. */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 16px 36px -24px rgba(0, 0, 0, 0.72);
+}
+
 .edu--violet {
-  --edu-tint: var(--ac-violet);
+  --edu-tint: #3a63c8;
+  --edu-tint-2: #d5232e;
+  --edu-year: #3a63c8;
 }
 
 [data-theme="light"] .edu {
   border-color: var(--border);
   background:
-    radial-gradient(420px 220px at 96% 0%, color-mix(in oklab, var(--edu-tint) 8%, transparent), transparent 70%),
+    radial-gradient(420px 220px at 96% 0%, color-mix(in oklab, var(--edu-tint) 11%, transparent), transparent 70%),
+    radial-gradient(320px 200px at 4% 100%, color-mix(in oklab, var(--edu-tint-2, var(--edu-tint)) 10%, transparent), transparent 72%),
     #ffffff;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 14px 32px -24px rgba(20, 20, 19, 0.22);
 }
@@ -1569,8 +1694,8 @@ a.kw:hover {
   z-index: -1;
   font: 400 clamp(64px, 7vw, 88px)/1 var(--serif);
   letter-spacing: -0.04em;
-  color: var(--ink);
-  opacity: 0.09;
+  color: var(--edu-year);
+  opacity: 0.14;
   pointer-events: none;
   user-select: none;
   -webkit-mask-image: radial-gradient(115% 115% at 78% 22%, #000 52%, transparent 98%);
@@ -1580,7 +1705,7 @@ a.kw:hover {
 
 .edu:hover .edu__year,
 .edu:focus-visible .edu__year {
-  opacity: 0.15;
+  opacity: 0.22;
   transform: translate(-5px, 3px);
 }
 
@@ -1772,6 +1897,11 @@ a.kw:hover {
   color: var(--ink-3);
 }
 
+/* Second line: the enterprise IT systems, kept quieter than the tools above. */
+.stack__domains--it {
+  margin-top: 8px;
+}
+
 /* --------------------------------------------------------------------------
    04 / Contact — serene twilight starfield, editorial ledger & frosted form
    -------------------------------------------------------------------------- */
@@ -1780,26 +1910,6 @@ a.kw:hover {
   isolation: isolate;
   overflow: hidden;
   padding: clamp(72px, 10vh, 108px) 0;
-}
-
-.section--field::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(54% 68% at 84% 16%, color-mix(in oklab, var(--ac-violet) 16%, transparent), transparent 72%),
-    radial-gradient(48% 60% at 10% 90%, color-mix(in oklab, var(--ac-sky) 13%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 50% 50%, color-mix(in oklab, #1c1b36 42%, transparent), transparent 78%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
-}
-
-[data-theme="light"] .section--field::before {
-  background:
-    radial-gradient(54% 68% at 84% 16%, color-mix(in oklab, var(--ac-violet) 11%, transparent), transparent 72%),
-    radial-gradient(48% 60% at 10% 90%, color-mix(in oklab, var(--ac-sky) 10%, transparent), transparent 70%);
 }
 
 .contact-field {
@@ -1834,6 +1944,13 @@ a.kw:hover {
   font-size: 14.5px;
   line-height: 1.72;
   color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.profile-note__lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
   max-width: 44ch;
 }
 
@@ -3130,6 +3247,141 @@ dialog.modal[open] {
 }
 
 /* --------------------------------------------------------------------------
+   Loading intro — monarchs over the name, then the page settles up
+   -------------------------------------------------------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: none;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  border-radius: 0;
+  color: #f3f3f0;
+  background: #000;
+}
+
+html.intro-pending .intro { display: grid; }
+html.intro-pending { overflow: hidden; scrollbar-gutter: stable; }
+.intro[hidden] { display: none !important; }
+
+/* A whisper of film grain gives the black stage depth. */
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.intro__sky {
+  position: absolute;
+  inset: -3% -2%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease 0.1s;
+  mask-image: radial-gradient(74% 68% at 50% 46%, #000 30%, rgba(0, 0, 0, 0.5) 62%, transparent 88%);
+  -webkit-mask-image: radial-gradient(74% 68% at 50% 46%, #000 30%, rgba(0, 0, 0, 0.5) 62%, transparent 88%);
+}
+
+.intro.is-visible .intro__sky { opacity: 1; }
+
+.intro__butterflies {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center 50%;
+  opacity: 0;
+  transform: scale(1.045);
+  animation: intro-film-drift 9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 1s ease;
+}
+
+@keyframes intro-film-drift { to { transform: scale(1); } }
+
+.intro.is-visible .intro__butterflies { opacity: 1; }
+
+.intro__stage {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  width: min(900px, calc(100vw - 48px));
+  padding: 24px 0;
+  text-align: center;
+}
+
+.intro__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.16em;
+  margin: 0;
+  font: 400 clamp(2.9rem, 8.6vw, 6.1rem)/1.02 var(--serif);
+  letter-spacing: -0.04em;
+  color: #f8f5ed;
+}
+
+.intro__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(9px);
+  transition: opacity 1.05s ease, transform 1.3s var(--ease), filter 1.15s ease;
+}
+
+.intro.is-visible .intro__word { opacity: 1; transform: none; filter: none; }
+.intro.is-visible .intro__word:nth-child(2) { transition-delay: 0.14s; }
+
+.intro__word--em { font-style: italic; color: rgba(248, 245, 237, 0.62); }
+
+/* The curtain lifts away; the portfolio rises to meet it. */
+html.intro-pending.intro-leaving .intro {
+  transform: translate3d(0, -101%, 0);
+  border-radius: 0 0 50% 50% / 0 0 9vh 9vh;
+  transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1), border-radius 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html.intro-pending.intro-leaving .intro__stage {
+  opacity: 0;
+  transform: translate3d(0, -20px, 0);
+  transition: opacity 0.5s ease, transform 0.8s var(--ease);
+}
+
+html.intro-pending.intro-leaving .intro__sky { opacity: 0; transition: opacity 0.7s ease; }
+
+html.intro-pending .page-surface {
+  opacity: 0;
+  translate: 0 5vh;
+}
+
+html.intro-pending.intro-leaving .page-surface {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.95s ease 0.1s, translate 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* If the controller never runs, never leave the page behind the curtain. */
+@keyframes intro-failsafe-page { to { opacity: 1; translate: 0 0; } }
+@keyframes intro-failsafe-curtain { to { opacity: 0; visibility: hidden; } }
+
+html.intro-pending .intro { animation: intro-failsafe-curtain 0.4s ease 9s forwards; }
+html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s forwards; }
+
+@media (max-height: 460px) {
+  .intro__stage { gap: 18px; }
+  .intro__name { font-size: clamp(2rem, 9vw, 3rem); }
+}
+
+/* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
@@ -3234,4 +3486,6 @@ dialog.modal[open] {
     transition-duration: 0.01ms !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
+  html.intro-pending .intro { display: none !important; animation: none; }
+  html.intro-pending .page-surface { opacity: 1; translate: none; animation: none; }
 }

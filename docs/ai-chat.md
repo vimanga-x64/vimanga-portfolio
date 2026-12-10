@@ -12,10 +12,12 @@ section selector sends only the parts that match the question.
   prompts around 1-3 KB and leaves room under the free tier's tokens-per-minute
   limit, so fewer answers fall back to the keyword replies.
 - **Curated answers:** `QUICK_ANSWERS` handles the high-risk recruiter questions
-  first (salary, authorization, GPA, references, weakness, company fit, teamwork,
-  behavioral examples, intro, why-hire). These return without a model call, so
-  they cannot invent a number or a company value. The model answers everything
-  else from the retrieved sections.
+  first (salary, authorization, start date, GPA, references, weakness, company fit,
+  teamwork, behavioral examples, intro, why-hire, the IT-to-software switch, the
+  missing full-time software title, the thesis in plain words, the five-year plan,
+  why the search is happening now, and questions to ask the team). These return
+  without a model call, so they cannot invent a number or a company value. The
+  model answers everything else from the retrieved sections.
 - **Hosting:** `cloudflare/worker.mjs` - Cloudflare Workers free plan,
   100,000 requests/day, no cold starts.
 - **Fallback:** if the endpoint is missing, rate-limited, or offline, the widget

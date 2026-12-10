@@ -19,6 +19,11 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
     })();
+    // Every load: the intro curtain waits in CSS before the first paint.
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) document.documentElement.classList.add('intro-pending');
+    })();
   </script>
   <title>Vimanga Umange — Software Engineer &amp; Applied AI</title>
   <meta name="description"
@@ -53,12 +58,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/portfolio-v6.css?v=45">
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=71">
   <link rel="stylesheet" href="css/optics.css?v=4">
 </head>
 
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================== INTRO -->
+  <div class="intro" data-intro aria-hidden="true">
+    <div class="intro__sky">
+      <video class="intro__butterflies" data-intro-butterflies data-src="videos/butterflies-intro.webm?v=2"
+        muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    </div>
+    <div class="intro__stage">
+      <p class="intro__name">
+        <span class="intro__word">Vimanga</span>
+        <span class="intro__word intro__word--em">Umange.</span>
+      </p>
+    </div>
+  </div>
 
   <!-- Fixed under-layer revealed only by pulling past the real page bottom -->
   <div class="beyond" data-footer-signoff aria-hidden="true">
@@ -158,7 +177,7 @@
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--primary" href="#work"><i class="cta-bloom" aria-hidden="true"></i><span>Explore my work <span aria-hidden="true">↓</span></span></a>
           <a class="text-action" href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
         </div>
        </div>
@@ -176,9 +195,6 @@
             <p class="section__eyebrow">01 / Selected work</p>
             <h2 id="work-heading" class="section__title">Selected <em>work.</em></h2>
           </div>
-          <p class="section__sub">
-            Six projects across mobile AI, geospatial maps, and full-stack tools. Hover or select to explore in 3D.
-          </p>
         </header>
 
         <div class="work-grid">
@@ -363,9 +379,6 @@
             <p class="section__eyebrow">02 / Research &amp; Writing</p>
             <h2 id="research-heading" class="section__title">Papers worth building on.</h2>
           </div>
-          <p class="section__sub">
-            Four publications spanning adaptive learning, hypergraph neural networks, low-resource NLP, and clinical ML.
-          </p>
         </header>
 
         <ol class="paper-list">
@@ -448,9 +461,7 @@
             <p class="section__eyebrow">03 / Experience</p>
             <h2 id="exp-heading" class="section__title">Experience &amp; <em>education.</em></h2>
           </div>
-          <p class="section__sub">
-            Hiring? The complete timeline, references, and coursework are in my <a class="kw kw--sky" href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>.
-          </p>
+          <p class="section__sub">Hiring? Timeline, references and coursework: <a class="kw kw--sky" href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>.</p>
         </header>
 
         <div class="exp-flow" data-exp-flow>
@@ -470,6 +481,11 @@
               <h3>Etezazi Industries</h3>
               <p class="exp-ledger__role">IT Specialist · Wichita, USA</p>
               <p class="exp-ledger__desc">Migrated 100+ users to a new domain with zero downtime; ran identity, VPN, firewall, server, and database infrastructure. Built a Python inventory workflow that cut scrap parts by 40%.</p>
+              <ul class="exp-ledger__points">
+                <li>Active Directory, Group Policy, DNS and DHCP across Windows Server; Hyper-V virtual machines.</li>
+                <li>Microsoft 365 and Exchange Online: mailboxes, licences, distribution groups and mail flow.</li>
+                <li>SSL VPN and SonicWall firewalls; SQL, SharePoint, file and print servers.</li>
+              </ul>
             </div>
             <span class="exp-ledger__date">2021 — 2024</span>
           </li>
@@ -478,7 +494,7 @@
             <div class="exp-ledger__main">
               <h3>Etezazi Industries</h3>
               <p class="exp-ledger__role">IT Intern · Wichita, USA</p>
-              <p class="exp-ledger__desc">Resolved 200+ IT requests through centralized monitoring, kept operational databases healthy, and authored SQL reporting pipelines.</p>
+              <p class="exp-ledger__desc">Resolved 200+ IT support tickets in Zendesk against SLA targets, kept operational databases healthy, and authored SQL reporting pipelines.</p>
             </div>
             <span class="exp-ledger__date">2021</span>
           </li>
@@ -590,6 +606,7 @@
             </li>
           </ul>
           <p class="stack__domains">Also fluent in: Reinforcement Learning · Graph Neural Networks · Networking &amp; Security · REST APIs</p>
+          <p class="stack__domains stack__domains--it">Systems &amp; IT: Windows Server · Active Directory · Microsoft 365 · Hyper-V · SonicWall</p>
         </div>
       </div>
     </section>
@@ -603,13 +620,13 @@
             <p class="section__eyebrow">04 / Contact</p>
             <h2 id="contact-heading" class="section__title">Have a problem <em>worth solving?</em></h2>
           </div>
-          <p class="section__sub">
-            Tell me what you’re building, where it’s stuck, or the team you’re hiring for. I usually reply within two working days.
-          </p>
         </header>
 
         <div class="contact-grid">
           <div class="profile-note" data-reveal>
+            <p class="profile-note__lead">
+              Tell me what you’re building, where it’s stuck, or the team you’re hiring for. I usually reply within two working days.
+            </p>
             <p>
               I work best where research rigor meets real shipping constraints — full-stack engineering, applied AI, and systems that have to stay reliable long after the demo.
             </p>
@@ -639,6 +656,7 @@
             <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-foot">
               <button class="btn btn--primary" type="submit" data-contact-submit>
+                <i class="cta-bloom" aria-hidden="true"></i>
                 <span data-contact-submit-label>Send message</span>
                 <b aria-hidden="true" style="font-weight:500">↗</b>
               </button>
@@ -730,7 +748,7 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
-        <a class="btn btn--primary" style="min-height:34px;padding:0 14px;font-size:12.5px" href="fittrack.html" data-pmodal-link>Open ↗</a>
+        <a class="btn btn--primary" style="min-height:34px;padding:0 14px;font-size:12.5px" href="fittrack.html" data-pmodal-link><i class="cta-bloom" aria-hidden="true"></i><span>Open ↗</span></a>
         <button class="modal__close" type="button" data-pmodal-close aria-label="Close preview">×</button>
       </div>
     </div>
@@ -768,9 +786,9 @@
   </aside>
 
   <script src="js/contact-form.js?v=20261109" defer></script>
-  <script src="js/portfolio-v6.js?v=53" defer></script>
+  <script src="js/portfolio-v6.js?v=62" defer></script>
   <script src="js/model-viewer-loader.js?v=20261208" defer></script>
-  <script type="module" src="js/optics.js?v=12"></script>
+  <script type="module" src="js/optics.js?v=14"></script>
 </body>
 
 </html>
