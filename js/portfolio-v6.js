@@ -588,6 +588,88 @@
     let closeTimer = 0;
     let tourTimers = [];
 
+    /* Drag the panel by its header. A press that moves more than a few pixels
+       becomes a drag; a press that stays put is still a click, so the header
+       keeps its close action. Left/top are used after the first drag so the
+       position survives closing and reopening the panel. */
+    const askHead = $('.ai-chat__head', askChat);
+    if (askHead) {
+      askHead.title = 'Drag to move - click to close';
+      askHead.setAttribute('aria-description', 'Drag to move, or click to close');
+    }
+    const DRAG_MARGIN = 8;
+    let dragState = null;
+    let dragEndedAt = 0;
+
+    const clampAskPosition = (left, top) => {
+      const width = askChat.offsetWidth || 352;
+      const height = askChat.offsetHeight || 420;
+      // Fixed positioning is resolved against the layout viewport, which
+      // excludes a desktop scrollbar; innerWidth would allow a small overshoot.
+      const viewportW = document.documentElement.clientWidth || window.innerWidth;
+      const viewportH = document.documentElement.clientHeight || window.innerHeight;
+      const maxLeft = Math.max(DRAG_MARGIN, viewportW - width - DRAG_MARGIN);
+      const maxTop = Math.max(DRAG_MARGIN, viewportH - height - DRAG_MARGIN);
+      return {
+        left: Math.min(Math.max(DRAG_MARGIN, left), maxLeft),
+        top: Math.min(Math.max(DRAG_MARGIN, top), maxTop),
+      };
+    };
+
+    const placeAsk = (left, top) => {
+      const next = clampAskPosition(left, top);
+      askChat.style.left = `${next.left}px`;
+      askChat.style.top = `${next.top}px`;
+      askChat.style.right = 'auto';
+      askChat.style.bottom = 'auto';
+    };
+
+    askHead?.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || dragState) return;
+      const rect = askChat.getBoundingClientRect();
+      dragState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        moved: false,
+      };
+      askHead.setPointerCapture?.(event.pointerId);
+    });
+
+    askHead?.addEventListener('pointermove', (event) => {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const dx = event.clientX - dragState.startX;
+      const dy = event.clientY - dragState.startY;
+      if (!dragState.moved && Math.hypot(dx, dy) < 5) return;
+      if (!dragState.moved) {
+        dragState.moved = true;
+        askChat.classList.add('is-dragging');
+      }
+      event.preventDefault();
+      placeAsk(dragState.left + dx, dragState.top + dy);
+    });
+
+    const endAskDrag = (event) => {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const moved = dragState.moved;
+      dragState = null;
+      askChat.classList.remove('is-dragging');
+      if (askHead.hasPointerCapture?.(event.pointerId)) {
+        askHead.releasePointerCapture(event.pointerId);
+      }
+      if (moved) dragEndedAt = performance.now();
+    };
+
+    askHead?.addEventListener('pointerup', endAskDrag);
+    askHead?.addEventListener('pointercancel', endAskDrag);
+
+    window.addEventListener('resize', () => {
+      if (!askChat.style.left || askChat.hidden) return;
+      placeAsk(parseFloat(askChat.style.left), parseFloat(askChat.style.top));
+    });
+
     /* Model endpoint from <meta name="vimanga-chat-api">. When it is empty the
        widget only tries the same-origin route on a local preview; on the public
        static site it goes straight to the keyword answers, so visitors never
@@ -606,28 +688,55 @@
 
     const answerFor = (raw) => {
       const q = raw.toLowerCase();
+      if (/salary|compensation|\bpay\b|package|\brate\b/.test(q)) {
+        return 'I don’t publish salary expectations — compensation is best discussed directly. Email vimangau@gmail.com and we can talk numbers.';
+      }
+      if (/authoriz|visa|sponsor|work permit|legally|relocat|notice period|start date|when can you start|available to start/.test(q)) {
+        return 'Those details are best confirmed directly rather than guessed. Email vimangau@gmail.com and I’ll give you an accurate answer.';
+      }
+      if (/reference/.test(q)) {
+        return 'References are available on request — email vimangau@gmail.com and I’ll connect you.';
+      }
+      if (/gpa|grade|marks|percentage/.test(q)) {
+        return 'I finished in the top 15% of my M.Sc. program at the University of Windsor. A numeric GPA isn’t published; email vimangau@gmail.com if you need it.';
+      }
+      if (/why.*(company|work here|want to work)|company.*fit/.test(q)) {
+        return 'That depends on the team and the role, so I’d rather not guess from here — email vimangau@gmail.com and I’ll give you a specific answer.';
+      }
+      if (/weakness|failure|conflict|disagree|criticism/.test(q)) {
+        return 'I’d rather discuss that honestly in an interview than script it here. Email vimangau@gmail.com and we can set up a conversation.';
+      }
+      if (/teamwork|worked on a team|collaborat|team project/.test(q)) {
+        return 'For my WSU GO senior capstone I worked on a four-person team building a cross-platform student-management prototype. As a Graduate Assistant I also supported 100+ Computer Networks students, which meant explaining technical tradeoffs clearly. I’m comfortable owning a piece and keeping the rest of the team in the loop.';
+      }
+      if (/why.*(hire|you)|strength|tell me about yourself|introduce yourself|pitch|about you/.test(q)) {
+        return 'I bring 3+ years of production IT ownership plus an M.Sc. in AI (top 15%). I’ve led a zero-downtime migration for 100+ users, cut scrap parts by 40%, sped up data-log retrieval by 60%, and my thesis controller delivered a 44% relative learning gain. I like shipping end-to-end systems that hold up under real constraints.';
+      }
       if (/thesis|pomdp|dqn|tutor|e-tutor|latency|research|paper|publish/.test(q)) {
         return 'My M.Sc. thesis (University of Windsor, 2026) built a Hybrid POMDP solved with a Deep Q-Network for mobile intelligent tutoring. It jointly picks pedagogy, edge/cloud compute placement, and avatar fidelity — a 44% relative gain in normalized learning with 98.68% of steps under 500 ms. I also co-authored papers on Hypergraph Neural Networks, low-resource Transformer glossing, and clinical ML.';
       }
       if (/stack|skill|tech|language|python|react|pytorch|flutter|tool/.test(q)) {
         return 'My core stack: Python, TypeScript, React, PyTorch, FastAPI, Node.js, Flutter/Dart, SQL, MongoDB, Docker, Google Cloud, plus OpenAI & Hugging Face APIs — backed by hands-on networking and systems work (TCP/IP, Wireshark, identity, servers).';
       }
-      if (/etezazi|work|experience|job|intern|it|windsor|teach|assistant/.test(q)) {
-        return 'I was a Graduate Assistant at the University of Windsor (2025 – Aug 2026), supporting 100+ Computer Networks students. Before that I was IT Specialist (2021–2024) and IT Intern (2021) at Etezazi Industries in the US — I led a zero-downtime 100+ user domain migration, ran server/network/VPN infrastructure, and built a Python inventory workflow that cut scrap parts by 40%.';
+      if (/challenge|pressure|team|conflict|deadline|proud|failure|leadership|collaborat|tell me about a time/.test(q)) {
+        return 'A good example is my zero-downtime domain migration for 100+ users at Etezazi Industries — I kept services running through the cutover in a defense-manufacturing environment. My thesis is another: a DQN controller that met a 500 ms threshold in 98.68% of steps. I like owning the outcome when the constraints are real.';
+      }
+      if (/etezazi|arimac|work|experience|job|intern|information technology|it specialist|windsor|teach|assistant/.test(q)) {
+        return 'I was a Graduate Assistant at the University of Windsor (2025 – Aug 2026), supporting 100+ Computer Networks students. Before that I was IT Specialist (2021–2024) and IT Intern (2021) at Etezazi Industries in the US — I led a zero-downtime 100+ user domain migration, ran server/network/VPN infrastructure, and built a Python inventory workflow that cut scrap parts by 40%. Earlier I was a software engineering intern at Arimac Digital in Sri Lanka.';
       }
       if (/project|fittrack|weatherwise|dhammapada|movie|game|built|portfolio/.test(q)) {
-        return 'My favorite builds: FitTrack (WinHacks Finalist AI wellness assistant), WeatherWise (NASA Space Apps Earth-observation weather platform), E-Tutor (my thesis adaptive tutoring app), Dhammapada (a calm Flutter daily reader), AI Movie Search (semantic NLP discovery), and Free Game Scraper (a Python storefront aggregator).';
-      }
-      if (/hire|role|available|open|contact|email|resume|cv|location|where/.test(q)) {
-        return 'I’m based in Windsor, Canada and open to software engineering, applied AI, and full-stack roles or collaborations. Email me at vimangau@gmail.com, use the contact form at the bottom of the page, or grab my Résumé PDF from the hero links.';
+        return 'My favorite builds: FitTrack (WinHacks Finalist AI wellness assistant), WeatherWise (NASA Space Apps Earth-observation weather platform), E-Tutor (my thesis adaptive tutoring app), Dhammapada (a calm Flutter daily reader), AI Movie Search (semantic NLP discovery), Free Game Scraper (a Python storefront aggregator), and WSU GO (my Flutter senior capstone).';
       }
       if (/edu|degree|school|university|msc|bsc|wichita/.test(q)) {
-        return 'I hold an M.Sc. in Computer Science (AI specialization, Top 15%) from the University of Windsor (2026) and a B.Sc. in Computer Science from Wichita State University, Kansas (2021).';
+        return 'I hold an M.Sc. in Computer Science (AI specialization, Top 15%) from the University of Windsor (expected October 2026) and a B.Sc. in Computer Science from Wichita State University, Kansas (2021).';
+      }
+      if (/hire|role|available|open|contact|email|phone|call|linkedin|github|resume|cv|location|where|based/.test(q)) {
+        return 'I’m based in Windsor, Canada and open to software engineering, applied AI/ML, full-stack, and systems roles. Email vimangau@gmail.com, call +1 519 816 9683, or grab my Résumé PDF from the site.';
       }
       if (/archive|older|previous|v5|v4|booth/.test(q)) {
         return 'Earlier editions of my portfolio (Original, Studio, Signal Garden, Sketchbook, and Editorial) live at archive.html — tap the red telephone booth in the footer to browse them.';
       }
-      return 'Good question! I’m a Software Engineer and M.Sc. Computer Science (AI) grad in Windsor, Canada with 3+ years in production IT and applied AI research. Try asking about my Master’s thesis, tech stack, Etezazi experience, projects, or availability — or say “Show me around”.';
+      return 'I’m a software engineer and M.Sc. Computer Science (AI) grad in Windsor, Canada with 3+ years in production IT and applied AI research. Ask me about my thesis, stack, Etezazi or Arimac experience, projects, education, or availability — or say “Show me around”.';
     };
 
     const appendMsg = (text, who) => {
@@ -771,6 +880,9 @@
       askChat.hidden = false;
       askChat.setAttribute('aria-hidden', 'false');
       void askChat.offsetWidth;
+      if (askChat.style.left) {
+        placeAsk(parseFloat(askChat.style.left), parseFloat(askChat.style.top));
+      }
       askChat.classList.add('is-open');
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       document.documentElement.addEventListener('pointerleave', resetEyes);
@@ -794,7 +906,14 @@
     $$('[data-ask-open]').forEach((btn) =>
       btn.addEventListener('click', () => (isOpen ? closeAsk() : openAsk()))
     );
-    askClose?.addEventListener('click', closeAsk);
+    askClose?.addEventListener('click', () => {
+      // A drag releases over the header and would otherwise close the panel.
+      if (dragEndedAt && performance.now() - dragEndedAt < 400) {
+        dragEndedAt = 0;
+        return;
+      }
+      closeAsk();
+    });
 
     askForm?.addEventListener('submit', (e) => {
       e.preventDefault();
