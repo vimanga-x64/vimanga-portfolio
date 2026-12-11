@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Cloudflare Worker entry point for the "Ask AI Vimanga" endpoint.
+   Cloudflare Worker entry point for the "Ask AI Vimanga" endpoint and the
+   private visit counter's location lookup.
    Free plan: 100,000 requests/day, no cold starts, no credit card.
 
    Deploy:
@@ -52,7 +53,7 @@ function corsHeaders(origin) {
   };
   if (origin) {
     headers['access-control-allow-origin'] = origin;
-    headers['access-control-allow-methods'] = 'POST, OPTIONS';
+    headers['access-control-allow-methods'] = 'GET, POST, OPTIONS';
     headers['access-control-allow-headers'] = 'content-type';
     headers['access-control-max-age'] = '86400';
   }
@@ -74,6 +75,24 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: origin ? 204 : 403, headers: corsHeaders(origin) });
     }
+
+    // Coarse location for the private visit counter. Cloudflare provides the
+    // country and city from the request; this route does not store the IP.
+    if (url.pathname === '/api/geo') {
+      if (request.method !== 'GET') {
+        return json({ error: 'method_not_allowed' }, 405, origin);
+      }
+      if (!origin) {
+        return json({ error: 'origin_not_allowed' }, 403, null);
+      }
+      const cf = request.cf || {};
+      return json({
+        country: cf.country || '',
+        city: cf.city || '',
+        region: cf.region || '',
+      }, 200, origin);
+    }
+
     if (url.pathname !== '/' && url.pathname !== '/api/chat') {
       return json({ error: 'not_found' }, 404, origin);
     }

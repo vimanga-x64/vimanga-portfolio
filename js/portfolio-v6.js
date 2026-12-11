@@ -841,7 +841,7 @@
         return 'My favorite builds: FitTrack (WinHacks Finalist AI wellness assistant), WeatherWise (NASA Space Apps Earth-observation weather platform), E-Tutor (my thesis adaptive tutoring app), Dhammapada (a calm Flutter daily reader), AI Movie Search (semantic NLP discovery), Free Game Scraper (a Python storefront aggregator), and WSU GO (my Flutter senior capstone).';
       }
       if (/edu|degree|school|university|msc|bsc|wichita/.test(q)) {
-        return 'I hold an M.Sc. in Computer Science (AI specialization, Top 15%) from the University of Windsor (expected October 2026) and a B.Sc. in Computer Science from Wichita State University, Kansas (2021).';
+        return 'I hold an M.Sc. in Computer Science (AI specialization, Top 15%) from the University of Windsor (completed October 2026) and a B.Sc. in Computer Science from Wichita State University, Kansas (2021).';
       }
       if (/hire|role|available|open|contact|email|phone|call|linkedin|github|resume|cv|location|where|based/.test(q)) {
         return 'I’m based in Windsor, Canada and open to software engineering, applied AI/ML, full-stack, and systems roles. Email vimangau@gmail.com, call +1 519 816 9683, or grab my Résumé PDF from the site.';
@@ -902,7 +902,7 @@
       clearTour();
       const stops = [
         { sel: '#work', note: 'First up: Selected Work — six projects across mobile AI, NASA Earth data, and full-stack tools.' },
-        { sel: '#research', note: 'Next: Research & Writing — four publications led by my Hybrid POMDP mobile tutoring thesis.' },
+        { sel: '#research', note: 'Next: Research & Writing — four research papers led by my Hybrid POMDP mobile tutoring thesis.' },
         { sel: '#experience', note: 'Here’s Experience, Education & my everyday tech stack — UWindsor GA, Etezazi Industries, and M.Sc. AI.' },
         { sel: '#contact', note: 'And at the bottom: get in touch, or tap the red telephone booth in the footer to explore earlier editions.' },
       ].filter((s) => $(s.sel));

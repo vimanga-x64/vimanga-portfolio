@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// Owner-only access. The UID below is the Firebase Authentication user
+// created in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'WrgWh81867Sh5bTu0ihvlHN1B8s2';
+    }
+
+    function validText(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    // Notes, applications and drafts live under the owner's user document.
+    match /users/{uid}/{collection}/{docId} {
+      allow read, write: if isOwner()
+        && uid == request.auth.uid
+        && collection in ['notes', 'applications', 'drafts'];
+    }
+
+    // Anyone may record one page view. Only the owner may read the log.
+    match /pageViews/{viewId} {
+      allow create: if validText(request.resource.data.path, 200)
+        && validText(request.resource.data.sessionId, 64)
+        && request.resource.data.sessionId.size() >= 8
+        && (!('referrer' in request.resource.data)
+          || validText(request.resource.data.referrer, 300))
+        && (!('device' in request.resource.data)
+          || validText(request.resource.data.device, 20))
+        && (!('browser' in request.resource.data)
+          || validText(request.resource.data.browser, 40))
+        && (!('country' in request.resource.data)
+          || validText(request.resource.data.country, 80))
+        && (!('city' in request.resource.data)
+          || validText(request.resource.data.city, 80))
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time;
+      allow read: if isOwner();
+      allow update, delete: if false;
+    }
+
+    // Time on page. The page writes one small document when it is hidden.
+    match /pageDurations/{durationId} {
+      allow create: if validText(request.resource.data.path, 200)
+        && validText(request.resource.data.sessionId, 64)
+        && request.resource.data.sessionId.size() >= 8
+        && request.resource.data.duration is number
+        && request.resource.data.duration >= 1
+        && request.resource.data.duration <= 1800
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt <= request.time;
+      allow read: if isOwner();
+      allow update, delete: if false;
+    }
+
+    // A preview is a snapshot of a draft. The document ID is the secret link.
+    // The get rule refuses an expired link, so no server function is needed.
+    match /sharedPreviews/{token} {
+      allow get: if resource.data.expiresAt > request.time || isOwner();
+      allow list: if isOwner();
+      allow create: if isOwner()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time;
+      allow update, delete: if isOwner();
+    }
+  }
+}

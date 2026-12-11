@@ -393,7 +393,7 @@
   const heroRole = document.getElementById('heroRole');
   const rotatingRoles = [
     { label: 'SOFTWARE DEVELOPER', color: '#f3d83f' },
-    { label: 'M.SC. CANDIDATE', color: '#8ee89a' },
+    { label: 'M.SC. GRADUATE', color: '#8ee89a' },
     { label: 'GRADUATE RESEARCHER', color: '#ff8a57' },
     { label: 'FULL-STACK BUILDER', color: '#b9a7ff' }
   ];

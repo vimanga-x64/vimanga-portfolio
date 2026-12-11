@@ -1,0 +1,5 @@
+{
+  "firestore": {
+    "rules": "console/firestore.rules"
+  }
+}

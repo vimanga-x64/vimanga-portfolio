@@ -151,7 +151,7 @@ story = [
         contact_style,
     ),
     Paragraph(
-        "Computer Science M.Sc. candidate specializing in artificial intelligence, with professional experience "
+        "Computer Science M.Sc. graduate specializing in artificial intelligence, with professional experience "
         "spanning software engineering, applied machine learning, enterprise IT infrastructure, technical support, "
         "and computer-network instruction. Builds practical systems that connect research, data, and reliable operations.",
         summary_style,
@@ -266,7 +266,7 @@ story = [
     section("Education"),
     role(
         "Master of Science in Computer Science", "University of Windsor",
-        "Expected October 2026 | Specialization: Artificial Intelligence | Top 15% of program", "Windsor, ON", [],
+        "Graduated October 2026 | Specialization: Artificial Intelligence | Top 15% of program", "Windsor, ON", [],
     ),
     role(
         "Bachelor of Science in Computer Science", "Wichita State University",

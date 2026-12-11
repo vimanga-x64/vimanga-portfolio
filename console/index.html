@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark light">
+  <title>Console — Vimanga Umange</title>
+  <link rel="icon" type="image/svg+xml" href="../logos/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../logos/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="console.css?v=6">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('vu-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#console-main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Back to the portfolio"><span>VU</span>.</a>
+    <span class="topbar__divider" aria-hidden="true"></span>
+    <span class="topbar__name">Console</span>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"/></svg>
+    </button>
+  </header>
+
+  <main id="console-main" class="main">
+    <section class="gate" data-view="loading">
+      <p class="loading">
+        <span class="loading__dot" aria-hidden="true"></span>
+        Opening the console…
+      </p>
+    </section>
+
+    <!-- One-time setup ------------------------------------------------------>
+    <section class="gate" data-view="setup" hidden>
+      <div class="card card--setup">
+        <p class="eyebrow">SETUP · ONE TIME</p>
+        <h1>Connect the console.</h1>
+        <p class="lede">The interface is ready. It needs your own Firebase login and database before it can keep data.</p>
+        <ol class="steps">
+          <li>
+            <span class="steps__n">01</span>
+            <div>
+              <strong>Open your Firebase project.</strong>
+              <p>Use the project you already have, or create one. The free Spark plan is enough.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__n">02</span>
+            <div>
+              <strong>Turn on email sign-in.</strong>
+              <p>Authentication → Sign-in method → Email/Password. Add <code>vimanga-x64.github.io</code> as an authorized domain.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__n">03</span>
+            <div>
+              <strong>Add your user.</strong>
+              <p>Authentication → Users → Add user. Copy the user's UID.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__n">04</span>
+            <div>
+              <strong>Publish the rules.</strong>
+              <p>Firestore → Rules. Paste <code>console/firestore.rules</code> and replace <code>OWNER_UID</code> first.</p>
+            </div>
+          </li>
+          <li>
+            <span class="steps__n">05</span>
+            <div>
+              <strong>Paste your settings.</strong>
+              <p>Project settings → Your apps → Web app. Copy the config and UID into <code>js/console-config.js</code>, then reload.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="actions">
+          <a class="btn" href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Open Firebase <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="?demo=1">View the demo</a>
+        </div>
+        <p class="hint">Full guide: <code>console/README.md</code></p>
+      </div>
+    </section>
+
+    <!-- Sign in ------------------------------------------------------------->
+    <section class="gate" data-view="auth" hidden>
+      <div class="card card--auth">
+        <p class="eyebrow">ACCESS</p>
+        <h1>Sign in</h1>
+        <p class="lede">The console is private. Sign in to continue.</p>
+        <form class="form" data-auth-form novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="username" placeholder="you@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+          </label>
+          <p class="form-note" data-auth-note hidden aria-live="polite"></p>
+          <button class="btn btn--wide" type="submit">
+            <span data-auth-label>Sign in</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <div class="auth-links">
+          <button class="link-btn" type="button" data-forgot>Forgot your password?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Console ------------------------------------------------------------->
+    <section class="app" data-view="app" hidden>
+      <header class="app-head">
+        <div>
+          <p class="eyebrow">PRIVATE CONSOLE</p>
+          <h1>Welcome back.</h1>
+          <p class="app-account" data-user-email>—</p>
+        </div>
+        <div class="app-head__actions">
+          <span class="pill pill--quiet" data-demo-badge hidden>Demo data</span>
+          <button class="btn btn--small btn--ghost" type="button" data-refresh>Refresh</button>
+          <button class="btn btn--small btn--ghost" type="button" data-signout>Sign out</button>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Console sections">
+        <button class="tab is-active" type="button" data-tab="overview" aria-current="page">Overview</button>
+        <button class="tab" type="button" data-tab="visits">Visits</button>
+        <button class="tab" type="button" data-tab="notes">Notes</button>
+        <button class="tab" type="button" data-tab="applications">Applications</button>
+        <button class="tab" type="button" data-tab="drafts">Drafts</button>
+        <button class="tab" type="button" data-tab="previews">Previews</button>
+      </nav>
+
+      <div class="panels">
+        <!-- Overview -->
+        <section class="panel" data-panel="overview">
+          <div class="stats">
+            <article class="stat">
+              <span class="stat__label">Views today</span>
+              <strong data-stat="today">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat__label">Views · 7 days</span>
+              <strong data-stat="week">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat__label">Views · 30 days</span>
+              <strong data-stat="month">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat__label">Visitors · 30 days</span>
+              <strong data-stat="visitors">0</strong>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <header class="card__head">
+                <h2>Last 14 days</h2>
+                <span class="muted" data-chart-window>page views</span>
+              </header>
+              <div class="chart" data-chart role="img" aria-label="No visits recorded yet"></div>
+            </article>
+            <article class="card">
+              <header class="card__head">
+                <h2>Top pages</h2>
+                <span class="muted">30 days</span>
+              </header>
+              <ol class="rank" data-top-pages></ol>
+            </article>
+          </div>
+
+          <article class="card">
+            <header class="card__head">
+              <h2>Recent notes</h2>
+              <button class="link-btn" type="button" data-go="notes">All notes →</button>
+            </header>
+            <ul class="mini-list" data-recent-notes></ul>
+          </article>
+        </section>
+
+        <!-- Visits -->
+        <section class="panel" data-panel="visits" hidden>
+          <div class="stats">
+            <article class="stat stat--live">
+              <span class="stat__label">Live now</span>
+              <strong data-stat="live">0</strong>
+              <span class="stat__hint">Last 5 minutes</span>
+            </article>
+            <article class="stat">
+              <span class="stat__label">Avg. time on page</span>
+              <strong data-stat="avg-time">—</strong>
+              <span class="stat__hint">Last 30 days</span>
+            </article>
+            <article class="stat">
+              <span class="stat__label">Views · 30 days</span>
+              <strong data-stat="visit-month">0</strong>
+              <span class="stat__hint">Public pages</span>
+            </article>
+            <article class="stat">
+              <span class="stat__label">Visitors · 30 days</span>
+              <strong data-stat="visit-visitors">0</strong>
+              <span class="stat__hint">Browser sessions</span>
+            </article>
+          </div>
+
+          <article class="card">
+            <header class="card__head">
+              <h2>Recent visits</h2>
+              <span class="muted">Latest 12</span>
+            </header>
+            <p class="table-hint" data-visit-hint hidden>Swipe the table to see source, device and location →</p>
+            <div class="table-wrap" data-visit-table hidden>
+              <table class="table table--visits">
+                <thead>
+                  <tr><th>When</th><th>Page</th><th>Source</th><th>Device</th><th>Location</th></tr>
+                </thead>
+                <tbody data-visit-rows></tbody>
+              </table>
+            </div>
+            <p class="muted table-empty" data-visit-empty>No visits recorded yet.</p>
+          </article>
+
+          <div class="grid-2 grid-2--visits">
+            <article class="card">
+              <header class="card__head"><h2>Sources</h2><span class="muted">30 days</span></header>
+              <ol class="rank" data-sources></ol>
+            </article>
+            <article class="card">
+              <header class="card__head"><h2>Devices</h2><span class="muted">30 days</span></header>
+              <ol class="rank" data-devices></ol>
+            </article>
+            <article class="card">
+              <header class="card__head"><h2>Countries</h2><span class="muted">30 days</span></header>
+              <ol class="rank" data-countries></ol>
+            </article>
+            <article class="card">
+              <header class="card__head"><h2>Cities</h2><span class="muted">30 days</span></header>
+              <ol class="rank" data-cities></ol>
+            </article>
+            <article class="card">
+              <header class="card__head"><h2>Browsers</h2><span class="muted">30 days</span></header>
+              <ol class="rank" data-browsers></ol>
+            </article>
+            <article class="card">
+              <header class="card__head"><h2>Time on page</h2><span class="muted">30 days</span></header>
+              <div class="table-wrap">
+                <table class="table table--compact">
+                  <thead><tr><th>Page</th><th>Avg.</th></tr></thead>
+                  <tbody data-time-rows></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Notes -->
+        <section class="panel" data-panel="notes" hidden>
+          <div class="grid-2 grid-2--editor">
+            <article class="card">
+              <header class="card__head">
+                <h2 data-note-form-title>New note</h2>
+              </header>
+              <form class="form" data-note-form>
+                <input type="hidden" name="id">
+                <label class="field">
+                  <span>Title</span>
+                  <input type="text" name="title" maxlength="160" required placeholder="What is this about?">
+                </label>
+                <label class="field">
+                  <span>Note</span>
+                  <textarea name="body" rows="7" maxlength="20000" placeholder="Write it down."></textarea>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="pinned">
+                  <span>Pin to the overview</span>
+                </label>
+                <div class="actions actions--end">
+                  <button class="btn btn--small" type="submit">Save note</button>
+                  <button class="btn btn--small btn--ghost" type="button" data-note-cancel hidden>Cancel</button>
+                </div>
+              </form>
+            </article>
+            <article class="card">
+              <header class="card__head">
+                <h2>All notes</h2>
+                <span class="muted" data-note-count>0</span>
+              </header>
+              <div class="list" data-note-list></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Applications -->
+        <section class="panel" data-panel="applications" hidden>
+          <div class="grid-2 grid-2--editor">
+            <article class="card">
+              <header class="card__head">
+                <h2 data-app-form-title>New application</h2>
+              </header>
+              <form class="form" data-app-form>
+                <input type="hidden" name="id">
+                <div class="field-row">
+                  <label class="field">
+                    <span>Company</span>
+                    <input type="text" name="company" maxlength="160" required placeholder="Company">
+                  </label>
+                  <label class="field">
+                    <span>Role</span>
+                    <input type="text" name="role" maxlength="160" required placeholder="Role">
+                  </label>
+                </div>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Status</span>
+                    <select name="status">
+                      <option value="applied">Applied</option>
+                      <option value="interview">Interview</option>
+                      <option value="offer">Offer</option>
+                      <option value="rejected">Rejected</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Applied on</span>
+                    <input type="date" name="applied_on">
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Job link</span>
+                  <input type="url" name="url" placeholder="https://…">
+                </label>
+                <label class="field">
+                  <span>Notes</span>
+                  <textarea name="notes" rows="3" maxlength="20000" placeholder="Contacts, next step, anything useful."></textarea>
+                </label>
+                <div class="actions actions--end">
+                  <button class="btn btn--small" type="submit">Save application</button>
+                  <button class="btn btn--small btn--ghost" type="button" data-app-cancel hidden>Cancel</button>
+                </div>
+              </form>
+            </article>
+            <article class="card">
+              <header class="card__head">
+                <h2>Your applications</h2>
+                <span class="muted" data-app-count>0</span>
+              </header>
+              <div class="list" data-app-list></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Drafts -->
+        <section class="panel" data-panel="drafts" hidden>
+          <div class="grid-2 grid-2--editor">
+            <article class="card">
+              <header class="card__head">
+                <h2 data-draft-form-title>New draft</h2>
+              </header>
+              <form class="form" data-draft-form>
+                <input type="hidden" name="id">
+                <label class="field">
+                  <span>Title</span>
+                  <input type="text" name="title" maxlength="200" required placeholder="Case study title">
+                </label>
+                <label class="field">
+                  <span>Summary</span>
+                  <input type="text" name="summary" maxlength="300" placeholder="One line for the preview header">
+                </label>
+                <label class="field">
+                  <span>Draft</span>
+                  <textarea name="content" rows="10" maxlength="50000" placeholder="Write the case study here."></textarea>
+                </label>
+                <label class="field">
+                  <span>Status</span>
+                  <select name="status">
+                    <option value="draft">Draft</option>
+                    <option value="ready">Ready</option>
+                    <option value="published">Published</option>
+                  </select>
+                </label>
+                <div class="actions actions--end">
+                  <button class="btn btn--small" type="submit">Save draft</button>
+                  <button class="btn btn--small btn--ghost" type="button" data-draft-cancel hidden>Cancel</button>
+                </div>
+              </form>
+            </article>
+            <article class="card">
+              <header class="card__head">
+                <h2>Your drafts</h2>
+                <span class="muted" data-draft-count>0</span>
+              </header>
+              <div class="list" data-draft-list></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Previews -->
+        <section class="panel" data-panel="previews" hidden>
+          <article class="card">
+            <header class="card__head">
+              <h2>Private preview links</h2>
+              <span class="muted" data-preview-count>0</span>
+            </header>
+            <p class="muted muted--tight">Send a draft to a client. The link expires, and you can revoke it.</p>
+            <div class="list" data-preview-list></div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Private console · Not indexed</span>
+    <a href="../">Back to the portfolio <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
+  <!-- Preview link dialog -->
+  <dialog class="dialog" data-preview-dialog aria-labelledby="previewDialogTitle">
+    <form class="dialog__card" data-preview-form>
+      <button class="dialog__close" type="button" data-dialog-close aria-label="Close">×</button>
+      <p class="eyebrow">CLIENT PREVIEW</p>
+      <h2 id="previewDialogTitle">Create a private link</h2>
+      <p class="muted" data-preview-draft-name>—</p>
+      <input type="hidden" name="draft_id">
+      <label class="field">
+        <span>Expires in</span>
+        <select name="days">
+          <option value="7">7 days</option>
+          <option value="14" selected>14 days</option>
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+        </select>
+      </label>
+      <p class="form-note" data-preview-note hidden aria-live="polite"></p>
+      <div class="actions actions--end" data-preview-actions>
+        <button class="btn btn--small btn--ghost" type="button" data-dialog-close>Cancel</button>
+        <button class="btn btn--small" type="submit">Create link</button>
+      </div>
+      <div class="preview-result" data-preview-result hidden>
+        <label class="field">
+          <span>Private link</span>
+          <input type="text" data-preview-link readonly>
+        </label>
+        <p class="muted muted--tight" data-preview-expiry></p>
+        <div class="actions actions--end">
+          <button class="btn btn--small btn--ghost" type="button" data-preview-copy>Copy</button>
+          <a class="btn btn--small" data-preview-open target="_blank" rel="noopener noreferrer">Open link <span aria-hidden="true">↗</span></a>
+          <button class="btn btn--small btn--ghost" type="button" data-dialog-close>Done</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm dialog -->
+  <dialog class="dialog" data-confirm-dialog aria-labelledby="confirmTitle">
+    <div class="dialog__card">
+      <p class="eyebrow">CONFIRM</p>
+      <h2 id="confirmTitle" data-confirm-title>Delete this item?</h2>
+      <p class="muted" data-confirm-text>This cannot be undone.</p>
+      <div class="actions actions--end">
+        <button class="btn btn--small btn--ghost" type="button" data-confirm-cancel>Cancel</button>
+        <button class="btn btn--small btn--danger" type="button" data-confirm-ok>Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>This console needs JavaScript to work.</noscript>
+  <script type="module" src="app.js?v=6"></script>
+</body>
+</html>

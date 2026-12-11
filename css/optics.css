@@ -318,7 +318,7 @@ signal-console {
 
 /* Frameless centered floating 3D stage */
 .work-stage { position:relative; min-width:0; }
-.work-stage-viewport { position:relative; min-height:550px; }
+.work-stage-viewport { position:relative; min-height:660px; }
 
 .work-layer {
   position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between;
@@ -329,7 +329,7 @@ signal-console {
 
 .work-layer__visual {
   position:relative; flex:1; display:grid; place-items:center;
-  min-height:465px; max-height:465px; overflow:hidden;
+  min-height:560px; max-height:560px; overflow:hidden;
 }
 /* Soft studio ambient glow + ground shadow beneath centered 3D object (no card box) */
 .work-layer__visual::before {
@@ -380,10 +380,10 @@ signal-console {
 
 /* 3D Handheld iPhone (E-Tutor — matched to laptop stage presence) */
 .work-handheld {
-  position:relative; height:440px; width:auto; aspect-ratio:2/3;
+  position:relative; height:540px; width:auto; aspect-ratio:2/3;
   filter:drop-shadow(0 24px 32px rgba(0,0,0,.42));
-  mask-image:linear-gradient(to bottom, #000 94%, transparent 100%);
-  -webkit-mask-image:linear-gradient(to bottom, #000 94%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 82%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent 100%);
   animation:work-float 9s ease-in-out infinite;
 }
 :root[data-theme="light"] .work-handheld {
@@ -572,7 +572,7 @@ signal-console {
   .optical-hero h1 { font-size:clamp(50px,7vw,72px); }
   .instrument-figure figcaption { margin-top:37px; gap:4px 12px; }
   .work-gallery { grid-template-columns:minmax(0, 1fr); gap:24px; }
-  .work-stage-viewport { min-height:460px; }
+  .work-stage-viewport { min-height:660px; }
 }
 @media (max-width:700px) {
   .ceiling { height:clamp(260px, 42vh, 360px); }
@@ -590,10 +590,10 @@ signal-console {
   .work-row__name { font-size:17px; }
   .work-row__desc, .work-row__arrow { display:none; }
   .work-all-link { margin-top:8px; padding-inline:4px; }
-  .work-stage-viewport { min-height:480px; }
-  .work-layer__visual { min-height:310px; max-height:330px; }
+  .work-stage-viewport { min-height:540px; }
+  .work-layer__visual { min-height:380px; max-height:400px; }
   .work-model-wrap { height:310px; }
-  .work-handheld { height:305px; width:auto; }
+  .work-handheld { height:360px; width:auto; }
   .work-phones { width:min(90%, 300px); height:310px; }
   .work-phones__front, .work-phones__rear { width:140px; }
   .work-tablet { width:min(94%, 340px); padding:8px; border-radius:18px; }

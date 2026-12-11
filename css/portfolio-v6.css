@@ -1897,8 +1897,8 @@ a.kw:hover {
 
 .stack__domains {
   margin-top: 24px;
-  font: 400 12px/1.6 var(--mono);
-  color: var(--ink-3);
+  font: 400 13px/1.6 var(--mono);
+  color: var(--ink-2);
 }
 
 /* Second line: the enterprise IT systems, kept quieter than the tools above. */
@@ -1914,6 +1914,9 @@ a.kw:hover {
   isolation: isolate;
   overflow: hidden;
   padding: clamp(56px, 8vh, 88px) 0;
+  /* The airmail route hangs below the postcard. Keep enough room at the
+     bottom so the loop never gets clipped by the section edge. */
+  padding-bottom: max(clamp(56px, 8vh, 88px), min(8.5vw, 112px));
 }
 
 .contact-field {
@@ -2701,6 +2704,16 @@ a.kw:hover {
   font: 400 12px/1.4 var(--mono);
   color: rgba(13, 18, 28, 0.72);
 }
+
+.footer-slab__console {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.18s var(--ease);
+}
+
+.footer-slab__console:hover { opacity: 0.6; }
 
 /* Ordered Bayer 8x8 dither dissolve + monumental clipped wordmark (cyze.dev nod). */
 .footer-slab__fade {
@@ -3751,6 +3764,7 @@ html .pt span { font-style: italic; }
       "note"
       "form";
   }
+  .section--field { padding-bottom: max(clamp(56px, 8vh, 88px), 26vw); }
   .contact-card { padding: 20px 18px 20px; }
   /* The card is narrow here, so tuck less of the route under it and keep the
      plane clear of the paper. */
