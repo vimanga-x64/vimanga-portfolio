@@ -25,13 +25,14 @@
     // the curtain never flashes.
     (function () {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var small = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
       var seen = false;
       try { seen = sessionStorage.getItem('vu-intro-seen') === '1'; } catch (e) {}
       var fromSite = false;
       try {
         fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin;
       } catch (e) {}
-      if (reduce || seen || fromSite) return;
+      if (reduce || small || seen || fromSite) return;
       document.documentElement.classList.add('intro-pending');
       try { sessionStorage.setItem('vu-intro-seen', '1'); } catch (e) {}
     })();
@@ -69,8 +70,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/portfolio-v6.css?v=84">
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=105">
   <link rel="stylesheet" href="css/optics.css?v=13">
+  <script src="js/page-transition.js?v=7"></script>
 </head>
 
 <body id="top">
@@ -118,7 +120,17 @@
         <a href="#contact">Contact</a>
       </nav>
 
+      <div class="menu-panel" id="site-menu" data-menu-panel hidden>
+        <div class="wrap">
+          <a href="#work"><span>01</span>Work</a>
+          <a href="#research"><span>02</span>Research</a>
+          <a href="#experience"><span>03</span>Experience</a>
+          <a href="#contact"><span>04</span>Contact</a>
+        </div>
+      </div>
+
       <div class="topbar__actions">
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
         <button class="cmd-btn" type="button" data-ask-open aria-label="Ask Vimanga">
           <span>Ask</span>
           <kbd>⌘K</kbd>
@@ -240,7 +252,7 @@
           <article class="pcard" data-reveal>
             <div class="pcard__media">
               <a href="weatherwise.html" aria-label="WeatherWise — read case study">
-                <img src="images/Space_Apps_Screenshot.webp?v=20261209" alt="WeatherWise NASA Earth observation weather platform"
+                <img src="images/Space_Apps_Screenshot.webp?v=20261211" alt="WeatherWise NASA Earth observation weather platform"
                   width="1919" height="956" loading="lazy" decoding="async">
               </a>
               <button class="pcard__badge-float" type="button" data-preview-open="weatherwise">Screenshots ⤢</button>
@@ -351,7 +363,7 @@
             <div class="pcard__media">
               <a href="https://github.com/vimanga-x64/Free-Game-Scraper" target="_blank" rel="noopener noreferrer"
                 aria-label="Free Game Scraper — view on GitHub">
-                <img src="images/free-games.webp?v=20261209" alt="Free Game Finder live aggregator across PC storefronts"
+                <img src="images/free-games.webp?v=20261211" alt="Free Game Finder live aggregator across PC storefronts"
                   width="1765" height="880" loading="lazy" decoding="async">
               </a>
               <button class="pcard__badge-float" type="button" data-preview-open="games">Screenshots ⤢</button>
@@ -645,8 +657,10 @@
               <a class="email-line__addr" href="mailto:vimangau@gmail.com">vimangau@gmail.com <span aria-hidden="true">↗</span></a>
               <button class="email-line__copy" type="button" data-copy="vimangau@gmail.com"><span data-copy-hint>Copy</span></button>
             </div>
+
           </div>
 
+          <div class="contact-post">
           <form class="contact-card" id="contactFormWrap" data-contact-form action="https://formspree.io/f/xvgwddda"
             method="post" aria-label="Send a message" data-reveal>
             <div class="contact-card__letterhead" aria-hidden="true">
@@ -683,6 +697,12 @@
             </div>
             <p class="contact-card__signoff" aria-hidden="true">Vimanga.</p>
           </form>
+
+            <!-- Airmail route: the supplied line art. It sits behind the
+                 postcard, so the tail of the route slides under the card and
+                 only the loop and the plane show below it. -->
+            <div class="contact-flight" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -768,7 +788,7 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
-        <a class="btn btn--primary" style="min-height:34px;padding:0 14px;font-size:12.5px" href="fittrack.html" data-pmodal-link><i class="cta-bloom" aria-hidden="true"></i><span>Open ↗</span></a>
+        <a class="btn btn--primary" style="min-height:34px;padding:0 14px;font-size:12.5px" href="fittrack.html" data-pmodal-link><i class="cta-bloom" aria-hidden="true"></i><span>Open</span></a>
         <button class="modal__close" type="button" data-pmodal-close aria-label="Close preview">×</button>
       </div>
     </div>
@@ -784,6 +804,10 @@
           <img src="images/vimanga-character-cutout.webp" width="768" height="1024" alt="" decoding="async" loading="lazy">
           <span class="ai-chat__eye ai-chat__eye--left"><i></i></span>
           <span class="ai-chat__eye ai-chat__eye--right"><i></i></span>
+          <!-- Santa hat: public domain drawing by Theresa Knott (OpenClipArt),
+               via Wikimedia Commons. -->
+          <img class="ai-chat__santa" src="images/santa-hat.svg" width="410" height="285"
+            alt="" aria-hidden="true" decoding="async">
         </span>
       </span>
     </button>
@@ -808,9 +832,9 @@
   <div class="grain" aria-hidden="true"></div>
 
   <script src="js/contact-form.js?v=20261109" defer></script>
-  <script src="js/portfolio-v6.js?v=62" defer></script>
-  <script src="js/model-viewer-loader.js?v=20261208" defer></script>
-  <script type="module" src="js/optics.js?v=23"></script>
+  <script src="js/portfolio-v6.js?v=68" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261211" defer></script>
+  <script type="module" src="js/optics.js?v=25"></script>
 </body>
 
 </html>

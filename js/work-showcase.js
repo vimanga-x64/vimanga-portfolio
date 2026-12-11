@@ -190,7 +190,7 @@ const PROJECTS = [
       kind: 'glb',
       modelClass: 'work-glb--macbook',
       src: 'laptop-model/source/macbook_pro_14_inch_M5.glb',
-      screen: 'images/Space_Apps_Screenshot.webp?v=20261209',
+      screen: 'images/Space_Apps_Screenshot.webp?v=20261211',
       matteKeys: true,
       orbit: '0deg 75deg 66%',
       minOrbit: '-30deg 65deg auto',
@@ -232,7 +232,7 @@ const PROJECTS = [
       kind: 'glb',
       modelClass: 'work-glb--monitor',
       src: 'assets/asus_pc_gaming_monitor.glb',
-      screen: 'images/free-games.webp?v=20261209',
+      screen: 'images/free-games.webp?v=20261211',
       screenMaterial: 'Screen',
       flipY: true,
       insetX: 0,
@@ -389,6 +389,8 @@ export function installWorkShowcase(grid) {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let activeIndex = 0;
   let sectionVisible = true;
+  // Keep the 3D runtime and models off the critical path until #work is near.
+  let sectionActivated = false;
 
   const syncPlayback = () => {
     items.forEach((item, i) => {
@@ -537,9 +539,10 @@ export function installWorkShowcase(grid) {
       }
       if (active && focus) item.row.focus();
     });
-    const current = items[index];
-    hydrateViewer(current);
-    hydrateViewer(items[(index + 1) % items.length]);
+    if (sectionActivated) {
+      hydrateViewer(items[index]);
+      hydrateViewer(items[(index + 1) % items.length]);
+    }
     syncPlayback();
   }
 
@@ -585,10 +588,16 @@ export function installWorkShowcase(grid) {
       syncPlayback();
       if (sectionVisible && !warmed) {
         warmed = true;
+        sectionActivated = true;
+        hydrateViewer(items[activeIndex]);
+        hydrateViewer(items[(activeIndex + 1) % items.length]);
         warmAll();
       }
-    }, { rootMargin: '220px 0px', threshold: 0.01 }).observe(section);
+    }, { rootMargin: '0px', threshold: 0.01 }).observe(section);
   } else {
+    sectionActivated = true;
+    hydrateViewer(items[0]);
+    hydrateViewer(items[1 % items.length]);
     warmAll();
   }
 }

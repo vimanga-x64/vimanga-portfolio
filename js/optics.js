@@ -1,5 +1,5 @@
 import { expose, lenses, mountMovingLightbar } from './light-field.js?v=3';
-import { installWorkShowcase } from './work-showcase.js?v=23';
+import { installWorkShowcase } from './work-showcase.js?v=25';
 
 const pad = n => String(n).padStart(2, '0');
 

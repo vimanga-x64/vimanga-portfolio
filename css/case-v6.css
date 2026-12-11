@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Case study skin — brings fittrack.html and weatherwise.html onto the v6
+   type scale, light/dark theme and topbar. Load this file LAST on the page.
+   ========================================================================== */
+
+/* --- Type + palette ------------------------------------------------------ */
+:root {
+  --font-display: "Newsreader", "Instrument Serif", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --bg-cream: #f6f1e7;
+  --bg-cream-alt: #efe9dd;
+  --bg-dark: #14130f;
+  --bg-dark-alt: #1c1a15;
+  --text-dark: #191612;
+  --text-dark-secondary: #514b41;
+  --text-light: #f3f3f0;
+  --text-light-muted: #d8d2c4;
+  --text-light-secondary: #a3a7b3;
+  --border-light: rgba(58, 48, 32, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.12);
+
+  --case-shadow: 0 24px 60px -32px rgba(58, 48, 32, 0.35);
+  --pt-bg: #f6f1e7;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-cream: #101114;
+  --bg-cream-alt: #17191e;
+  --bg-dark: #0b0c0e;
+  --bg-dark-alt: #14161a;
+  --text-dark: #f3f3f0;
+  --text-dark-secondary: #a3a7b3;
+  --text-light: #f3f3f0;
+  --text-light-muted: #c9ccd4;
+  --text-light-secondary: #9aa0ad;
+  --border-light: rgba(255, 255, 255, 0.10);
+  --border-dark: rgba(255, 255, 255, 0.12);
+
+  --case-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.8);
+  --pt-bg: #101114;
+}
+
+/* Theme swap fades colour only, for a moment */
+:root.is-theming,
+:root.is-theming * {
+  transition: background-color .35s ease, border-color .35s ease,
+              color .35s ease, box-shadow .35s ease !important;
+}
+
+/* Circular theme reveal, matched to css/portfolio-v6.css on the home page */
+:root.is-theme-spread,
+:root.is-theme-spread * {
+  transition: none !important;
+}
+
+::view-transition-group(root),
+::view-transition-image-pair(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Hold the incoming theme at the toggle until the ripple animation attaches */
+:root.is-theme-spread::view-transition-new(root) {
+  clip-path: circle(0% at var(--theme-origin-x, 50%) var(--theme-origin-y, 0%));
+}
+
+/* The case pages keep their own section rhythm; the type does the matching */
+body {
+  font-family: var(--font-body);
+  background: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, .editorial-heading, .big-text {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* --- Topbar -------------------------------------------------------------- */
+.back-nav {
+  padding: 0.55rem clamp(1rem, 3vw, 2.5rem);
+  min-height: 58px;
+  gap: clamp(10px, 2vw, 20px);
+  background: color-mix(in srgb, var(--bg-cream) 82%, transparent);
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+:root[data-theme="dark"] .back-nav {
+  background: rgba(16, 17, 20, 0.78);
+  border-bottom-color: var(--border-light);
+}
+/* the page's scroll script still adds .dark-mode; the theme now owns colour */
+.back-nav.dark-mode {
+  background: color-mix(in srgb, var(--bg-cream) 82%, transparent);
+  border-bottom-color: var(--border-light);
+}
+:root[data-theme="dark"] .back-nav.dark-mode {
+  background: rgba(16, 17, 20, 0.78);
+}
+
+.back-link {
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dark-secondary);
+}
+.back-link:hover { color: var(--text-dark); }
+.back-link svg { width: 14px; height: 14px; }
+
+.case-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.case-brand__role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dark-secondary);
+  opacity: 0.85;
+}
+
+.studio-mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 27px;
+  padding: 1px 7px 3px 6px;
+  border-radius: 8px;
+  background: var(--text-dark);
+  color: var(--bg-cream);
+  font: italic 700 16px/1 Georgia, serif;
+  letter-spacing: -0.5px;
+  transform: rotate(-5deg);
+  flex: none;
+}
+
+.back-nav .nav-title {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dark-secondary);
+}
+
+.case-theme {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dark-secondary);
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, transform .25s ease;
+}
+.case-theme:hover {
+  color: var(--text-dark);
+  border-color: var(--text-dark-secondary);
+  transform: rotate(-12deg);
+}
+.case-theme svg { width: 16px; height: 16px; }
+.case-theme .icon-sun { display: block; }
+.case-theme .icon-moon { display: none; }
+:root[data-theme="light"] .case-theme .icon-sun { display: none; }
+:root[data-theme="light"] .case-theme .icon-moon { display: block; }
+
+@media (max-width: 720px) {
+  .case-brand__name,
+  .case-brand__role,
+  .back-nav .nav-title { display: none; }
+  .back-nav { justify-content: flex-start; gap: 14px; }
+  .case-brand { margin-left: 2px; }
+  .case-theme { margin-left: auto; }
+}
+
+/* --- Motion -------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The page-transition curtain takes the page colour and the serif wordmark,
+   the same as the home page (this page does not load portfolio-v6.css) */
+html .pt {
+  color: var(--text-dark);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+html .pt span { font-style: italic; }
+html .pt::before,
+html .pt::after { background: inherit; }
+
+/* Digits that should not jump as they change */
+time,
+.section-label,
+.nav-title,
+.case-brand__role,
+.stat,
+[class*="date"],
+[class*="year"] {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-theme:hover,
+  .back-link:hover svg { transform: none; }
+}

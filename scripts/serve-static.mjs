@@ -92,7 +92,16 @@ async function handleChatApi(request, response) {
 }
 
 createServer(async (request, response) => {
-  const requestPath = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  // A stray "//" or a bad percent escape must not take the preview server down.
+  let requestUrl;
+  let requestPath;
+  try {
+    requestUrl = new URL((request.url || '/').replace(/^\/+/, '/'), 'http://localhost');
+    requestPath = decodeURIComponent(requestUrl.pathname);
+  } catch {
+    response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Bad request');
+    return;
+  }
   if (process.env.LOG_REQUESTS === '1') process.stdout.write(`${request.method} ${requestPath}\n`);
 
   if (requestPath === '/api/chat') {
@@ -111,8 +120,7 @@ createServer(async (request, response) => {
   try {
     if (statSync(filePath).isDirectory()) {
       if (!requestPath.endsWith('/')) {
-        const url = new URL(request.url, 'http://localhost');
-        response.writeHead(308, { Location: `${url.pathname}/${url.search}` }).end();
+        response.writeHead(308, { Location: `${requestUrl.pathname}/${requestUrl.search}` }).end();
         return;
       }
       filePath = join(filePath, 'index.html');
@@ -124,6 +132,12 @@ createServer(async (request, response) => {
     });
     createReadStream(filePath).pipe(response);
   } catch {
+    const notFound = join(root, '404.html');
+    if (existsSync(notFound)) {
+      response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      createReadStream(notFound).pipe(response);
+      return;
+    }
     response.writeHead(404).end('Not found');
   }
 }).listen(port, '127.0.0.1', () => {

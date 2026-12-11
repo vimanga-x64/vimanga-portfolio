@@ -3,6 +3,19 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vu-v6-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FitTrack Case Study | Vimanga Umange</title>
   <meta name="description"
@@ -25,18 +38,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="logos/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link href="css/styles-fittrack.css?v=20261208" rel="stylesheet">
-  <link href="css/fittrack-showcase.css?v=7" rel="stylesheet">
+  <link href="css/fittrack-showcase.css?v=8" rel="stylesheet">
   <link href="css/wop-feature-card.css?v=10" rel="stylesheet">
   <link href="css/case-tech-board.css?v=3" rel="stylesheet">
   <link href="css/case-art-props.css?v=3" rel="stylesheet">
   <link href="css/case-editorial-boards.css?v=1" rel="stylesheet">
+  <link href="css/case-v6.css?v=4" rel="stylesheet">
 
-  <script src="js/page-transition.js?v=2"></script>
+  <script src="js/page-transition.js?v=7"></script>
 
 </head>
 
@@ -45,10 +57,20 @@
 
   <!-- ====== NAV ====== -->
   <nav class="back-nav" id="backNav">
-    <a href="index.html#work" class="back-link">
-      <i class="ph ph-arrow-left"></i> Back to Portfolio
+    <a class="back-link" href="index.html#work">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+      <span>Work</span>
+    </a>
+    <a class="case-brand" href="index.html" aria-label="Vimanga Umange, home">
+      <span class="studio-mark" aria-hidden="true">vu.</span>
+      <span class="case-brand__name">Vimanga Umange</span>
+      <span class="case-brand__role">/ Case study</span>
     </a>
     <span class="nav-title" id="navTitle">FitTrack Case Study</span>
+    <button class="case-theme" type="button" data-case-theme aria-label="Switch to dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" opacity=".92"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.2A8.2 8.2 0 0 1 9.8 3.6a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.3 15.1a.7.7 0 0 0-.9-.9Z"/></svg>
+    </button>
   </nav>
 
   <main>
@@ -57,7 +79,7 @@
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
-      <div class="hero-badge"><i class="ph ph-trophy"></i> Hackathon Finalist</div>
+      <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10 17h4"/></svg> Hackathon Finalist</div>
       <h1>Fit<span class="accent">Track</span></h1>
       <p class="hero-subtitle">
         From bio-signals to daily action — an AI wellness assistant that turns the noise of biometrics into
@@ -147,22 +169,22 @@
 
       <div class="overview-grid">
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-heartbeat icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-4 3 8 2-4h7"/></svg>
           <h4>Recovery Dashboard</h4>
           <p>Personalized daily metrics including sleep debt, HRV, stress scores, and energy curves.</p>
         </div>
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-bowl-food icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 7c0-1.5 1-1.5 1-3M13 7c0-1.5 1-1.5 1-3"/></svg>
           <h4>Nutrition Insights</h4>
           <p>AI-powered calorie strategy with meal tracking, macro breakdowns, and 7-day trend analysis.</p>
         </div>
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-file-pdf icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
           <h4>PDF Reports</h4>
           <p>Downloadable progress reports for personal tracking or sharing with health professionals.</p>
         </div>
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-shield-check icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
           <h4>Secure Auth Flow</h4>
           <p>Firebase authentication with a clean onboarding experience and session management.</p>
         </div>
@@ -317,7 +339,7 @@
           <div class="ft-collage ft-collage--hero">
             <figure class="ft-float ft-float--hero">
               <img src="images/LandingPage-winhacks.webp?v=20261209" alt="FitTrack landing page" loading="lazy">
-              <span class="ft-tag"><i class="ph ph-browsers"></i> Landing</span>
+              <span class="ft-tag"><span class="ft-tag__dot" aria-hidden="true"></span> Landing</span>
             </figure>
           </div>
         </article>
@@ -334,11 +356,11 @@
           <div class="ft-collage ft-collage--pair">
             <figure class="ft-float ft-float--back">
               <img src="images/Fitness_Dashbaord-Winhacks.webp?v=20261209" alt="FitTrack fitness dashboard" loading="lazy" decoding="async">
-              <span class="ft-tag"><i class="ph ph-barbell"></i> Fitness</span>
+              <span class="ft-tag"><span class="ft-tag__dot" aria-hidden="true"></span> Fitness</span>
             </figure>
             <figure class="ft-float ft-float--front">
               <img src="images/Recovery-Dashboard_WInhacks.webp?v=20261209" alt="FitTrack recovery dashboard" loading="lazy" decoding="async">
-              <span class="ft-tag"><i class="ph ph-heartbeat"></i> Recovery</span>
+              <span class="ft-tag"><span class="ft-tag__dot" aria-hidden="true"></span> Recovery</span>
             </figure>
           </div>
         </article>
@@ -355,15 +377,15 @@
           <div class="ft-collage ft-collage--cascade">
             <figure class="ft-float ft-float--tips">
               <img src="images/AI_guided_recovery_tips_advice.webp?v=20261209" alt="AI recovery insights" loading="lazy" decoding="async">
-              <span class="ft-tag"><i class="ph ph-lightbulb"></i> Insights</span>
+              <span class="ft-tag"><span class="ft-tag__dot" aria-hidden="true"></span> Insights</span>
             </figure>
             <figure class="ft-float ft-float--energy">
               <img src="images/EnergyGraphs-Nutrition-Stress_Levels.webp" alt="Energy curve and stress load charts" loading="lazy" decoding="async">
-              <span class="ft-tag"><i class="ph ph-chart-line"></i> Energy</span>
+              <span class="ft-tag"><span class="ft-tag__dot" aria-hidden="true"></span> Energy</span>
             </figure>
             <figure class="ft-float ft-float--analysis">
               <img src="images/DailyAnalysis-Winhacks.webp?v=20261209" alt="AI daily analysis screen" loading="lazy" decoding="async">
-              <span class="ft-tag"><i class="ph ph-robot"></i> Analysis</span>
+              <span class="ft-tag"><span class="ft-tag__dot" aria-hidden="true"></span> Analysis</span>
             </figure>
           </div>
         </article>
@@ -635,13 +657,13 @@ pip install -r requirements.txt</pre>
       <div class="cta-btns">
         <a href="https://github.com/vimanga-x64/Winhacks-Project" target="_blank" rel="noopener noreferrer" class="cta-btn primary"><span
             class="cta-btn-inner">
-            <i class="ph ph-github-logo"></i> View on GitHub
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> View on GitHub <span aria-hidden="true">↗</span>
           </span></a>
         <a href="index.html#work" class="cta-btn secondary"><span class="cta-btn-inner">
-            <i class="ph ph-arrow-left"></i> Back to Portfolio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Back to Portfolio
           </span></a>
         <a href="index.html#contact" class="cta-btn secondary"><span class="cta-btn-inner">
-            <i class="ph ph-paper-plane-tilt"></i> Contact Me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/><path d="M10 13 21 3"/></svg> Contact Me <span aria-hidden="true">↗</span>
           </span></a>
       </div>
     </section>
@@ -651,6 +673,7 @@ pip install -r requirements.txt</pre>
 
   <script src="js/fittrack.js?v=20261208" defer></script>
   <script src="js/wop-feature-parallax.js?v=8" defer></script>
+  <script src="js/case-theme.js?v=3" defer></script>
 </body>
 
 </html>

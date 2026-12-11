@@ -32,8 +32,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/portfolio-v6.css?v=45">
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=105">
   <link rel="stylesheet" href="css/editorial-pages.css?v=21">
+  <script src="js/page-transition.js?v=7"></script>
 </head>
 
 <body id="top" class="page-about">
@@ -75,7 +76,17 @@
           <a href="./#contact">Contact</a>
         </nav>
 
+        <div class="menu-panel" id="site-menu" data-menu-panel hidden>
+          <div class="wrap">
+            <a href="./#work">Work</a>
+            <a href="ai.html">AI</a>
+            <a href="about.html">About</a>
+            <a href="./#contact">Contact</a>
+          </div>
+        </div>
+
         <div class="topbar__actions">
+          <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
           <button class="cmd-btn" type="button" data-ask-open aria-label="Ask Vimanga">
             <span>Ask</span>
             <kbd>⌘K</kbd>
@@ -298,6 +309,10 @@
           <img src="images/vimanga-character-cutout.webp" width="768" height="1024" alt="" decoding="async" loading="lazy">
           <span class="ai-chat__eye ai-chat__eye--left"><i></i></span>
           <span class="ai-chat__eye ai-chat__eye--right"><i></i></span>
+          <!-- Santa hat: public domain drawing by Theresa Knott (OpenClipArt),
+               via Wikimedia Commons. -->
+          <img class="ai-chat__santa" src="images/santa-hat.svg" width="410" height="285"
+            alt="" aria-hidden="true" decoding="async">
         </span>
       </span>
     </button>
@@ -319,9 +334,9 @@
     </div>
   </aside>
 
-  <script src="js/portfolio-v6.js?v=54" defer></script>
+  <script src="js/portfolio-v6.js?v=68" defer></script>
   <script src="js/editorial-pages.js?v=1" defer></script>
-  <script src="js/model-viewer-loader.js?v=20261208" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261211" defer></script>
 </body>
 
 </html>

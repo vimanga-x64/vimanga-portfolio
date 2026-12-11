@@ -169,7 +169,11 @@
     return;
   }
 
-  scheduleWarm();
+  // Warm early only on pages that have the project laptop cards. Other pages
+  // (like the telephone booth in the footer) load the runtime near the model.
+  if (models.some(model => model.classList.contains('project-laptop-model'))) {
+    scheduleWarm();
+  }
 
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;

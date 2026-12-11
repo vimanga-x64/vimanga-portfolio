@@ -23,7 +23,9 @@
   // rises into place. Only reduced-motion visitors go straight to the page.
   const introEl = $('[data-intro]');
   const introPage = $('[data-page-surface]');
-  if (introEl && root.classList.contains('intro-pending') && !reducedMotion) {
+  // Phones skip the cinematic curtain: it delays the hero and the film is heavy.
+  const smallViewport = window.matchMedia('(max-width: 760px)').matches;
+  if (introEl && root.classList.contains('intro-pending') && !reducedMotion && !smallViewport) {
     const introVideo = $('[data-intro-butterflies]', introEl);
     const net = navigator.connection;
     // Save limited data: the name and loader still carry the intro.
@@ -458,6 +460,33 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* --------------------------------------------------------- Phone menu */
+  const menuBtn = $('[data-menu-toggle]');
+  const menuPanel = $('[data-menu-panel]');
+  if (menuBtn && menuPanel) {
+    const setMenu = (open) => {
+      menuPanel.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    menuBtn.addEventListener('click', () => setMenu(menuPanel.hidden));
+    menuPanel.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menuPanel.hidden) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (menuPanel.hidden) return;
+      if (!e.target.closest('[data-topbar]')) setMenu(false);
+    });
+    const wide = window.matchMedia('(min-width: 861px)');
+    const closeOnWide = (e) => { if (e.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', closeOnWide);
+  }
+
   /* --------------------------------------------------- Local Time & Year */
   const timeEls = $$('[data-local-time]');
   const centralTimeEls = $$('[data-central-time]');
@@ -554,7 +583,7 @@
       link: 'weatherwise.html',
       phones: false,
       shots: [
-        'images/Space_Apps_Screenshot.webp?v=20261209',
+        'images/Space_Apps_Screenshot.webp?v=20261211',
         'images/Nasa-Weathewise_Weather_Recommendation.webp?v=20261209',
         'images/Nasa-Weathewise_Weather_Recommendation_with_ActiveLayers.webp?v=20261209',
         'images/Nasa-Weathewise_Activites.webp?v=20261209',
@@ -601,7 +630,7 @@
       sub: 'Python · Storefront API Aggregator',
       link: 'https://github.com/vimanga-x64/Free-Game-Scraper',
       phones: false,
-      shots: ['images/free-games.webp?v=20261209'],
+      shots: ['images/free-games.webp?v=20261211'],
     },
   };
 
@@ -1563,6 +1592,21 @@
       gardenEl.appendChild(span);
     });
 
+    // Christmas trees: one on each side, shorter than the tallest bloom, behind the end flowers
+    [
+      { cls: 'bloom--winter-left', file: 'christmas-tree.svg', w: 48, h: 58, delay: 420 },
+      { cls: 'bloom--winter-right', file: 'christmas-tree.svg', w: 48, h: 58, delay: 520 },
+    ].forEach((s) => {
+      const span = document.createElement('span');
+      span.className = `bloom bloom--winter ${s.cls}`;
+      span.style.width = `${s.w}px`;
+      span.style.height = `${s.h}px`;
+      span.innerHTML = `<img class="winter-art" src="images/${s.file}" alt="" width="${s.w}" height="${s.h}" decoding="async">`;
+      const art = span.firstChild;
+      if (art) art.style.transitionDelay = `${s.delay}ms`;
+      gardenEl.appendChild(span);
+    });
+
     const grow = () => gardenEl.classList.add('is-grown');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
@@ -1598,7 +1642,7 @@
         return cmds;
       };
 
-      const flowers = [...gardenEl.querySelectorAll('.bloom svg')].map((svg, idx) => ({
+      const flowers = [...gardenEl.querySelectorAll('.bloom:not(.bloom--winter) svg')].map((svg, idx) => ({
         svg,
         height: svg.viewBox.baseVal.height || 200,
         paths: [...svg.querySelectorAll('path')]

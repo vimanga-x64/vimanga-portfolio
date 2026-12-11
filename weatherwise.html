@@ -4,6 +4,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('vu-v6-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) { }
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+    })();
+  </script>
   <title>WeatherWise Case Study | Vimanga Umange</title>
   <meta name="description"
     content="WeatherWise is a NASA Space Apps 2025 project. An interactive weather intelligence platform powered by NASA Earth observation data.">
@@ -25,16 +37,15 @@
   <link rel="apple-touch-icon" sizes="180x180" href="logos/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link href="css/styles-weatherwise.css?v=20260824a" rel="stylesheet">
-  <link href="css/weatherwise-showcase.css?v=5" rel="stylesheet">
+  <link href="css/weatherwise-showcase.css?v=6" rel="stylesheet">
   <link href="css/case-tech-board.css?v=3" rel="stylesheet">
   <link href="css/case-art-props.css?v=3" rel="stylesheet">
   <link href="css/case-editorial-boards.css?v=1" rel="stylesheet">
-  <script src="js/page-transition.js?v=2"></script>
+  <link href="css/case-v6.css?v=4" rel="stylesheet">
+  <script src="js/page-transition.js?v=7"></script>
 </head>
 
 <body>
@@ -42,17 +53,27 @@
 
   <!-- ====== NAV ====== -->
   <nav class="back-nav" id="backNav">
-    <a href="index.html#work" class="back-link">
-      <i class="ph ph-arrow-left"></i> Back to Portfolio
+    <a class="back-link" href="index.html#work">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+      <span>Work</span>
+    </a>
+    <a class="case-brand" href="index.html" aria-label="Vimanga Umange, home">
+      <span class="studio-mark" aria-hidden="true">vu.</span>
+      <span class="case-brand__name">Vimanga Umange</span>
+      <span class="case-brand__role">/ Case study</span>
     </a>
     <span class="nav-title" id="navTitle">WeatherWise Case Study</span>
+    <button class="case-theme" type="button" data-case-theme aria-label="Switch to dark theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor" stroke="none" opacity=".92"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.2A8.2 8.2 0 0 1 9.8 3.6a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.3 15.1a.7.7 0 0 0-.9-.9Z"/></svg>
+    </button>
   </nav>
 
   <main>
 
   <!-- ====== HERO ====== -->
   <section class="hero">
-    <div class="hero-bg" style="background-image: url('images/Space_Apps_Screenshot.webp?v=20261209');"></div>
+    <div class="hero-bg" style="background-image: url('images/Space_Apps_Screenshot.webp?v=20261211');"></div>
     <div class="hero-orbit"></div>
     <div class="hero-orbit"></div>
     <div class="hero-content">
@@ -96,24 +117,24 @@
 
       <div class="overview-grid">
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-map-trifold icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z"/><path d="M9 4v13M15 6.5v13"/></svg>
           <h4>Interactive Map</h4>
           <p>Leaflet.js map with NASA Blue Marble & MODIS satellite imagery layers for real-world context.</p>
         </div>
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-sun-horizon icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M6.5 15.5a5.5 5.5 0 0 1 11 0"/><path d="M12 4v2.2M4.2 7.2l1.6 1.6M19.8 7.2l-1.6 1.6"/></svg>
           <h4>Smart Widgets</h4>
           <p>Drag-and-drop weather widgets for temperature, humidity, wind speed, UV index placed directly on the map.
           </p>
         </div>
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-person-simple-run icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.6" cy="4.9" r="1.7"/><path d="m9.2 21 2.1-4.2-2.1-2.3.8-4.1 3.5 1.2 2.4 2.5M8 12.4 6.1 15M13.5 12.9 16 21"/></svg>
           <h4>Activity-Based AI</h4>
           <p>Select your planned activities and get personalized weather recommendations from an AI that understands
             context.</p>
         </div>
         <div class="overview-card spotlight-card reveal-el">
-          <i class="ph ph-globe-hemisphere-west icon"></i>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5S9.7 5.8 12 3.5Z"/></svg>
           <h4>NASA Earth Data</h4>
           <p>Live integration with NASA's POWER API for research-grade meteorological data spanning decades of
             observations.</p>
@@ -309,7 +330,7 @@
           <div class="ww-collage ww-collage--forecast">
             <figure class="ww-sheet ww-sheet--forecast">
               <img src="images/Nasa-Weathewise_Weather_Recommendation.webp?v=20261209" alt="WeatherWise weather recommendations" loading="lazy" decoding="async">
-              <span class="ww-chip ww-chip--ideal ww-chip--br"><i class="ph ph-check-circle"></i> Ideal</span>
+              <span class="ww-chip ww-chip--ideal ww-chip--br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 6.5"/></svg> Ideal</span>
             </figure>
           </div>
         </article>
@@ -326,11 +347,11 @@
           <div class="ww-collage ww-collage--deck">
             <figure class="ww-sheet ww-sheet--layers">
               <img src="images/Nasa-Weathewise_Weather_Recommendation_with_ActiveLayers.webp?v=20261209" alt="WeatherWise active satellite layers" loading="lazy" decoding="async">
-              <span class="ww-chip ww-chip--bl"><i class="ph ph-stack"></i> Active Layers</span>
+              <span class="ww-chip ww-chip--bl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg> Active Layers</span>
             </figure>
             <figure class="ww-sheet ww-sheet--activities">
               <img src="images/Nasa-Weathewise_Activites.webp?v=20261209" alt="WeatherWise activity selection" loading="lazy" decoding="async">
-              <span class="ww-chip ww-chip--tr"><i class="ph ph-person-simple-hike"></i> Activities</span>
+              <span class="ww-chip ww-chip--tr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.6" r="1.7"/><path d="m7.4 21 2.9-4.6-1.4-3.2L10.6 9l3 2 2.4 1.6M14.2 13.2 15.6 21"/></svg> Activities</span>
             </figure>
           </div>
         </article>
@@ -346,8 +367,8 @@
           </header>
           <div class="ww-collage ww-collage--mission">
             <figure class="ww-sheet ww-sheet--mission">
-              <img src="images/Space_Apps_Screenshot.webp?v=20261209" alt="NASA Space Apps Challenge 2025 WeatherWise overview" loading="lazy">
-              <span class="ww-chip"><i class="ph ph-planet"></i> Space Apps 2025</span>
+              <img src="images/Space_Apps_Screenshot.webp?v=20261211" alt="NASA Space Apps Challenge 2025 WeatherWise overview" loading="lazy">
+              <span class="ww-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.4"/><path d="M4.6 9.4c-2.1 1.2-3.1 2.7-2.4 3.9 1 1.7 5.4 1.6 9.9-.3s7.2-4.7 6.2-6.3c-.6-1-2.3-1.3-4.5-1"/></svg> Space Apps 2025</span>
             </figure>
           </div>
         </article>
@@ -376,26 +397,26 @@
 
       <div class="feature-showcase">
         <div class="feature-card spotlight-card reveal-el">
-          <div class="feature-icon"><i class="ph ph-map-pin"></i></div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
           <h4>Click-to-Forecast</h4>
           <p>Click any location on the map or search by name. Nominatim geocoding resolves coordinates and the NASA
             POWER
             API returns hyperlocal weather parameters in seconds.</p>
         </div>
         <div class="feature-card spotlight-card reveal-el">
-          <div class="feature-icon"><i class="ph ph-squares-four"></i></div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></div>
           <h4>Drag-and-Drop Widgets</h4>
           <p>Temperature, humidity, wind speed, and UV index cards live on the map canvas. Reposition them freely for a
             personalized dashboard layout.</p>
         </div>
         <div class="feature-card spotlight-card reveal-el">
-          <div class="feature-icon"><i class="ph ph-brain"></i></div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 3.6C11.5 7.2 12.4 8.1 16 9c-3.6.9-4.5 1.8-5.4 5.4C9.7 10.8 8.8 9.9 5.2 9c3.6-.9 4.5-1.8 5.4-5.4Z"/><path d="M17.4 14.2c.5 2 1 2.5 3 3-2 .5-2.5 1-3 3-.5-2-1-2.5-3-3 2-.5 2.5-1 3-3Z" opacity=".55"/></svg></div>
           <h4>LLM-Powered Insights</h4>
           <p>Raw NASA data is synthesized by OpenAI into natural-language briefs: "Good running conditions with moderate
             UV — sunscreen is recommended."</p>
         </div>
         <div class="feature-card spotlight-card reveal-el">
-          <div class="feature-icon"><i class="ph ph-stack"></i></div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
           <h4>Satellite Imagery Layers</h4>
           <p>Toggle between NASA Blue Marble and MODIS Corrected Reflectance layers to visualize cloud cover,
             vegetation, and atmospheric conditions.</p>
@@ -631,17 +652,17 @@
       <div class="cta-btns">
         <a href="https://github.com/vimanga-x64/NASA-Hackathon-Weather_APP" target="_blank" rel="noopener noreferrer"
           class="cta-btn primary"><span class="cta-btn-inner">
-            <i class="ph ph-github-logo"></i> View on GitHub
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> View on GitHub <span aria-hidden="true">↗</span>
           </span></a>
         <a href="images/NASA%20Space%20Apps%20Challenge.pdf" target="_blank" rel="noopener noreferrer" class="cta-btn secondary"><span
             class="cta-btn-inner">
-            <i class="ph ph-file-pdf"></i> View Certificate
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> View Certificate <span aria-hidden="true">↗</span>
           </span></a>
         <a href="index.html#work" class="cta-btn secondary"><span class="cta-btn-inner">
-            <i class="ph ph-arrow-left"></i> Back to Portfolio
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg> Back to Portfolio
           </span></a>
         <a href="index.html#contact" class="cta-btn secondary"><span class="cta-btn-inner">
-            <i class="ph ph-paper-plane-tilt"></i> Contact Me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7.4 2.6L13 21l8-18Z"/><path d="M21 3 10.4 13.1"/></svg> Contact Me <span aria-hidden="true">↗</span>
           </span></a>
       </div>
     </section>
@@ -651,6 +672,7 @@
 
   <script src="js/weatherwise.js?v=20261208" defer></script>
   <script src="js/weatherwise-showcase.js?v=1" defer></script>
+  <script src="js/case-theme.js?v=3" defer></script>
 </body>
 
 </html>

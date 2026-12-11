@@ -42,7 +42,7 @@
   --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Layout */
-  --max-w: 980px;
+  --max-w: 1112px;
   --read-w: 720px;
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -339,6 +339,22 @@ img, svg { display: block; max-width: 100%; }
 .brand__role {
   color: var(--ink-3);
   font-weight: 400;
+}
+
+/* The "vu." badge used beside the name in the topbar */
+.studio-mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 32px;
+  padding: 1px 8px 3px 7px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  font: italic 700 19px/1 Georgia, serif;
+  letter-spacing: -0.5px;
+  transform: rotate(-5deg);
+  flex: none;
 }
 
 .topnav {
@@ -2165,9 +2181,40 @@ a.kw:hover {
   transform: translate(2px, -2px);
 }
 
+/* Airmail route: the supplied line art, kept *behind* the postcard. The top
+   of the route tucks under the card, so the dashes vanish behind the paper,
+   the loop clears the bottom edge, and the plane flies on below. */
+.contact-post {
+  grid-area: form;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-flight {
+  /* Out of flow: the route decorates the card without making the form or the
+     section taller. It hangs into the section's own bottom padding. */
+  position: absolute;
+  top: 100%;
+  right: 2%;
+  z-index: 0;
+  width: 68%;
+  aspect-ratio: 840 / 240;
+  margin-top: -4.4%;
+  transform: rotate(3deg);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--ink) 34%, transparent) 32%,
+    color-mix(in oklab, var(--ink) 56%, transparent) 88%);
+  -webkit-mask: url("../images/contact-flight.webp") center / contain no-repeat;
+  mask: url("../images/contact-flight.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
 /* Form — an airmail envelope: striped edge, stamp and postmark. */
 .contact-card {
-  grid-area: form;
+  grid-area: auto;
+  z-index: 1;
   position: relative;
   padding: 24px 30px 22px;
   border-radius: 5px;
@@ -2457,6 +2504,8 @@ a.kw:hover {
 .bloom {
   display: block;
   flex: none;
+  position: relative;
+  z-index: 1;
   color: var(--garden);
   transform-origin: 50% 100%;
 }
@@ -2473,6 +2522,69 @@ a.kw:hover {
 
 .garden.is-grown .bloom svg {
   transform: scaleY(1);
+}
+
+/* Christmas trees (public-domain clip art) tucked behind the end blooms */
+.bloom--winter {
+  position: absolute;
+  bottom: 2px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Soft contact shadow so the trees sit on the slab edge, not inside it */
+.bloom--winter::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 24px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(16, 26, 60, 0.3);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.bloom--winter-left {
+  left: -46px;
+}
+
+.bloom--winter-right {
+  right: -46px;
+}
+
+.bloom--winter .winter-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.bloom--winter img.winter-art {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.garden.is-grown .bloom--winter .winter-art {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom--winter .winter-art {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* Below this width the tagline columns get too tight for the trees */
+@media (max-width: 980px) {
+  .garden .bloom--winter {
+    display: none;
+  }
 }
 
 .footer-slab {
@@ -2545,6 +2657,22 @@ a.kw:hover {
 .footer-slab__links a:hover {
   opacity: 0.68;
   transform: translateY(-1px);
+}
+
+/* External mark: hidden until the link is hovered or focused */
+.footer-slab__links a:not(.footer-slab__top)::after {
+  content: "↗";
+  font-size: 0.9em;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.footer-slab__links a:not(.footer-slab__top):hover::after,
+.footer-slab__links a:not(.footer-slab__top):focus-visible::after {
+  opacity: 1;
+  transform: translate(0, 0);
 }
 
 .footer-slab__top span:first-child {
@@ -2796,7 +2924,8 @@ a.kw:hover {
     overflow: hidden;
   }
   .garden .bloom:nth-child(1),
-  .garden .bloom:nth-child(7) {
+  .garden .bloom:nth-child(7),
+  .garden .bloom--winter {
     display: none;
   }
   .footer-slab {
@@ -3046,6 +3175,21 @@ dialog.modal[open] {
   height: 100%;
   object-fit: cover;
   filter: contrast(1.04);
+}
+
+/* Seasonal Santa hat. It rides on the head, so it follows the cursor tilt.
+   The public-domain drawing is mirrored so its droop clears the chat title. */
+.ai-chat__figure img.ai-chat__santa {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 33%;
+  width: 57%;
+  height: 26.5%;
+  object-fit: fill;
+  transform: scaleX(-1);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.24));
 }
 
 /* Exact v5 eye overlay coordinates so pupils track the cursor inside the glasses */
@@ -3490,6 +3634,95 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
 }
 
 /* --------------------------------------------------------------------------
+   Editorial detail
+   -------------------------------------------------------------------------- */
+.section__title,
+.hero__headline,
+.pcard h3,
+.paper-row h3 {
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+h1, h2, h3 { hanging-punctuation: first last; }
+
+time,
+.section__eyebrow,
+.exp-ledger__date,
+.paper-row__meta,
+.paper-row__authors {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* --------------------------------------------------------------------------
+   Phone menu
+   -------------------------------------------------------------------------- */
+.menu-btn {
+  display: none;
+  align-items: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font: 500 12.5px/1 var(--sans);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.menu-btn:hover,
+.menu-btn[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 4px 0 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.menu-panel .wrap { display: grid; }
+.menu-panel a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 4px;
+  font: 600 15px/1.2 var(--sans);
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+}
+.menu-panel a:last-child { border-bottom: 0; }
+.menu-panel a:hover { color: var(--ink); }
+.menu-panel a span {
+  font: 400 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex; }
+}
+
+/* --------------------------------------------------------------------------
+   Page curtain (the wipe when an internal link is followed)
+   -------------------------------------------------------------------------- */
+:root { --pt-bg: #101114; }
+:root[data-theme="light"] { --pt-bg: #f6f1e7; }
+
+html .pt {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+html .pt span { font-style: italic; }
+
+/* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
@@ -3519,6 +3752,9 @@ html.intro-pending .page-surface { animation: intro-failsafe-page 0.9s ease 8.2s
       "form";
   }
   .contact-card { padding: 20px 18px 20px; }
+  /* The card is narrow here, so tuck less of the route under it and keep the
+     plane clear of the paper. */
+  .contact-flight { width: 92%; margin-top: -2.5%; }
   .contact-card__postage { width: 62px; height: 46px; }
   .contact-card__stamp { width: 62px; }
   .contact-card__cancels { top: 14px; right: 34px; width: 56px; }
