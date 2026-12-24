@@ -368,16 +368,6 @@ signal-console {
 .work-glb:active { cursor:grabbing; }
 .work-model-wrap.is-ready .work-glb { opacity:1; }
 
-.work-model-fallback {
-  position:absolute; z-index:1; max-width:74%; max-height:70%; border-radius:12px;
-  object-fit:contain; opacity:.7; box-shadow:0 30px 60px -24px rgba(0,0,0,.55);
-  transition:opacity .35s var(--ease); pointer-events:none;
-}
-:root[data-theme="light"] .work-model-fallback {
-  box-shadow:0 24px 48px -24px rgba(58,48,32,.35);
-}
-.work-model-wrap.is-ready .work-model-fallback { opacity:0; }
-
 /* 3D Handheld iPhone (E-Tutor — matched to laptop stage presence) */
 .work-handheld {
   position:relative; height:540px; width:auto; aspect-ratio:2/3;

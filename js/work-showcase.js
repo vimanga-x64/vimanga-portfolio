@@ -315,6 +315,9 @@ function buildStageVisual(stageCfg) {
   const viewer = document.createElement('model-viewer');
   viewer.className = 'work-glb';
   viewer.setAttribute('alt', stageCfg.alt);
+  // model-viewer's default loading="auto" waits for the element to near the
+  // viewport. Load eagerly so the device is ready before the gallery is seen.
+  viewer.setAttribute('loading', 'eager');
   viewer.setAttribute('camera-orbit', stageCfg.orbit);
   if (stageCfg.minOrbit) viewer.setAttribute('min-camera-orbit', stageCfg.minOrbit);
   if (stageCfg.maxOrbit) viewer.setAttribute('max-camera-orbit', stageCfg.maxOrbit);
@@ -339,15 +342,7 @@ function buildStageVisual(stageCfg) {
   progress.setAttribute('aria-hidden', 'true');
   viewer.appendChild(progress);
 
-  const poster = document.createElement('img');
-  poster.className = 'work-model-fallback';
-  poster.src = stageCfg.screen;
-  poster.alt = '';
-  poster.setAttribute('aria-hidden', 'true');
-  poster.loading = 'lazy';
-  poster.decoding = 'async';
-
-  wrap.append(poster, viewer);
+  wrap.append(viewer);
   return { node: wrap, viewer, stageCfg };
 }
 
@@ -421,7 +416,7 @@ export function installWorkShowcase(grid) {
     try {
       await ensureModelViewer();
     } catch (_) {
-      // Network hiccup or blocked CDN: the poster stays and a later hover retries.
+      // Network hiccup or blocked CDN: a later hover or selection retries.
       item.hydrated = false;
       return;
     }
@@ -613,18 +608,45 @@ export function installWorkShowcase(grid) {
   select(0);
   booted = true;
   document.documentElement.classList.remove('work-showcase-pending');
+
+  // Start loading the 3D devices as soon as the page opens, so the gallery
+  // shows the real laptop and monitor from the first moment it scrolls into
+  // view. Phones and data-saver connections keep waiting for a tap or hover.
+  const bootStage = () => {
+    if (leanMode()) return;
+    hydrateViewer(items[activeIndex]);
+    hydrateViewer(items[(activeIndex + 1) % items.length]);
+    const rest = items.filter((item, i) => (
+      item.viewer && i !== activeIndex && i !== (activeIndex + 1) % items.length && !item.hydrated
+    ));
+    const warmOne = () => {
+      const next = rest.shift();
+      if (!next) return;
+      hydrateViewer(next);
+      if (rest.length) {
+        if ('requestIdleCallback' in window) requestIdleCallback(warmOne, { timeout: 1500 });
+        else window.setTimeout(warmOne, 300);
+      }
+    };
+    if (rest.length) {
+      if ('requestIdleCallback' in window) requestIdleCallback(warmOne, { timeout: 1500 });
+      else window.setTimeout(warmOne, 300);
+    }
+  };
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelWarm();
     syncPlayback();
   });
 
-  // Models load only after a real hover, focus or selection, so scrolling
-  // past the gallery downloads nothing. This observer just pauses playback
-  // while the gallery is off screen.
+  // This observer pauses playback when the gallery leaves the screen and
+  // resumes it on return.
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(obs => {
       sectionVisible = obs.some(e => e.isIntersecting);
       syncPlayback();
-    }, { rootMargin: '0px', threshold: 0.12 }).observe(section);
+    }, { rootMargin: '160px 0px', threshold: 0.05 }).observe(section);
   }
+
+  bootStage();
 }

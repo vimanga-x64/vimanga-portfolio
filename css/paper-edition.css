@@ -10,8 +10,7 @@
    -------------------------------------------------------------------------- */
 #research .paper-row__preview {
   --folder-rest-tilt: -1.35deg;
-  --paper-pop-turn: -0.6deg;
-  --sheet-pop: -16%;
+  --sheet-pop: -15%;
   --pocket-height: 20%;
 
   position: relative;
@@ -24,9 +23,14 @@
     0 12px 22px -16px rgba(0, 0, 0, 0.65);
   transform: rotate(var(--folder-rest-tilt));
   transform-origin: 50% 85%;
+  top: 0;
+  /* Hover moves use `top`, never a transform animation: an animated transform
+     makes the browser draw the downscaled page image with a cheap filter
+     while it moves, so the text turns soft and washed out until it settles.
+     `top` repaints the sheet at full sharpness on every frame. */
   transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.35s var(--ease),
     background-color 0.35s var(--ease);
 }
@@ -34,7 +38,6 @@
 /* Even rows lean the other way, so the paper follows suit. */
 #research .paper-list > li:nth-child(even) .paper-row__preview {
   --folder-rest-tilt: 1.2deg;
-  --paper-pop-turn: 0.6deg;
 }
 
 /* Folder tab: part of the back cover, peeking above the top edge. */
@@ -106,6 +109,7 @@
    -------------------------------------------------------------------------- */
 #research .paper-row__sheet {
   z-index: 2;
+  top: 0;
   border-radius: 1px;
   opacity: 0;
   transform: translateY(16px) rotate(-2.4deg) scale(0.96);
@@ -113,9 +117,10 @@
     0 1px 2px rgba(0, 0, 0, 0.28),
     0 5px 9px -7px rgba(0, 0, 0, 0.45);
   transition:
-    opacity 0.55s var(--ease),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.5s var(--ease),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="light"] #research .paper-row__sheet {
@@ -124,8 +129,8 @@
     0 5px 9px -7px rgba(58, 48, 32, 0.3);
 }
 
-/* The sheet waits low and slightly turned, then settles into its pocket as
-   the row arrives. */
+/* The sheet waits low and slightly turned, then settles straight into its
+   pocket as the row arrives. */
 #research .paper-list > li:nth-child(even) .paper-row__sheet {
   transform: translateY(16px) rotate(2.4deg) scale(0.96);
 }
@@ -144,23 +149,16 @@
     0 5px 10px -8px rgba(58, 48, 32, 0.32);
 }
 
-/* The paper itself stays readable: bright enough to read as paper, slightly
-   quieter at rest so the hover reveal still feels like a lift. */
-#research .paper-row__sheet img {
-  filter: brightness(0.97) saturate(0.94) contrast(0.99);
-  transition: filter 0.4s var(--ease);
-}
-
-[data-theme="light"] #research .paper-row__sheet img {
-  filter: saturate(0.94) contrast(0.99);
-}
+/* The sheet gets no filter pass: a filter on the image makes the browser
+   re-rasterize it mid-slide, so the type shimmers. The lift comes from the
+   shadow and the slide only. */
 
 /* --------------------------------------------------------------------------
    Hover / focus: the paper slips out of the pocket
    -------------------------------------------------------------------------- */
 #research .paper-row:hover .paper-row__preview,
 #research .paper-row:focus-visible .paper-row__preview {
-  transform: translateY(-2px) rotate(calc(var(--folder-rest-tilt) * 0.55));
+  top: -2px;
   background: linear-gradient(180deg, #eddfc4 0%, #ddc9a3 100%);
   border-color: #9e865f;
   box-shadow:
@@ -203,7 +201,7 @@
 #research .paper-list > li.is-visible .paper-row:hover .paper-row__sheet,
 #research .paper-list > li.is-visible .paper-row:focus-visible .paper-row__sheet {
   opacity: 1;
-  transform: translateY(var(--sheet-pop)) rotate(var(--paper-pop-turn));
+  top: var(--sheet-pop);
   box-shadow:
     0 18px 28px -14px rgba(0, 0, 0, 0.72),
     0 5px 10px -4px rgba(0, 0, 0, 0.42);
@@ -216,21 +214,12 @@
     0 4px 8px -3px rgba(58, 48, 32, 0.2);
 }
 
-#research .paper-row:hover .paper-row__sheet img,
-#research .paper-row:focus-visible .paper-row__sheet img {
-  filter: brightness(1.04) saturate(1) contrast(1.02);
-}
-
-[data-theme="light"] #research .paper-row:hover .paper-row__sheet img,
-[data-theme="light"] #research .paper-row:focus-visible .paper-row__sheet img {
-  filter: brightness(1.02) saturate(1) contrast(1.01);
-}
-
 /* --------------------------------------------------------------------------
    Touch: no hover reveal. The paper stays visible in its pocket.
    -------------------------------------------------------------------------- */
 @media (hover: none) {
   #research .paper-row:hover .paper-row__preview {
+    top: 0;
     transform: rotate(var(--folder-rest-tilt));
     background: linear-gradient(180deg, #e7d7b8 0%, #d8c29b 100%);
     border-color: #b9a276;
@@ -267,6 +256,7 @@
   }
 
   #research .paper-list > li.is-visible .paper-row:hover .paper-row__sheet {
+    top: 0;
     transform: none;
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.3),
@@ -278,14 +268,6 @@
       0 1px 2px rgba(58, 48, 32, 0.18),
       0 5px 10px -8px rgba(58, 48, 32, 0.32);
   }
-
-  #research .paper-row:hover .paper-row__sheet img {
-    filter: brightness(0.97) saturate(0.94) contrast(0.99);
-  }
-
-  [data-theme="light"] #research .paper-row:hover .paper-row__sheet img {
-    filter: saturate(0.94) contrast(0.99);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -293,5 +275,6 @@
   #research .paper-list > li:nth-child(even) .paper-row__sheet {
     opacity: 1;
     transform: none;
+    top: 0;
   }
 }
