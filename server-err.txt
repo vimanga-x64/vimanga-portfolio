@@ -1,0 +1,47 @@
+::ffff:127.0.0.1 - - [11/Dec/2026 17:36:36] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:36:47] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:36:47] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:36:47] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:36:47] "GET /images/Profile_Pic.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:36:47] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:09] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:09] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:09] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:09] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Profile_Pic.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Profile_Pic.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:10] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] "GET /images/Profile_Pic.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:37] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/Profile_Pic.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /mockups/specimen-preview.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/Flag_of_the_United_States.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/Profile_Pic.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/Flag_of_Canada.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /images/LandingPage-winhacks.webp HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] code 404, message File not found
+::ffff:127.0.0.1 - - [11/Dec/2026 17:40:58] "GET /favicon.ico HTTP/1.1" 404 -

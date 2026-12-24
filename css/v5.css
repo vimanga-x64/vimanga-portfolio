@@ -1192,6 +1192,13 @@ html.modal-open { overflow: hidden; }
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
+@media (max-width: 1240px) {
+  .bento { height: 420px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .bento::-webkit-scrollbar { display: none; }
+  .bento__card { flex: 0 0 auto !important; width: min(78vw, 360px); scroll-snap-align: start; }
+  .bento__card--quote { width: min(86vw, 440px); }
+}
+
 @media (max-width: 1100px) {
   .hero__intro { grid-template-columns: 1fr auto; }
   .hero__cta { grid-column: 1 / -1; justify-self: start; }
@@ -1210,10 +1217,6 @@ html.modal-open { overflow: hidden; }
   .paper__peek { display: none; }
   .cweet__head { grid-template-columns: 1fr; }
   .cweet__sub { justify-self: start; }
-  .bento { height: 420px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
-  .bento::-webkit-scrollbar { display: none; }
-  .bento__card { flex: 0 0 auto !important; width: min(78vw, 360px); scroll-snap-align: start; }
-  .bento__card--quote { width: min(86vw, 440px); }
   .ready__card { grid-template-columns: 1fr; }
   .ready__intro { text-align: center; }
   .ready__title, .ready__sub { margin-inline: auto; }

@@ -14,14 +14,34 @@
   /* --------------------------------------------------- Reading Progress */
   const progressFill = $('[data-read-progress]');
   if (progressFill) {
-    const updateProgress = () => {
-      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(100, (window.scrollY / scrollable) * 100));
-      progressFill.style.width = `${pct.toFixed(1)}%`;
+    let scrollable = 1;
+    let progressRaf = 0;
+    let lastPct = -1;
+    const measureScrollable = () => {
+      scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-    updateProgress();
+    const paintProgress = () => {
+      progressRaf = 0;
+      const pct = Math.max(0, Math.min(100, (window.scrollY / scrollable) * 100));
+      const rounded = Math.round(pct * 10) / 10;
+      if (rounded === lastPct) return;
+      lastPct = rounded;
+      progressFill.style.width = `${rounded.toFixed(1)}%`;
+    };
+    const queueProgress = () => {
+      if (!progressRaf) progressRaf = window.requestAnimationFrame(paintProgress);
+    };
+    const remeasure = () => {
+      measureScrollable();
+      queueProgress();
+    };
+    window.addEventListener('scroll', queueProgress, { passive: true });
+    window.addEventListener('resize', remeasure, { passive: true });
+    window.addEventListener('load', remeasure, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+    measureScrollable();
+    paintProgress();
   }
 
   /* -------------------------------------- Hybrid POMDP Scenario Explorer */
@@ -30,54 +50,54 @@
     const scenarios = {
       lte: {
         context: [
-          ['Network', 'Weak LTE (240 ms RTT)'],
-          ['Battery', '18% remaining'],
-          ['Learner state', 'Moderate mastery · rising hesitation'],
+          ['Network', 'Weak LTE · 240 ms delay'],
+          ['Battery', '18% left'],
+          ['Student', 'Knows the basics, but hesitating more'],
         ],
-        pedagogy: 'Scaffolded Hint',
-        pedagogySub: 'Breaks the step into one targeted cue without stalling the flow.',
-        compute: 'On-Device Quantized',
-        computeSub: 'Skips unstable cellular round-trip to keep responsiveness predictable.',
-        avatar: 'Static Crisp 2D',
-        avatarSub: 'Preserves battery while keeping visual warmth and readability.',
+        pedagogy: 'Step-by-step hint',
+        pedagogySub: 'Gives one small clue so the student can keep going.',
+        compute: 'On the phone',
+        computeSub: 'Runs a small model on the phone instead of waiting for the network.',
+        avatar: 'Simple still avatar',
+        avatarSub: 'Saves battery. Still clear to read.',
         latencyMs: 142,
-        gainLabel: '+38% expected gain',
+        gainLabel: '+38% expected learning gain',
         explain:
-          'When cellular latency spikes and battery drops, a cloud-only tutor blows past the 500 ms threshold. The DQN policy shifts inference locally and trims avatar rendering so the learner gets an immediate, useful hint.',
+          'The network is slow and the battery is low. A tutor that only uses the cloud would pass 500 ms. This tutor runs the hint on the phone and drops the fancy avatar. The student still gets a useful reply in time.',
       },
       wifi: {
         context: [
-          ['Network', 'Campus Wi-Fi (26 ms RTT)'],
-          ['Battery', '82% charging'],
-          ['Learner state', 'Struggling · two consecutive misses'],
+          ['Network', 'Campus Wi-Fi · 26 ms delay'],
+          ['Battery', '82% and charging'],
+          ['Student', 'Stuck after two wrong answers in a row'],
         ],
-        pedagogy: 'Worked Example',
-        pedagogySub: 'Steps through a parallel problem before asking the learner to retry.',
-        compute: 'Hybrid Edge + Cloud',
-        computeSub: 'Local state tracking paired with deeper cloud pedagogical synthesis.',
-        avatar: 'Full Reactive Avatar',
-        avatarSub: 'Expressive feedback reinforces encouragement during tough concepts.',
+        pedagogy: 'Worked example',
+        pedagogySub: 'Solves a similar problem step by step, then asks the student to try again.',
+        compute: 'Phone + cloud',
+        computeSub: 'The phone tracks progress. The cloud plans a richer explanation.',
+        avatar: 'Animated avatar',
+        avatarSub: 'Shows friendly reactions to keep the student motivated.',
         latencyMs: 384,
-        gainLabel: '+46% expected gain',
+        gainLabel: '+46% expected learning gain',
         explain:
-          'With healthy Wi-Fi headroom and clear signs of learner frustration, the policy spends its latency budget on richer cloud reasoning and expressive feedback — still staying comfortably below 500 ms.',
+          'The Wi-Fi is fast and the student is stuck. The tutor uses the cloud for a fuller hint and turns on the animated avatar. The reply still lands well under 500 ms.',
       },
       offline: {
         context: [
-          ['Network', 'Offline (Transit)'],
-          ['Battery', '54% remaining'],
-          ['Learner state', 'High mastery · quick review sprint'],
+          ['Network', 'Offline · on a bus'],
+          ['Battery', '54% left'],
+          ['Student', 'Strong grasp · quick review'],
         ],
-        pedagogy: 'Rapid Recall Check',
-        pedagogySub: 'Short spaced-repetition prompts keep momentum high.',
-        compute: '100% On-Device Edge',
-        computeSub: 'Zero network dependency; local policy + compact cache handle the turn.',
-        avatar: 'Lightweight Micro-Anim',
-        avatarSub: 'Subtle confirmation motion at minimal GPU cost.',
+        pedagogy: 'Quick memory check',
+        pedagogySub: 'Short questions bring back ideas the student already learned.',
+        compute: 'All on the phone',
+        computeSub: 'Needs no network. A small model and saved notes do the work.',
+        avatar: 'Subtle motion',
+        avatarSub: 'A small animation confirms the answer and saves battery.',
         latencyMs: 88,
-        gainLabel: '+41% retention lift',
+        gainLabel: '+41% remembered later',
         explain:
-          'A review sprint does not need cloud horsepower. Keeping pedagogy, compute, and rendering lightweight delivers near-instant turns anywhere — even on a bus with no signal.',
+          'A quick review needs no cloud power. The phone does all the work, so the reply is almost instant — even on a bus with no signal.',
       },
     };
 
@@ -184,30 +204,30 @@
       if (rtt < 80) {
         turn = 160 + Math.round(rtt * 0.7);
         label = 'Campus Wi-Fi';
-        message = 'Healthy Wi-Fi. The policy spends budget on a richer cloud hint and a full avatar.';
+        message = 'Good Wi-Fi. The tutor can use the cloud for a richer hint and a full avatar.';
         bubbleText = 'Worked example ready';
       } else if (rtt < 220) {
         turn = 210 + Math.round(rtt * 0.55);
         label = 'City LTE';
-        message = 'Cellular is fine. Hybrid edge+cloud keeps the turn snappy without dumping pedagogy.';
-        bubbleText = 'Scaffolded hint';
+        message = 'Mobile data is OK. The tutor splits the work between the phone and the cloud to reply fast.';
+        bubbleText = 'Step-by-step hint';
         state = 'ok';
       } else if (rtt < 420) {
         turn = 280 + Math.round((rtt - 200) * 0.45);
         label = 'Weak LTE';
-        message = 'Round-trip is getting expensive. Policy flips to on-device quantized inference.';
-        bubbleText = 'On-device hint…';
+        message = 'The network is slowing down. The tutor moves the work onto the phone to stay fast.';
+        bubbleText = 'Hint made on phone';
         state = 'warn';
       } else if (rtt < 650) {
         turn = 390 + Math.round((rtt - 400) * 0.35);
-        label = 'Congested cell';
-        message = 'Cloud is abandoned. A lightweight local recall check keeps the learner moving.';
-        bubbleText = 'Local recall check';
+        label = 'Busy cell';
+        message = 'The cloud is too slow now. The tutor gives a short, simple prompt and skips the avatar.';
+        bubbleText = 'Quick memory check';
         state = 'warn';
       } else {
         turn = 520 + Math.round((rtt - 650) * 0.5);
-        label = 'Dead air';
-        message = 'Past the SLO. Even the local path is starving. This is where a fragile tutor gives up.';
+        label = 'No signal';
+        message = 'Too slow. Even the phone cannot keep up now. A fragile tutor would leave the student waiting.';
         bubbleText = 'Still waiting…';
         state = 'fail';
       }
@@ -229,10 +249,10 @@
       if (verdictText) {
         verdictText.textContent =
           state === 'fail'
-            ? 'breaks 500 ms SLO'
+            ? 'over the 500 ms goal'
             : state === 'warn'
-              ? 'tight but under 500 ms'
-              : 'passes 500 ms SLO';
+              ? 'close to the 500 ms goal'
+              : 'under the 500 ms goal';
       }
       if (phone) {
         phone.classList.toggle('is-slow', state === 'warn');

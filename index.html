@@ -16,6 +16,12 @@
       } catch (e) {}
       root.dataset.theme = theme;
       root.style.colorScheme = theme;
+      // The raw work grid is the no-JS fallback. Hide it before first paint so
+      // the cards cannot flash while the 3D gallery is built.
+      root.classList.add('work-showcase-pending');
+      setTimeout(function () {
+        root.classList.remove('work-showcase-pending');
+      }, 4000);
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f6' : '#101114');
     })();
@@ -56,23 +62,39 @@
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-EPL5BQGBMF');
-    window.addEventListener('load', function () {
-      var script = document.createElement('script');
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
-      script.async = true;
-      document.head.appendChild(script);
-    });
+    (function () {
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
+        script.async = true;
+        document.head.appendChild(script);
+      };
+      var schedule = function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+        else setTimeout(start, 1800);
+      };
+      window.addEventListener('pagehide', start, { once: true });
+      window.addEventListener('load', schedule, { once: true });
+    })();
   </script>
   <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
   <link rel="apple-touch-icon" href="logos/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/portfolio-v6.css?v=108">
-  <link rel="stylesheet" href="css/optics.css?v=14">
-  <script src="js/page-transition.js?v=7"></script>
+  <link rel="stylesheet" href="css/portfolio-v6.css?v=112">
+  <link rel="stylesheet" href="css/optics.css?v=16">
+  <link rel="stylesheet" href="css/paper-edition.css?v=10">
+  <link rel="stylesheet" href="css/experience-deck.css?v=16">
+  <link rel="stylesheet" href="css/toolkit.css?v=8">
+  <link rel="stylesheet" href="css/liquid-glass.css?v=14">
+  <script src="js/page-transition.js?v=8"></script>
 </head>
 
 <body id="top">
@@ -109,7 +131,7 @@
     <div class="wrap topbar__inner">
       <a class="brand" href="#top" aria-label="Vimanga Umange, back to top">
         <span class="studio-mark" aria-hidden="true">vu.</span>
-        <span>Vimanga Umange</span>
+        <span class="brand__name">Vimanga <span class="brand__last">Umange</span></span>
         <span class="brand__role">/ Software &amp; AI</span>
       </a>
 
@@ -238,7 +260,7 @@
                   <p>WinHacks Finalist · AI Wellness</p>
                 </div>
               </div>
-              <p class="pcard__desc">AI-guided recovery and biometric wellness assistant turning daily health telemetry into actionable training advice.</p>
+              <p class="pcard__desc">An AI wellness coach that turns sleep, heart rate and activity data into one simple daily plan.</p>
               <div class="pcard__foot">
                 <div class="pcard__tags">
                   <span>React</span><span>FastAPI</span><span>OpenAI</span>
@@ -265,7 +287,7 @@
                   <p>NASA Space Apps · Earth Data</p>
                 </div>
               </div>
-              <p class="pcard__desc">Interactive satellite map &amp; activity forecaster blending NASA Earth observation layers with live outdoor planning.</p>
+              <p class="pcard__desc">A live map and activity guide that turns NASA Earth data into simple outdoor advice for the day.</p>
               <div class="pcard__foot">
                 <div class="pcard__tags">
                   <span>TypeScript</span><span>Leaflet</span><span>NASA API</span>
@@ -289,13 +311,13 @@
                 <span class="pcard__appicon" style="--ic:#0ca678">Et</span>
                 <div class="pcard__titles">
                   <h3><a href="etutor.html">E-Tutor</a></h3>
-                  <p>Master’s Thesis · Hybrid POMDP</p>
+                  <p>Master’s Thesis · Adaptive Tutor</p>
                 </div>
               </div>
-              <p class="pcard__desc">Adaptive mobile tutoring app driven by a Deep Q-Network that balances pedagogy, edge/cloud compute, and avatar fidelity.</p>
+              <p class="pcard__desc">A phone tutor that decides what to teach, where to run it, and how simple the avatar should be, so it stays fast on weak Wi-Fi or low battery.</p>
               <div class="pcard__foot">
                 <div class="pcard__tags">
-                  <span>Flutter</span><span>DQN</span><span>KST</span>
+                  <span>Flutter</span><span>On-device AI</span><span>Thesis</span>
                 </div>
                 <a class="pcard__link" href="etutor.html">Case study ↗</a>
               </div>
@@ -320,7 +342,7 @@
                   <p>Flutter · Daily Reading</p>
                 </div>
               </div>
-              <p class="pcard__desc">Calm, distraction-free daily reading mobile application built with Flutter, curated typography, and offline-first verse indexing.</p>
+              <p class="pcard__desc">A calm daily reading app for the Dhammapada, built to work fully offline.</p>
               <div class="pcard__foot">
                 <div class="pcard__tags">
                   <span>Flutter</span><span>Dart</span><span>Mobile</span>
@@ -345,13 +367,13 @@
                 <span class="pcard__appicon" style="--ic:#c2255c">Ai</span>
                 <div class="pcard__titles">
                   <h3><a href="https://github.com/vimanga-x64/AI-Movie-Search" target="_blank" rel="noopener noreferrer">AI Movie Search</a></h3>
-                  <p>NLP · Semantic Discovery</p>
+                  <p>Python · Film Search</p>
                 </div>
               </div>
-              <p class="pcard__desc">Natural-language film discovery engine that retrieves recommendations by plot mood, themes, and fuzzy descriptions.</p>
+              <p class="pcard__desc">Describe a mood, a theme or a half-remembered plot, and it finds films that fit.</p>
               <div class="pcard__foot">
                 <div class="pcard__tags">
-                  <span>Python</span><span>Embeddings</span><span>NLP</span>
+                  <span>Python</span><span>Hugging Face</span><span>Search</span>
                 </div>
                 <a class="pcard__link" href="https://github.com/vimanga-x64/AI-Movie-Search" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               </div>
@@ -373,10 +395,10 @@
                 <span class="pcard__appicon" style="--ic:#5c940d">Fg</span>
                 <div class="pcard__titles">
                   <h3><a href="https://github.com/vimanga-x64/Free-Game-Scraper" target="_blank" rel="noopener noreferrer">Free Game Scraper</a></h3>
-                  <p>Python · Storefront APIs</p>
+                  <p>Python · Free Game Finder</p>
                 </div>
               </div>
-              <p class="pcard__desc">Live deal aggregator normalizing free PC game giveaways across major storefronts with clean filtering and instant links.</p>
+              <p class="pcard__desc">Checks the big PC stores and lists every free game in one place, with filters and direct links.</p>
               <div class="pcard__foot">
                 <div class="pcard__tags">
                   <span>Python</span><span>Flask</span><span>REST APIs</span>
@@ -406,7 +428,7 @@
 
         <ol class="paper-list">
           <li data-reveal>
-            <a class="paper-row" href="papers/Thesis_Dissertation_13.pdf" target="_blank" rel="noopener noreferrer">
+            <a class="paper-row" href="papers/Thesis_Dissertation_14.pdf" target="_blank" rel="noopener noreferrer">
               <span class="paper-row__preview" aria-hidden="true">
                 <span class="paper-row__sheet">
                   <img src="images/paper-previews/thesis.png" alt="" width="704" height="911" loading="lazy" decoding="async">
@@ -415,7 +437,7 @@
               <div class="paper-row__main">
                 <p class="paper-row__meta">Adaptive Learning · Master’s Thesis · 2026</p>
                 <h3>Hybrid POMDP for Mobile Intelligent Tutoring Systems</h3>
-                <p>Deep Q-Network controller jointly selecting pedagogy, compute placement, and avatar fidelity — +44% normalized learning gain with 98.68% of steps under 500 ms.</p>
+                <p>A learned controller that picks what to teach, where it runs, and how rich the avatar is — 3.6% more learning gain than a teaching-only tutor, with 98.8% of steps under 500 ms.</p>
               </div>
               <span class="paper-row__authors">Umange</span>
               <span class="paper-row__arrow" aria-hidden="true">↗</span>
@@ -487,41 +509,53 @@
           <p class="section__sub">Hiring? Timeline, references and coursework: <a class="kw kw--sky" href="output/pdf/Vimanga_Umange_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>.</p>
         </header>
 
-        <div class="exp-flow" data-exp-flow>
-        <span class="exp-flow__thread" aria-hidden="true"><i></i><b></b></span>
-        <ol class="exp-ledger">
-          <li class="exp-ledger__row" data-reveal>
-            <div class="exp-ledger__main">
-              <h3>University of Windsor</h3>
-              <p class="exp-ledger__role">Graduate Assistant · Windsor, Canada</p>
-              <p class="exp-ledger__desc">Supporting 100+ Computer Networks students across labs, assessments, and office hours — TCP/IP, routing, Wireshark, Cisco Packet Tracer, and network security.</p>
-            </div>
-            <span class="exp-ledger__date">2025 — Aug 2026</span>
-          </li>
+        <div class="exp-deck" data-reveal>
+          <ol class="exp-deck__cards">
+            <li class="exp-deck__slot">
+              <article class="role-card role-card--a">
+                <span class="role-card__date">2025 — Aug 2026</span>
+                <h3 class="role-card__title">Graduate<br>Assistant</h3>
+                <div class="role-card__body">
+                  <ul class="role-card__list">
+                    <li>Ran labs and office hours for 100+&nbsp;students.</li>
+                    <li>Covered TCP/IP, routing, Wireshark and security.</li>
+                    <li>Used Cisco Packet Tracer in labs.</li>
+                  </ul>
+                  <p class="role-card__org">University of Windsor · Canada</p>
+                </div>
+              </article>
+            </li>
 
-          <li class="exp-ledger__row" data-reveal>
-            <div class="exp-ledger__main">
-              <h3>Etezazi Industries</h3>
-              <p class="exp-ledger__role">IT Specialist · Wichita, USA</p>
-              <p class="exp-ledger__desc">Migrated 100+ users to a new domain with zero downtime; ran identity, VPN, firewall, server, and database infrastructure. Built a Python inventory workflow that cut scrap parts by 40%.</p>
-              <ul class="exp-ledger__points">
-                <li>Active Directory, Group Policy, DNS and DHCP across Windows Server; Hyper-V virtual machines.</li>
-                <li>Microsoft 365 and Exchange Online: mailboxes, licences, distribution groups and mail flow.</li>
-                <li>SSL VPN and SonicWall firewalls; SQL, SharePoint, file and print servers.</li>
-              </ul>
-            </div>
-            <span class="exp-ledger__date">2021 — 2024</span>
-          </li>
+            <li class="exp-deck__slot">
+              <article class="role-card role-card--b">
+                <span class="role-card__date">2021 — 2024</span>
+                <h3 class="role-card__title">IT<br>Specialist</h3>
+                <div class="role-card__body">
+                  <ul class="role-card__list">
+                    <li>Moved 100+ users to a new domain with zero downtime.</li>
+                    <li>Ran Active Directory, Microsoft 365, VPN, SonicWall and SQL.</li>
+                    <li>Cut scrap parts 40% with Python.</li>
+                  </ul>
+                  <p class="role-card__org">Etezazi Industries · Wichita, USA</p>
+                </div>
+              </article>
+            </li>
 
-          <li class="exp-ledger__row" data-reveal>
-            <div class="exp-ledger__main">
-              <h3>Etezazi Industries</h3>
-              <p class="exp-ledger__role">IT Intern · Wichita, USA</p>
-              <p class="exp-ledger__desc">Resolved 200+ IT support tickets in Zendesk against SLA targets, kept operational databases healthy, and authored SQL reporting pipelines.</p>
-            </div>
-            <span class="exp-ledger__date">2021</span>
-          </li>
-        </ol>
+            <li class="exp-deck__slot">
+              <article class="role-card role-card--c">
+                <span class="role-card__date">2021</span>
+                <h3 class="role-card__title">IT<br>Intern</h3>
+                <div class="role-card__body">
+                  <ul class="role-card__list">
+                    <li>Resolved 200+ tickets in Zendesk against SLA.</li>
+                    <li>Kept operational databases healthy and available.</li>
+                    <li>Wrote SQL reporting pipelines.</li>
+                  </ul>
+                  <p class="role-card__org">Etezazi Industries · Wichita, USA</p>
+                </div>
+              </article>
+            </li>
+          </ol>
         </div>
 
         <div class="edu-cards" data-reveal>
@@ -550,6 +584,7 @@
 
         <div class="stack" data-reveal>
           <p class="stack__lede">The tools I reach for most — set up blindfolded, shipped in production.</p>
+          <div class="stack__layout">
           <ul class="app-row" aria-label="Core technologies and tools">
             <li class="app">
               <span class="app-tile"><img src="older-portfolio/logos/python.svg" alt="" width="38" height="38" loading="lazy" decoding="async"></span>
@@ -628,8 +663,30 @@
               <span class="app-name">Flask</span>
             </li>
           </ul>
-          <p class="stack__domains">Also fluent in: Reinforcement Learning · Graph Neural Networks · Networking &amp; Security · REST APIs</p>
-          <p class="stack__domains stack__domains--it">Systems &amp; IT: Windows Server · Active Directory · Microsoft 365 · Hyper-V · SonicWall</p>
+
+          <aside class="stack__aside" aria-label="Additional skills">
+            <div class="aside-group">
+              <h3 class="aside-group__title">Also <em>fluent</em> in</h3>
+              <ul class="aside-group__list">
+                <li>Reinforcement Learning</li>
+                <li>Graph Neural Networks</li>
+                <li>Networking &amp; Security</li>
+                <li>REST APIs</li>
+              </ul>
+            </div>
+
+            <div class="aside-group aside-group--sky">
+              <h3 class="aside-group__title">Systems <em>&amp; IT</em></h3>
+              <ul class="aside-group__list">
+                <li>Windows Server</li>
+                <li>Active Directory</li>
+                <li>Microsoft 365</li>
+                <li>Hyper-V</li>
+                <li>SonicWall</li>
+              </ul>
+            </div>
+          </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -832,10 +889,11 @@
   <div class="grain" aria-hidden="true"></div>
 
   <script src="js/contact-form.js?v=20261109" defer></script>
-  <script src="js/portfolio-v6.js?v=69" defer></script>
-  <script src="js/model-viewer-loader.js?v=20261211" defer></script>
-  <script type="module" src="js/optics.js?v=25"></script>
+  <script src="js/portfolio-v6.js?v=72" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261224" defer></script>
+  <script type="module" src="js/optics.js?v=30"></script>
   <script type="module" src="js/page-views.js?v=3"></script>
+  <script type="module" src="js/liquid-glass.js?v=14"></script>
 </body>
 
 </html>

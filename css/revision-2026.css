@@ -12898,6 +12898,10 @@ html[data-theme=dark] .research-article__standfirst {
   opacity: 1
 }
 
+html.loader-lean .loader__brew {
+  display: none
+}
+
 .loader__brew-pair {
   position: relative;
   display: grid;

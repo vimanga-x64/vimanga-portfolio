@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Specimen preview — Vimanga Umange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101114;
+      --ink: #f3f3f0;
+      --ink-2: #a3a7b3;
+      --ink-3: #787e8c;
+      --amber: #f5c65c;
+      --paper: #f3ecdf;
+      --paper-2: #e9e0d0;
+      --ink-paper: #1a1612;
+      --ink-paper-2: #5c564c;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --mono: "DM Mono", ui-monospace, monospace;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .frame { position: relative; padding: 52px 7vw 56px; }
+    .frame--dark { background: var(--bg); color: var(--ink); }
+    .frame--paper { background: #f6f1e7; color: var(--ink-paper); }
+    .frame__inner { max-width: 1060px; margin: 0 auto; }
+
+    .rail {
+      position: absolute;
+      left: 28px;
+      top: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .rail::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      background: rgba(255, 255, 255, .14);
+    }
+    .rail i {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: #3a3d46;
+    }
+    .rail i.is-on {
+      width: 7px;
+      height: 22px;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 198, 92, .45);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font: 500 12px/1.4 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .frame--paper .eyebrow { color: #6e6759; }
+    h1, h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.12;
+    }
+    h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); }
+    h2 em, h1 em { font-style: italic; }
+    .lede {
+      max-width: 38ch;
+      margin: 18px 0 0;
+      color: var(--ink-2);
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+
+    .ledger { margin: 36px 0 8px; list-style: none; padding: 0; }
+    .ledger li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 24px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+    .ledger strong { font-weight: 560; font-size: 16px; }
+    .ledger span { display: block; margin-top: 2px; color: var(--ink-2); font-size: 14px; }
+    .ledger time {
+      font: 400 13px/1.4 var(--mono);
+      color: var(--ink-3);
+      padding-top: 3px;
+    }
+
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: start;
+      margin-top: 42px;
+      perspective: 1400px;
+    }
+
+    .card {
+      --tilt: -1.15deg;
+      position: relative;
+      border-radius: 18px;
+      background: var(--paper);
+      color: var(--ink-paper);
+      transform: rotate(var(--tilt));
+      transform-style: preserve-3d;
+      box-shadow:
+        0 1px 0 rgba(255, 248, 236, .45) inset,
+        0 18px 30px -22px rgba(0, 0, 0, .85),
+        0 46px 70px -32px rgba(0, 0, 0, .72);
+      transition: transform .55s var(--ease), box-shadow .55s var(--ease);
+    }
+    .duo .card:nth-child(2) { --tilt: .85deg; margin-top: 12px; }
+    .card:hover {
+      --tilt: 0deg;
+      transform: rotate(0deg) translateY(-10px);
+      box-shadow:
+        0 1px 0 rgba(255, 248, 236, .5) inset,
+        0 28px 40px -24px rgba(0, 0, 0, .9),
+        0 60px 90px -28px rgba(0, 0, 0, .78);
+    }
+
+    .card__plate { position: relative; overflow: hidden; border-radius: 18px 18px 0 0; }
+    .card__art {
+      position: relative;
+      aspect-ratio: 3 / 1.85;
+      overflow: hidden;
+    }
+    .card__art svg,
+    .card__art img.fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card__art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(120% 90% at 50% 42%, transparent 46%, rgba(0, 0, 0, .38) 100%);
+    }
+    .card__art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: .42;
+      mix-blend-mode: multiply;
+      background-image: var(--grain);
+    }
+    .card__crease {
+      position: absolute;
+      inset: -30%;
+      z-index: 4;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      background: linear-gradient(112deg,
+        transparent 42%,
+        rgba(255, 255, 255, .55) 48.6%,
+        rgba(255, 255, 255, .05) 50%,
+        rgba(0, 0, 0, .28) 51.4%,
+        transparent 58%);
+    }
+
+    .card__flag {
+      position: absolute;
+      z-index: 5;
+      top: 16px;
+      left: 16px;
+      width: 58px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 10px 18px -8px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .25);
+      transform: rotate(-7deg);
+    }
+    .card__stamp {
+      position: absolute;
+      z-index: 5;
+      top: 14px;
+      right: 14px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1.5px solid rgba(246, 241, 230, .78);
+      color: #f6f1e6;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      letter-spacing: -.02em;
+      background: rgba(0, 0, 0, .14);
+      box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .08);
+    }
+
+    .card__lockup { padding: 4px 22px 18px; color: #f6f1e6; }
+    .card--windsor .card__lockup { background: #8c1820; }
+    .card--wichita .card__lockup { background: #102a5c; }
+    .card__eyeline {
+      margin: 0 0 4px;
+      font: 500 11px/1 var(--mono);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(246, 241, 230, .78);
+    }
+    .card__poster {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(64px, 6vw, 84px);
+      line-height: .84;
+      letter-spacing: -.04em;
+    }
+
+    .card__band {
+      position: relative;
+      padding: 16px 22px 20px;
+      background: linear-gradient(180deg, #f7f2e8 0%, #efe6d6 100%);
+      border-top: 1px solid rgba(58, 48, 32, .08);
+    }
+    .card__band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      mix-blend-mode: multiply;
+      background-image: var(--grain);
+    }
+    .card__set {
+      margin: 0 0 6px;
+      font: 500 11px/1 var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #7a7164;
+    }
+    .card__title {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 23px;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--ink-paper);
+    }
+    .card__title em { font-style: italic; }
+    .card__meta {
+      margin: 7px 0 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-paper-2);
+    }
+
+    /* About --------------------------------------------------------------- */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .78fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .split h1 { font-size: clamp(3.2rem, 6vw, 5.4rem); }
+    .split .sub {
+      margin: 14px 0 0;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .prose { margin-top: 26px; max-width: 46ch; }
+    .prose p { margin: 0 0 14px; color: var(--ink-2); font-size: 16.5px; line-height: 1.65; }
+    .prose strong { color: var(--ink); font-weight: 600; }
+
+    .card--person { --tilt: 1.35deg; max-width: 420px; justify-self: end; }
+    .card--person .card__art { aspect-ratio: 4 / 4.7; }
+    .card--person .card__art img.fill { object-position: center 12%; }
+    .card--person .card__art::before {
+      background:
+        linear-gradient(to top, rgba(12, 10, 8, .62) 0%, rgba(12, 10, 8, .08) 42%, transparent 58%),
+        radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(0, 0, 0, .4) 100%);
+    }
+    .card--person .card__art::after { opacity: .28; }
+    .card--person .card__crease { opacity: .45; }
+    .card__name {
+      position: absolute;
+      z-index: 5;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
+      margin: 0;
+      color: #f6f1e6;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(42px, 4vw, 54px);
+      line-height: .9;
+      letter-spacing: -.03em;
+      text-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    }
+    .card__name b { display: block; font-weight: 400; font-size: .72em; }
+
+    /* Case study ---------------------------------------------------------- */
+    .case-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+      font: 500 13px/1 var(--sans);
+      color: #514b41;
+    }
+    .case-nav .mark {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink-paper);
+    }
+    .mount {
+      --tilt: -.35deg;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 12px 0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #f7f2e8, #efe4d2);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, .7) inset,
+        0 0 0 1px rgba(58, 48, 32, .1),
+        0 28px 50px -28px rgba(58, 48, 32, .45);
+    }
+    .mount .card__plate { border-radius: 10px 10px 0 0; }
+    .mount .card__art { aspect-ratio: 16 / 8.4; }
+    .mount .card__art img.fill { object-position: center center; }
+    .mount .card__art::after { opacity: .22; }
+    .mount .card__art::before {
+      background: radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(0, 0, 0, .32) 100%);
+    }
+    .mount .card__stamp {
+      width: 46px;
+      height: 46px;
+      font-size: 16px;
+      color: #f6f1e6;
+      border-color: rgba(246, 241, 230, .7);
+      background: rgba(16, 17, 20, .35);
+    }
+    .mount .card__band {
+      margin: 0 -12px;
+      padding: 18px 26px 22px;
+      border-radius: 0 0 20px 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .mount .card__title { font-size: 34px; font-style: italic; }
+    .mount .card__meta { margin: 4px 0 0; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .pills span {
+      font: 500 11px/1 var(--mono);
+      letter-spacing: .04em;
+      color: #514b41;
+      border: 1px solid rgba(58, 48, 32, .16);
+      border-radius: 99px;
+      padding: 6px 9px;
+    }
+
+    @media (max-width: 860px) {
+      .rail { display: none; }
+      .duo, .split { grid-template-columns: 1fr; }
+      .card--person { justify-self: start; }
+      .duo .card:nth-child(2) { margin-top: 0; }
+      .mount .card__band { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="frame frame--dark" id="frame-edu">
+    <div class="rail" aria-hidden="true"><i></i><i></i><i class="is-on"></i><i></i></div>
+    <div class="frame__inner">
+      <p class="eyebrow">03 / Experience</p>
+      <h2>Experience &amp; <em>education.</em></h2>
+
+      <ol class="ledger">
+        <li>
+          <div><strong>University of Windsor</strong><span>Graduate Assistant · Windsor, Canada</span></div>
+          <time>2025 — 2026</time>
+        </li>
+        <li>
+          <div><strong>Etezazi Industries</strong><span>IT Specialist · Wichita, USA</span></div>
+          <time>2021 — 2024</time>
+        </li>
+        <li>
+          <div><strong>Etezazi Industries</strong><span>IT Intern · Wichita, USA</span></div>
+          <time>2021</time>
+        </li>
+      </ol>
+
+      <div class="duo">
+        <article class="card card--windsor">
+          <div class="card__plate">
+            <div class="card__art">
+              <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="500" fill="#a3212a"/>
+                <polygon points="-20,40 210,-20 300,-20 70,500 -20,500" fill="#f3ecdf"/>
+                <polygon points="250,-30 318,-30 120,530 52,530" fill="#7d1420"/>
+                <polygon points="430,-20 505,-20 300,530 225,530" fill="#f3ecdf"/>
+                <rect y="430" width="600" height="70" fill="#8c1820"/>
+              </svg>
+              <span class="card__crease" aria-hidden="true"></span>
+              <img class="card__flag" src="../images/Flag_of_Canada.svg" alt="">
+              <span class="card__stamp">MSc</span>
+            </div>
+            <div class="card__lockup">
+              <p class="card__eyeline">Graduate · 2026</p>
+              <p class="card__poster">Windsor</p>
+            </div>
+          </div>
+          <div class="card__band">
+            <p class="card__set">University of Windsor</p>
+            <p class="card__title">M.Sc. Computer Science <em>(AI)</em></p>
+            <p class="card__meta">Top 15% of the program · Thesis on adaptive mobile tutoring</p>
+          </div>
+        </article>
+
+        <article class="card card--wichita">
+          <div class="card__plate">
+            <div class="card__art">
+              <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="500" fill="#1c4e9a"/>
+                <polygon points="40,-20 150,-20 -80,530 -190,530" fill="#f3ecdf"/>
+                <polygon points="210,-30 268,-30 60,530 2,530" fill="#0e2f68"/>
+                <polygon points="390,-20 455,-20 250,530 185,530" fill="#f3ecdf"/>
+                <rect y="430" width="600" height="70" fill="#102a5c"/>
+              </svg>
+              <span class="card__crease" aria-hidden="true"></span>
+              <img class="card__flag" src="../images/Flag_of_the_United_States.svg" alt="">
+              <span class="card__stamp">BSc</span>
+            </div>
+            <div class="card__lockup">
+              <p class="card__eyeline">Undergraduate · 2021</p>
+              <p class="card__poster">Wichita</p>
+            </div>
+          </div>
+          <div class="card__band">
+            <p class="card__set">Wichita State University</p>
+            <p class="card__title">B.Sc. Computer Science</p>
+            <p class="card__meta">Wichita, Kansas · 2016 — 2021</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame frame--dark" id="frame-about">
+    <div class="frame__inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Updated December 2026 · 3 min read</p>
+          <h1>A bit about <em>me.</em></h1>
+          <p class="sub">Engineer, researcher, matcha drinker.</p>
+          <div class="prose">
+            <p>I’m Vimanga, a software engineer and AI researcher with an M.Sc. in Computer Science (AI) from the University of Windsor. The short version: I like building things that keep working when it matters. I learned that on a factory floor, not in a lab.</p>
+            <p>My first chapter was Kansas, at <strong>Wichita State</strong>. Then three years at <strong>Etezazi Industries</strong>, and north to Windsor for the thesis.</p>
+          </div>
+        </div>
+
+        <article class="card card--person">
+          <div class="card__plate">
+            <div class="card__art">
+              <img class="fill" src="../images/Profile_Pic.webp" alt="Vimanga Umange">
+              <span class="card__crease" aria-hidden="true"></span>
+              <span class="card__stamp">vu.</span>
+              <p class="card__name">Vimanga <b>Umange</b></p>
+            </div>
+          </div>
+          <div class="card__band">
+            <p class="card__set">Software &amp; AI</p>
+            <p class="card__title">Windsor, Ontario</p>
+            <p class="card__meta">Open to engineering and applied AI roles</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame frame--paper" id="frame-case">
+    <div class="frame__inner">
+      <div class="case-nav">
+        <div>← Work</div>
+        <div><span class="mark">vu.</span> &nbsp;Vimanga Umange &nbsp;/&nbsp; Case study</div>
+        <div>FitTrack</div>
+      </div>
+      <article class="card mount">
+        <div class="card__plate">
+          <div class="card__art">
+            <img class="fill" src="../images/LandingPage-winhacks.webp" alt="FitTrack landing page">
+            <span class="card__crease" aria-hidden="true"></span>
+            <span class="card__stamp">Ft</span>
+          </div>
+        </div>
+        <div class="card__band">
+          <div>
+            <p class="card__set">AI wellness · WinHacks finalist</p>
+            <p class="card__title">FitTrack</p>
+            <p class="card__meta">AI-guided recovery and biometric wellness.</p>
+          </div>
+          <div class="pills">
+            <span>React</span><span>FastAPI</span><span>OpenAI</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var hash = location.hash;
+      if (!hash) return;
+      document.querySelectorAll(".frame").forEach(function (frame) {
+        if ("#" + frame.id !== hash) frame.style.display = "none";
+      });
+    })();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".card").forEach(function (card) {
+        var base = getComputedStyle(card).getPropertyValue("--tilt").trim() || "0deg";
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = "rotate(" + base + ") rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-8px)";
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.transform = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>

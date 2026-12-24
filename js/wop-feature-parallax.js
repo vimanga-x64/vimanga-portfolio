@@ -14,8 +14,8 @@
 
   let raf = 0;
   let active = false;
-  let pointerX = 0;
-  let pointerY = 0;
+  let pointerNx = 0;
+  let pointerNy = 0;
 
   let curRx = 0;
   let curRy = 0;
@@ -47,9 +47,8 @@
   };
 
   const tick = () => {
-    const rect = card.getBoundingClientRect();
-    const nx = active && rect.width ? ((pointerX - rect.left) / rect.width) - 0.5 : 0;
-    const ny = active && rect.height ? ((pointerY - rect.top) / rect.height) - 0.5 : 0;
+    const nx = active ? pointerNx : 0;
+    const ny = active ? pointerNy : 0;
 
     const targetRx = active ? -(ny * maxTiltX * 2) : 0;
     const targetRy = active ? nx * maxTiltY * 2 : 0;
@@ -103,17 +102,24 @@
     if (!raf) raf = requestAnimationFrame(tick);
   };
 
+  // Measure outside the frame loop: the tick only writes CSS variables.
+  const aim = (event) => {
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerNx = ((event.clientX - rect.left) / rect.width) - 0.5;
+    pointerNy = ((event.clientY - rect.top) / rect.height) - 0.5;
+  };
+
   card.addEventListener('pointerenter', (event) => {
     active = true;
-    pointerX = event.clientX;
-    pointerY = event.clientY;
+    aim(event);
     card.classList.add('is-active');
     start();
   });
 
   card.addEventListener('pointermove', (event) => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
+    if (event.pointerType === 'touch') return;
+    aim(event);
     if (!active) {
       active = true;
       card.classList.add('is-active');

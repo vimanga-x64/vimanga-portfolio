@@ -1,7 +1,28 @@
 (() => {
   'use strict';
 
-  const models = [...document.querySelectorAll('model-viewer')];
+  const allModels = [...document.querySelectorAll('model-viewer')];
+  if (!allModels.length) return;
+
+  const isLoaderModel = model => Boolean(model.closest('#loader, .loader'));
+  const connection = navigator.connection || null;
+  // On phones, reduced-motion or data-saving connections, skip the heavy 3D
+  // breakfast still life in the landing loader; its label and counter stay.
+  const leanLoader = (
+    window.matchMedia('(max-width: 760px)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    Boolean(connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || '')))
+  );
+  const loaderModels = allModels.filter(isLoaderModel);
+  const skipLoader = leanLoader && loaderModels.length > 0;
+  if (skipLoader) {
+    document.documentElement.classList.add('loader-lean');
+    loaderModels.forEach(model => {
+      model.removeAttribute('src');
+      model.removeAttribute('data-src');
+    });
+  }
+  const models = skipLoader ? allModels.filter(model => !isLoaderModel(model)) : allModels;
   if (!models.length) return;
 
   const configureRuntime = () => {
@@ -26,6 +47,17 @@
     }
     if (runtimeRequested) return;
     runtimeRequested = true;
+    const onError = target => {
+      runtimeRequested = false;
+      target.remove();
+    };
+    // The work gallery can ask for the same runtime; reuse its script tag.
+    const existing = document.querySelector('script[data-model-viewer-runtime]');
+    if (existing) {
+      existing.addEventListener('error', () => onError(existing), { once: true });
+      window.customElements.whenDefined('model-viewer').then(configureRuntime);
+      return;
+    }
 
     const script = document.createElement('script');
     script.type = 'module';
@@ -34,17 +66,16 @@
     script.addEventListener('load', () => {
       window.customElements.whenDefined('model-viewer').then(configureRuntime);
     }, { once: true });
+    script.addEventListener('error', () => onError(script), { once: true });
     document.head.appendChild(script);
   };
-
-  const isLoaderModel = model => Boolean(model.closest('#loader, .loader'));
 
   const modelVisible = new WeakMap();
   let scrolling = false;
   let scrollTimer = 0;
 
   const applyPlayback = model => {
-    const playing = Boolean(modelVisible.get(model)) && !scrolling;
+    const playing = Boolean(modelVisible.get(model)) && !scrolling && !document.hidden;
     if (playing) {
       if (model.hasAttribute('data-wants-auto-rotate')) model.setAttribute('auto-rotate', '');
       model.resume?.();
@@ -83,6 +114,14 @@
       models.forEach(applyPlayback);
     }, 140);
   }, { passive: true });
+  document.addEventListener('visibilitychange', () => models.forEach(applyPlayback));
+
+  // Parse a model or the runtime only once the page has stopped scrolling,
+  // so a fast scroll past the footer never blocks a frame.
+  const afterScroll = (fn) => {
+    if (!scrolling) { fn(); return; }
+    window.setTimeout(() => afterScroll(fn), 150);
+  };
 
   // Keep src off the network until the model is near the viewport. model-viewer's
   // native loading="lazy" still competes once the runtime is up; this gates fetch.
@@ -116,14 +155,11 @@
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
         // The project laptop is warmed during idle so arriving at the section
         // does not parse the model on the same frame as the scroll.
-        if (entry.target.classList.contains('project-laptop-model')) {
-          observer.unobserve(entry.target);
-          return;
-        }
-        hydrate(entry.target);
-        observer.unobserve(entry.target);
+        if (entry.target.classList.contains('project-laptop-model')) return;
+        afterScroll(() => hydrate(entry.target));
       });
     }, { rootMargin: '120px 0px', threshold: 0.01 });
 
@@ -178,8 +214,8 @@
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
-    loadRuntime();
-  }, { threshold: 0, rootMargin: '220px 0px' });
+    afterScroll(loadRuntime);
+  }, { threshold: 0, rootMargin: '160px 0px' });
 
   models.forEach(model => {
     if (!model.classList.contains('project-laptop-model')) observer.observe(model);

@@ -334,6 +334,7 @@ img, svg { display: block; max-width: 100%; }
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand__role {
@@ -508,10 +509,13 @@ img, svg { display: block; max-width: 100%; }
   border-color: rgba(58, 48, 32, 0.18);
 }
 
+/* Asymmetric padding keeps the 15px keycap box where it is and moves only the
+   text down: the ⌘ glyph comes from a fallback font with a tall ascent, so with
+   equal padding the ⌘K mark sits high inside the box. */
 .cmd-btn kbd {
   font: 500 11px/1 var(--mono);
   color: var(--ink-3);
-  padding: 2px 5px;
+  padding: 3.5px 5px 0.5px;
   border-radius: 5px;
   background: var(--ac-pill-bg);
 }
@@ -956,6 +960,11 @@ a.kw:hover {
 /* --------------------------------------------------------------------------
    01 / Selected Work — Visual Gallery Grid (cyze.dev + apek.me)
    -------------------------------------------------------------------------- */
+html.work-showcase-pending .work-grid,
+html.work-showcase-pending .work__more {
+  visibility: hidden;
+}
+
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1136,7 +1145,9 @@ a.kw:hover {
 }
 
 /* --------------------------------------------------------------------------
-   02 / Research Ledger (paper sheet thumbnails + 3D hover lift)
+   02 / Research Ledger
+   Row layout only. The manila folder skin, pocket and paper-pop interaction
+   live in paper-edition.css.
    -------------------------------------------------------------------------- */
 .paper-list {
   display: flex;
@@ -1157,7 +1168,6 @@ a.kw:hover {
   padding: 26px 16px;
   margin-inline: -16px;
   border-radius: var(--radius-md);
-  perspective: 900px;
   transition: background-color 0.25s var(--ease);
 }
 
@@ -1172,26 +1182,6 @@ a.kw:hover {
   width: 96px;
   aspect-ratio: 704 / 911;
   justify-self: center;
-  border-radius: 3px;
-  border: 1px solid transparent;
-  background: transparent;
-  box-shadow: none;
-  transform: rotate(-1.35deg);
-  transform-origin: 50% 85%;
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s var(--ease),
-              background-color 0.35s var(--ease);
-}
-
-[data-theme="light"] .paper-row__preview {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-
-.paper-list > li:nth-child(even) .paper-row__preview {
-  transform: rotate(1.2deg);
 }
 
 .paper-row__sheet {
@@ -1199,29 +1189,7 @@ a.kw:hover {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 2px;
   overflow: hidden;
-  opacity: 0;
-  transform: translateY(10px) scale(0.94);
-  transition: opacity 0.32s var(--ease),
-              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.paper-row:hover .paper-row__sheet,
-.paper-row:focus-visible .paper-row__sheet {
-  opacity: 1;
-  transform: none;
-}
-
-.paper-row__sheet::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.56) 45%, transparent 66%);
-  opacity: 0;
-  transform: translateX(-70%);
-  transition: opacity 0.35s var(--ease), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
 }
 
 .paper-row__sheet img {
@@ -1229,49 +1197,6 @@ a.kw:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.9) saturate(0.84) contrast(0.97);
-  transition: filter 0.38s var(--ease);
-}
-
-[data-theme="light"] .paper-row__sheet img {
-  filter: saturate(0.82) contrast(0.97);
-}
-
-.paper-row:hover .paper-row__preview,
-.paper-row:focus-visible .paper-row__preview {
-  transform: translateY(-7px) scale(1.16) rotateY(-8deg) rotateZ(-2.2deg);
-  border-color: rgba(255, 255, 255, 0.28);
-  background: #f6f4ee;
-  box-shadow: 16px 24px 40px -10px rgba(0, 0, 0, 0.68), 0 4px 10px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="light"] .paper-row:hover .paper-row__preview,
-[data-theme="light"] .paper-row:focus-visible .paper-row__preview {
-  border-color: rgba(58, 48, 32, 0.26);
-  background: #fffdf7;
-  box-shadow: 14px 20px 34px rgba(58, 48, 32, 0.16), 0 3px 6px rgba(58, 48, 32, 0.08);
-}
-
-.paper-list > li:nth-child(even) .paper-row:hover .paper-row__preview,
-.paper-list > li:nth-child(even) .paper-row:focus-visible .paper-row__preview {
-  transform: translateY(-7px) scale(1.16) rotateY(8deg) rotateZ(2.2deg);
-  box-shadow: -16px 24px 40px -10px rgba(0, 0, 0, 0.68), 0 4px 10px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="light"] .paper-list > li:nth-child(even) .paper-row:hover .paper-row__preview,
-[data-theme="light"] .paper-list > li:nth-child(even) .paper-row:focus-visible .paper-row__preview {
-  box-shadow: -14px 20px 34px rgba(58, 48, 32, 0.16), 0 3px 6px rgba(58, 48, 32, 0.08);
-}
-
-.paper-row:hover .paper-row__sheet::after,
-.paper-row:focus-visible .paper-row__sheet::after {
-  opacity: 0.72;
-  transform: translateX(70%);
-}
-
-.paper-row:hover .paper-row__sheet img,
-.paper-row:focus-visible .paper-row__sheet img {
-  filter: brightness(1.03) saturate(1) contrast(1.02);
 }
 
 .paper-row__meta {
@@ -1893,17 +1818,6 @@ a.kw:hover {
 
 .app:hover .app-name {
   color: var(--ink);
-}
-
-.stack__domains {
-  margin-top: 24px;
-  font: 400 13px/1.6 var(--mono);
-  color: var(--ink-2);
-}
-
-/* Second line: the enterprise IT systems, kept quieter than the tools above. */
-.stack__domains--it {
-  margin-top: 8px;
 }
 
 /* --------------------------------------------------------------------------
@@ -3068,6 +2982,12 @@ dialog.modal[open] {
 }
 
 /* Floating Blake-style AI Chat Box (hidden until 'AI Vimanga' / Ask is clicked) */
+/* Open: transform only, never an opacity fade. Opacity below 1 makes the panel a
+   backdrop root, which drops the glass lens on .ai-chat__body and lets the page
+   flash through the panel while it opens. */
+/* Close: the original fade + glide. The fade (0.22s) finishes before the glide
+   (0.3s), so the panel is already gone while the ease-out slows down and it
+   never stalls at the end. Safe here because the glass lens is already off. */
 .ai-chat {
   position: fixed;
   right: 24px;
@@ -3091,7 +3011,6 @@ dialog.modal[open] {
   pointer-events: auto;
   transform: none;
   transition:
-    opacity 0.22s var(--ease),
     transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s;
 }
@@ -3804,6 +3723,8 @@ html .pt span { font-style: italic; }
 
 @media (max-width: 560px) {
   .brand__role { display: none; }
+  /* Keep the name on one line on phones: first name only. */
+  .brand__last { display: none; }
   .cmd-btn kbd { display: none; }
   .hero__mode-toggle { margin-left: 0; }
   .form-row { grid-template-columns: 1fr; }
@@ -3828,24 +3749,6 @@ html .pt span { font-style: italic; }
   .paper-row__main p { font-size: 13.5px; }
 }
 
-/* Touch devices have no hover — keep paper previews always visible there. */
-@media (hover: none) {
-  .paper-row__preview {
-    border-color: rgba(255, 255, 255, 0.14);
-    background: #f6f4ee;
-    box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.58), 0 2px 5px rgba(0, 0, 0, 0.35);
-  }
-  [data-theme="light"] .paper-row__preview {
-    border-color: rgba(58, 48, 32, 0.18);
-    background: #fffdf7;
-    box-shadow: 0 8px 18px rgba(58, 48, 32, 0.10), 0 2px 4px rgba(58, 48, 32, 0.07);
-  }
-  .paper-row__sheet {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -3859,7 +3762,7 @@ html .pt span { font-style: italic; }
 }
 
 /* ==========================================================================
-   Character pass 2026 — larger headings, paper at rest, grain
+   Character pass 2026 — larger headings & grain
    ========================================================================== */
 
 /* Headings carry more weight than the body copy under them. Work already
@@ -3868,20 +3771,6 @@ html .pt span { font-style: italic; }
 #experience .section__title,
 #contact .section__title {
   font-size: clamp(37px, 4vw, 55px);
-}
-
-/* Paper sheets rest in view, so the research list is not only text. */
-@media (hover: hover) {
-  .paper-row__sheet {
-    opacity: 0.62;
-    transform: translateY(4px) scale(0.95);
-    box-shadow: 0 16px 28px -16px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
-  }
-
-  [data-theme="light"] .paper-row__sheet {
-    opacity: 0.86;
-    box-shadow: 0 14px 24px -16px rgba(58, 48, 32, 0.45), 0 2px 6px rgba(58, 48, 32, 0.10);
-  }
 }
 
 /* Film grain over the page: the black becomes a material, not a void. */
@@ -3896,49 +3785,4 @@ html .pt span { font-style: italic; }
 
 [data-theme="light"] .grain {
   opacity: 0.028;
-}
-
-/* ==========================================================================
-   Research desk 2026 — each sheet settles onto the page as its row arrives
-   ========================================================================== */
-
-/* The sheet waits low and slightly turned, then lifts into its rest tilt. */
-.paper-list > li .paper-row__sheet {
-  opacity: 0;
-  transform: translateY(16px) rotate(-2.4deg) scale(0.94);
-  box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.35);
-  transition:
-    opacity 0.55s var(--ease),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-theme="light"] .paper-list > li .paper-row__sheet {
-  box-shadow: 0 4px 8px -4px rgba(58, 48, 32, 0.18);
-}
-
-.paper-list > li:nth-child(even) .paper-row__sheet {
-  transform: translateY(16px) rotate(2.4deg) scale(0.94);
-}
-
-.paper-list > li.is-visible .paper-row__sheet {
-  opacity: 0.8;
-  transform: translateY(0) rotate(0deg) scale(1);
-  box-shadow: 0 16px 28px -16px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.45);
-}
-
-[data-theme="light"] .paper-list > li.is-visible .paper-row__sheet {
-  opacity: 0.94;
-  box-shadow: 0 16px 26px -16px rgba(58, 48, 32, 0.45), 0 2px 6px rgba(58, 48, 32, 0.10);
-}
-
-/* Hover still lifts the whole sheet frame; the sheet lies flat inside it. */
-.paper-list > li.is-visible .paper-row:hover .paper-row__sheet,
-.paper-list > li.is-visible .paper-row:focus-visible .paper-row__sheet {
-  opacity: 1;
-  transform: none;
-}
-
-@media (hover: none) {
-  .paper-list > li.is-visible .paper-row__sheet { opacity: 1; }
 }

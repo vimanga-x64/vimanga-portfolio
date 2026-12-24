@@ -1,6 +1,6 @@
 /* ==========================================================================
    Case study skin — brings fittrack.html and weatherwise.html onto the v6
-   type scale, light/dark theme and topbar. Load this file LAST on the page.
+   type scale and light/dark theme. Load this file LAST on the page.
    ========================================================================== */
 
 /* --- Type + palette ------------------------------------------------------ */
@@ -74,10 +74,72 @@
 }
 
 /* The case pages keep their own section rhythm; the type does the matching */
+html {
+  background: var(--bg-cream);
+}
+
 body {
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
   background: var(--bg-cream);
   color: var(--text-dark);
+}
+
+/* Back pill — same frosted glass as the editorial pages (editorial-pages.css) */
+.topbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 6px 12px 6px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02)),
+    rgba(22, 24, 28, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 32px -14px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+:root[data-theme="light"] .topbar__back {
+  border-color: rgba(16, 18, 23, 0.09);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45)),
+    rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 28px -16px rgba(16, 18, 23, 0.25);
+}
+.topbar__back:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateX(-2px);
+}
+:root[data-theme="light"] .topbar__back:hover {
+  border-color: rgba(16, 18, 23, 0.16);
+}
+.topbar__back svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 180ms ease;
+}
+.topbar__back:hover svg {
+  transform: translateX(-2px);
+}
+@media (max-width: 560px) {
+  .topbar__back span { display: none; }
+}
+
+/* portfolio-v6.css carries a home-page hero box; the case hero is full-bleed */
+.hero {
+  padding: 0;
+  border-radius: 0;
 }
 
 h1, h2, h3, .editorial-heading, .big-text {
@@ -87,116 +149,83 @@ h1, h2, h3, .editorial-heading, .big-text {
   text-wrap: balance;
 }
 
-/* --- Topbar -------------------------------------------------------------- */
-.back-nav {
-  padding: 0.55rem clamp(1rem, 3vw, 2.5rem);
-  min-height: 58px;
-  gap: clamp(10px, 2vw, 20px);
-  background: color-mix(in srgb, var(--bg-cream) 82%, transparent);
-  border-bottom: 1px solid var(--border-light);
-  transition: background-color .3s ease, border-color .3s ease;
-}
-:root[data-theme="dark"] .back-nav {
-  background: rgba(16, 17, 20, 0.78);
-  border-bottom-color: var(--border-light);
-}
-/* the page's scroll script still adds .dark-mode; the theme now owns colour */
-.back-nav.dark-mode {
-  background: color-mix(in srgb, var(--bg-cream) 82%, transparent);
-  border-bottom-color: var(--border-light);
-}
-:root[data-theme="dark"] .back-nav.dark-mode {
-  background: rgba(16, 17, 20, 0.78);
-}
-
-.back-link {
-  gap: 6px;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
+/* Newsreader ships 400 and 500 only. Ask for 500, not a fake bold. */
+.hero h1,
+.editorial-heading,
+.editorial-heading-lg,
+.impact-heading,
+.cta-section h2 {
   font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--text-dark-secondary);
 }
-.back-link:hover { color: var(--text-dark); }
-.back-link svg { width: 14px; height: 14px; }
 
-.case-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--text-dark);
-  text-decoration: none;
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+.editorial-heading-lg {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
-.case-brand__role {
+
+.impact-heading {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Eyebrows and badges: small mono caps, the site's label voice */
+.section-label,
+.hero-badge {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+.section-label { font-size: 0.72rem; }
+.section-label::before { width: 22px; height: 1px; }
+.hero-badge { padding: 0.42rem 1rem; font-size: 0.7rem; }
+
+/* Card titles: serif, a step quieter than the headings above them */
+.overview-card h4,
+.feature-card h4,
+.pipeline-step h4,
+.gallery-caption h4,
+.challenge-text h4,
+.carousel-text h4,
+.learning-card h4,
+.side-prop--script h4 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Impact band: quieter bars on the dark panel, same heights and labels */
+.impact-item:nth-child(1) .impact-bar {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-light);
+}
+.impact-item:nth-child(2) .impact-bar {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--text-light);
+}
+.impact-bar-value {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.impact-bar-unit {
+  font-family: var(--font-mono);
   font-weight: 400;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-dark-secondary);
-  opacity: 0.85;
+  opacity: 0.72;
 }
 
-.studio-mark {
-  display: inline-grid;
-  place-items: center;
-  min-width: 32px;
-  height: 27px;
-  padding: 1px 7px 3px 6px;
-  border-radius: 8px;
-  background: var(--text-dark);
-  color: var(--bg-cream);
-  font: italic 700 16px/1 Georgia, serif;
-  letter-spacing: -0.5px;
-  transform: rotate(-5deg);
-  flex: none;
-}
-
-.back-nav .nav-title {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dark-secondary);
-}
-
-.case-theme {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-left: 10px;
-  border: 1px solid var(--border-light);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-dark-secondary);
-  cursor: pointer;
-  transition: color .2s ease, border-color .2s ease, transform .25s ease;
-}
-.case-theme:hover {
-  color: var(--text-dark);
-  border-color: var(--text-dark-secondary);
-  transform: rotate(-12deg);
-}
-.case-theme svg { width: 16px; height: 16px; }
-.case-theme .icon-sun { display: block; }
-.case-theme .icon-moon { display: none; }
-:root[data-theme="light"] .case-theme .icon-sun { display: none; }
-:root[data-theme="light"] .case-theme .icon-moon { display: block; }
-
-@media (max-width: 720px) {
-  .case-brand__name,
-  .case-brand__role,
-  .back-nav .nav-title { display: none; }
-  .back-nav { justify-content: flex-start; gap: 14px; }
-  .case-brand { margin-left: 2px; }
-  .case-theme { margin-left: auto; }
+/* Dark theme flips --text-dark to a light ink, which would erase the label
+   of the light CTA pill; give it the dark page colour instead. */
+:root[data-theme="dark"] .section-dark .cta-btn.primary,
+:root[data-theme="dark"] .section-dark-alt .cta-btn.primary {
+  color: var(--bg-dark);
 }
 
 /* --- Motion -------------------------------------------------------------- */
@@ -207,7 +236,7 @@ h1, h2, h3, .editorial-heading, .big-text {
 }
 
 /* The page-transition curtain takes the page colour and the serif wordmark,
-   the same as the home page (this page does not load portfolio-v6.css) */
+   the same as the home page */
 html .pt {
   color: var(--text-dark);
   font-family: var(--font-display);
@@ -221,15 +250,9 @@ html .pt::after { background: inherit; }
 /* Digits that should not jump as they change */
 time,
 .section-label,
-.nav-title,
-.case-brand__role,
 .stat,
 [class*="date"],
 [class*="year"] {
   font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .case-theme:hover,
-  .back-link:hover svg { transform: none; }
-}

@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Toolkit — the core tool shelf, with two editorial margin notes.
+   No cards, glows or badges: just the site's serif voice, a hairline margin
+   and a run of text that wraps like a printed sidebar.
+   ========================================================================== */
+
+.stack__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: clamp(36px, 4.6vw, 68px);
+  align-items: stretch;
+  margin-top: 24px;
+}
+
+.stack__layout .app-row {
+  margin-top: 0;
+  max-width: 700px;
+}
+
+/* The right margin: one quiet hairline instead of a boxed panel. */
+.stack__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 36px;
+  padding: 2px 0 2px clamp(22px, 2.4vw, 34px);
+  border-left: 1px solid var(--border);
+}
+
+.aside-group {
+  --aside-accent: var(--ac-amber);
+  position: relative;
+  padding-top: 16px;
+}
+
+/* A short rule in the group's own colour, like a margin mark in a book. */
+.aside-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--aside-accent);
+}
+
+.aside-group--sky {
+  --aside-accent: var(--ac-sky);
+}
+
+.aside-group__title {
+  margin: 0;
+  font: 400 clamp(1.45rem, 1.9vw, 1.8rem)/1.1 var(--serif);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.aside-group__title em {
+  font-style: italic;
+  color: color-mix(in oklab, var(--aside-accent) 76%, var(--ink));
+}
+
+/* The skills run as a sentence, separated by coloured middots. Flex items
+   keep each skill whole and the dot attached to the end of its line. */
+.aside-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 11px 0 0;
+  font: 400 clamp(0.95rem, 1.04vw, 0.97rem)/1.62 var(--serif);
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.aside-group__list li {
+  white-space: nowrap;
+}
+
+.aside-group__list li:not(:last-child)::after {
+  content: "·";
+  display: inline-block;
+  margin: 0 0.34em 0 0.3em;
+  color: var(--aside-accent);
+  font-style: normal;
+}
+
+@media (max-width: 1180px) {
+  .stack__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .stack__aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 44px;
+    padding: 26px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .stack__aside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}

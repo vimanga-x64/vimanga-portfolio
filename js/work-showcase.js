@@ -10,19 +10,25 @@ function ensureModelViewer() {
   if (window.customElements?.get('model-viewer')) return Promise.resolve();
   if (!runtimePromise) {
     runtimePromise = new Promise((resolve, reject) => {
-      const existing = document.querySelector('script[data-model-viewer-runtime]');
-      if (existing) {
-        window.customElements.whenDefined('model-viewer').then(resolve);
+      const settleLoaded = () => window.customElements.whenDefined('model-viewer').then(resolve);
+      const fail = script => {
+        script.remove();
+        runtimePromise = null;
+        reject(new Error('model-viewer runtime failed to load'));
+      };
+      let script = document.querySelector('script[data-model-viewer-runtime]');
+      if (script) {
+        // Share the tag another script may have added; recover if it failed.
+        script.addEventListener('load', settleLoaded, { once: true });
+        script.addEventListener('error', () => fail(script), { once: true });
         return;
       }
-      const script = document.createElement('script');
+      script = document.createElement('script');
       script.type = 'module';
       script.src = MODEL_VIEWER_CDN;
       script.dataset.modelViewerRuntime = 'true';
-      script.addEventListener('load', () => {
-        window.customElements.whenDefined('model-viewer').then(resolve);
-      }, { once: true });
-      script.addEventListener('error', reject, { once: true });
+      script.addEventListener('load', settleLoaded, { once: true });
+      script.addEventListener('error', () => fail(script), { once: true });
       document.head.appendChild(script);
     });
   }
@@ -154,19 +160,19 @@ const PROJECTS = [
   {
     key: 'etutor',
     accent: '#34d399',
-    subtitle: 'Adaptive mobile AI tutor · Master’s thesis',
+    subtitle: 'Adaptive phone tutor · Master’s thesis',
     stage: {
       kind: 'handheld',
       handSrc: 'images/etutor-hand-phone-v1.webp',
       screenSrc: 'images/ECATutor_Homescreen.webp',
       alt: '3D hand holding an iPhone running the E-Tutor adaptive mobile interface',
-      hint: 'Hybrid POMDP · Mobile AI'
+      hint: 'Thesis prototype · on-device tutor'
     }
   },
   {
     key: 'fittrack',
     accent: '#ff6b5e',
-    subtitle: 'AI recovery & biometric wellness assistant',
+    subtitle: 'AI recovery and wellness coach',
     stage: {
       kind: 'glb',
       modelClass: 'work-glb--macbook',
@@ -185,7 +191,7 @@ const PROJECTS = [
   {
     key: 'weatherwise',
     accent: '#60a5fa',
-    subtitle: 'NASA satellite weather & activity forecaster',
+    subtitle: 'NASA-data weather and activity guide',
     stage: {
       kind: 'glb',
       modelClass: 'work-glb--macbook',
@@ -204,7 +210,7 @@ const PROJECTS = [
   {
     key: 'dhammapada',
     accent: '#f5b952',
-    subtitle: 'Calm offline-first Flutter daily reading app',
+    subtitle: 'Calm, offline daily reading app',
     stage: {
       kind: 'phones',
       primarySrc: 'images/Dhammapada_Homescreen.webp',
@@ -216,18 +222,18 @@ const PROJECTS = [
   {
     key: 'movies',
     accent: '#c084fc',
-    subtitle: 'Natural-language film discovery with Hugging Face',
+    subtitle: 'Describe a plot, find the film',
     stage: {
       kind: 'tablet',
       screenSrc: 'images/movie-app.webp',
       alt: 'Floating 3D landscape iPad displaying the AI Movie Search interface',
-      hint: 'NLP · Semantic Discovery'
+      hint: 'Describe it · find it'
     }
   },
   {
     key: 'games',
     accent: '#a3e635',
-    subtitle: 'Live free PC game giveaway aggregator',
+    subtitle: 'Live list of free PC game giveaways',
     stage: {
       kind: 'glb',
       modelClass: 'work-glb--monitor',
@@ -366,7 +372,10 @@ export function installWorkShowcase(grid) {
 
     entries.push({ cfg, title, desc, tags, href, linkLabel, isExternal, previewBtn: triggerBtn, article });
   }
-  if (!entries.length) return;
+  if (!entries.length) {
+    document.documentElement.classList.remove('work-showcase-pending');
+    return;
+  }
 
   const gallery = document.createElement('div');
   gallery.className = 'work-gallery';
@@ -387,22 +396,35 @@ export function installWorkShowcase(grid) {
   stage.appendChild(viewport);
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const smallScreen = window.matchMedia('(max-width: 860px)');
+  const net = navigator.connection;
+  const leanMode = () => smallScreen.matches || Boolean(net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || '')));
   let activeIndex = 0;
   let sectionVisible = true;
-  // Keep the 3D runtime and models off the critical path until #work is near.
-  let sectionActivated = false;
+  // Keep the 3D runtime and models off the critical path until the visitor
+  // shows interest in a 3D project.
+  let booted = false;
+  let nextWarmTimer = 0;
+  let nextWarmIdle = 0;
 
   const syncPlayback = () => {
     items.forEach((item, i) => {
       if (!item.viewer) return;
-      if (sectionVisible && i === activeIndex) item.viewer.resume?.();
+      if (sectionVisible && !document.hidden && i === activeIndex) item.viewer.resume?.();
       else item.viewer.pause?.();
     });
   };
 
   const hydrateViewer = async item => {
-    if (!item.viewer) return;
-    await ensureModelViewer();
+    if (!item || !item.viewer || item.hydrated) return;
+    item.hydrated = true;
+    try {
+      await ensureModelViewer();
+    } catch (_) {
+      // Network hiccup or blocked CDN: the poster stays and a later hover retries.
+      item.hydrated = false;
+      return;
+    }
     try {
       item.viewer.minimumRenderScale = 1;
     } catch (_) {}
@@ -418,6 +440,28 @@ export function installWorkShowcase(grid) {
       }
     }
     syncPlayback();
+  };
+
+  // Warm the next 3D tab only after a real selection, while idle and online,
+  // so switching feels instant without loading every model on page arrival.
+  const warmNext = () => {
+    window.clearTimeout(nextWarmTimer);
+    if ('cancelIdleCallback' in window && nextWarmIdle) window.cancelIdleCallback(nextWarmIdle);
+    nextWarmIdle = 0;
+    if (!booted || leanMode() || !sectionVisible) return;
+    const next = items[(activeIndex + 1) % items.length];
+    if (!next?.viewer || next.hydrated) return;
+    nextWarmTimer = window.setTimeout(() => {
+      if (!sectionVisible || document.hidden || leanMode()) return;
+      const run = () => { if (sectionVisible && !document.hidden) hydrateViewer(next); };
+      if ('requestIdleCallback' in window) nextWarmIdle = requestIdleCallback(run, { timeout: 1400 });
+      else run();
+    }, 650);
+  };
+  const cancelWarm = () => {
+    window.clearTimeout(nextWarmTimer);
+    if ('cancelIdleCallback' in window && nextWarmIdle) window.cancelIdleCallback(nextWarmIdle);
+    nextWarmIdle = 0;
   };
 
   const items = entries.map((entry, index) => {
@@ -497,14 +541,20 @@ export function installWorkShowcase(grid) {
     layer.append(visualWrap, meta);
     viewport.appendChild(layer);
 
-    const item = { entry, row, layer, viewer: built.viewer, stageCfg: built.stageCfg };
+    const item = { entry, row, layer, viewer: built.viewer, stageCfg: built.stageCfg, hydrated: false };
 
     row.addEventListener('pointerenter', () => {
-      if (finePointer.matches) select(index);
+      if (finePointer.matches) {
+        // Hover is an early signal: start the model before the row is selected.
+        hydrateViewer(item);
+        select(index);
+      }
     });
+    row.addEventListener('focus', () => hydrateViewer(item));
     row.addEventListener('click', () => {
       if (activeIndex === index && finePointer.matches) {
         if (entry.isExternal) window.open(entry.href, '_blank', 'noopener,noreferrer');
+        else if (window.ptNavigate) window.ptNavigate(entry.href);
         else window.location.href = entry.href;
       } else {
         select(index);
@@ -539,9 +589,9 @@ export function installWorkShowcase(grid) {
       }
       if (active && focus) item.row.focus();
     });
-    if (sectionActivated) {
+    if (booted) {
       hydrateViewer(items[index]);
-      hydrateViewer(items[(index + 1) % items.length]);
+      warmNext();
     }
     syncPlayback();
   }
@@ -561,43 +611,20 @@ export function installWorkShowcase(grid) {
   if (foot) foot.hidden = true;
 
   select(0);
+  booted = true;
+  document.documentElement.classList.remove('work-showcase-pending');
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelWarm();
+    syncPlayback();
+  });
 
-  const warmAll = () => {
-    ensureModelViewer().then(() => {
-      const remaining = items.filter((item, i) => (
-        item.viewer && i !== activeIndex && i !== (activeIndex + 1) % items.length
-      ));
-      const warmNext = () => {
-        const nextItem = remaining.shift();
-        if (!nextItem) return;
-        hydrateViewer(nextItem);
-        if (remaining.length) scheduleNext();
-      };
-      const scheduleNext = () => {
-        if ('requestIdleCallback' in window) requestIdleCallback(warmNext, { timeout: 1500 });
-        else window.setTimeout(warmNext, 250);
-      };
-      if (remaining.length) scheduleNext();
-    });
-  };
-
+  // Models load only after a real hover, focus or selection, so scrolling
+  // past the gallery downloads nothing. This observer just pauses playback
+  // while the gallery is off screen.
   if ('IntersectionObserver' in window) {
-    let warmed = false;
     new IntersectionObserver(obs => {
       sectionVisible = obs.some(e => e.isIntersecting);
       syncPlayback();
-      if (sectionVisible && !warmed) {
-        warmed = true;
-        sectionActivated = true;
-        hydrateViewer(items[activeIndex]);
-        hydrateViewer(items[(activeIndex + 1) % items.length]);
-        warmAll();
-      }
-    }, { rootMargin: '0px', threshold: 0.01 }).observe(section);
-  } else {
-    sectionActivated = true;
-    hydrateViewer(items[0]);
-    hydrateViewer(items[1 % items.length]);
-    warmAll();
+    }, { rootMargin: '0px', threshold: 0.12 }).observe(section);
   }
 }

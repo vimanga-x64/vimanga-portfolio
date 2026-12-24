@@ -39,11 +39,31 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Caveat:wght@500&family=DM+Mono:wght@500&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap">
   </noscript>
-  <link rel="preload" href="assets/starbucks_grande_coffee_cup_caution_hot.glb?v=20260923" as="fetch"
-    type="model/gltf-binary" crossorigin>
-  <link rel="preload" href="assets/everything_bagel-loader.glb?v=20260923" as="fetch" type="model/gltf-binary"
-    crossorigin>
-  <link rel="stylesheet" href="css/revision-2026.css?v=206">
+  <script>
+    // Match model-viewer-loader.js: phones, reduced motion and data-saver modes
+    // skip the breakfast still life, so only capable visits preload it.
+    (function () {
+      var nav = navigator.connection || {};
+      var lean = window.matchMedia('(max-width: 760px)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Boolean(nav.saveData || /(^|-)2g$/.test(nav.effectiveType || ''));
+      if (lean) {
+        document.documentElement.classList.add('loader-lean');
+        return;
+      }
+      ['assets/starbucks_grande_coffee_cup_caution_hot.glb?v=20260923',
+        'assets/everything_bagel-loader.glb?v=20260923'].forEach(function (src) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'fetch';
+        link.type = 'model/gltf-binary';
+        link.crossOrigin = '';
+        link.href = src;
+        document.head.appendChild(link);
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="css/revision-2026.css?v=207">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -1119,7 +1139,7 @@
               </span>
             </a>
             <a class="archive-version archive-version--v1" href="older-portfolio/">
-              <span class="archive-version__preview"><img src="images/archive-v1.png" loading="lazy" decoding="async"
+              <span class="archive-version__preview"><img src="images/archive-v1.webp" loading="lazy" decoding="async"
                   alt="Homepage of Vimanga Umange's original portfolio, with Playfair display type and a 3D workstation"></span>
               <span class="archive-version__meta">
                 <small>Original</small>
@@ -1128,7 +1148,7 @@
               </span>
             </a>
             <a class="archive-version archive-version--v2" href="v2/">
-              <span class="archive-version__preview"><img src="images/archive-v2.png" loading="lazy" decoding="async"
+              <span class="archive-version__preview"><img src="images/archive-v2.webp" loading="lazy" decoding="async"
                   alt="Homepage of the studio portfolio, with constructed letterforms and a creation-hand hero"></span>
               <span class="archive-version__meta">
                 <small>Studio</small>
@@ -1142,8 +1162,8 @@
       </div>
     </div>
   </dialog>
-  <script src="js/model-viewer-loader.js?v=20260923" defer></script>
-  <script src="js/hero-tv.js?v=8" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261224" defer></script>
+  <script src="js/hero-tv.js?v=9" defer></script>
   <script src="js/about-me.js?v=3" defer></script>
   <script src="js/project-devices.js?v=15" defer></script>
   <script src="js/project-cursor.js?v=3" defer></script>

@@ -322,10 +322,10 @@ signal-console {
 
 .work-layer {
   position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between;
-  opacity:0; pointer-events:none; transform:translateY(10px) scale(.985);
-  transition:opacity .32s var(--ease), transform .4s var(--ease);
+  opacity:0; visibility:hidden; pointer-events:none; transform:translateY(10px) scale(.985);
+  transition:opacity .32s var(--ease), transform .4s var(--ease), visibility 0s linear .4s;
 }
-.work-layer.is-shown { opacity:1; pointer-events:auto; transform:none; }
+.work-layer.is-shown { opacity:1; visibility:visible; pointer-events:auto; transform:none; transition:opacity .32s var(--ease), transform .4s var(--ease), visibility 0s linear 0s; }
 
 .work-layer__visual {
   position:relative; flex:1; display:grid; place-items:center;
@@ -584,7 +584,10 @@ signal-console {
   .instrument-figure { margin:14px 0 0; }
   .instrument-figure .instrument-mount { width:min(76%,300px); }
   .instrument-figure figcaption { margin-top:30px; }
-  .work-list { flex-direction:row; overflow-x:auto; scroll-snap-type:x proximity; gap:8px; padding-bottom:6px; max-width:100%; }
+  /* Phone: one swipeable tab row. Hide the browser scrollbar and fade the
+     right edge; the end padding lets the last tab clear the fade. */
+  .work-list { flex-direction:row; overflow-x:auto; scroll-snap-type:x proximity; gap:8px; padding-bottom:2px; padding-right:28px; max-width:100%; scrollbar-width:none; -ms-overflow-style:none; -webkit-mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%); mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%); }
+  .work-list::-webkit-scrollbar { display:none; }
   .work-list li { flex:none; scroll-snap-align:start; }
   .work-row { padding:9px 12px 9px 9px; gap:10px; border-radius:14px; }
   .work-row__name { font-size:17px; }

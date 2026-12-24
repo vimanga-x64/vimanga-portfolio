@@ -111,17 +111,34 @@
     return url;
   }
 
+  function cover(url) {
+    try { sessionStorage.setItem(KEY, String(Date.now())); } catch (err) { /* ignore */ }
+    panel.className = 'pt is-in';
+    window.dispatchEvent(new Event('pt:leave'));
+    // wait out the cover plus a beat so the curtain fully closes first
+    window.setTimeout(function () { location.href = url; }, COVER_MS + 100);
+  }
+
+  /* Buttons cannot be caught by the link listener (e.g. the work-list rows on
+     the home page). They call this so they get the same curtain on the way out. */
+  window.ptNavigate = function (href) {
+    var url = null;
+    try { url = new URL(href, location.href); } catch (err) { /* ignore */ }
+    if (reduce || !url || url.origin !== location.origin ||
+        (url.pathname === location.pathname && url.search === location.search)) {
+      location.href = href;
+      return;
+    }
+    cover(url.href);
+  };
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var url = shouldHandle(a, e);
     if (!url) return;
     e.preventDefault();
-    try { sessionStorage.setItem(KEY, String(Date.now())); } catch (err) { /* ignore */ }
-    panel.className = 'pt is-in';
-    window.dispatchEvent(new Event('pt:leave'));
-    // wait out the cover plus a beat so the curtain fully closes first
-    window.setTimeout(function () { location.href = url.href; }, COVER_MS + 100);
+    cover(url.href);
   });
 
   // coming back via the browser's back button should never show a stuck curtain

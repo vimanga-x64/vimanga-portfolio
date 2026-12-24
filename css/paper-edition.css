@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Research folders only.
+   Every paper sits inside a manila file folder: the tab peeks above the back
+   cover, the sheet is tucked behind the front pocket. On hover or keyboard
+   focus the folder settles slightly while the paper slips out of the pocket.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Folder shell
+   -------------------------------------------------------------------------- */
+#research .paper-row__preview {
+  --folder-rest-tilt: -1.35deg;
+  --paper-pop-turn: -0.6deg;
+  --sheet-pop: -16%;
+  --pocket-height: 20%;
+
+  position: relative;
+  padding: 3px 3px 4px;
+  background: linear-gradient(180deg, #e7d7b8 0%, #d8c29b 100%);
+  border: 1px solid #b9a276;
+  border-radius: 2px 4px 3px 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 12px 22px -16px rgba(0, 0, 0, 0.65);
+  transform: rotate(var(--folder-rest-tilt));
+  transform-origin: 50% 85%;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease);
+}
+
+/* Even rows lean the other way, so the paper follows suit. */
+#research .paper-list > li:nth-child(even) .paper-row__preview {
+  --folder-rest-tilt: 1.2deg;
+  --paper-pop-turn: 0.6deg;
+}
+
+/* Folder tab: part of the back cover, peeking above the top edge. */
+#research .paper-row__preview::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -10px;
+  z-index: 1;
+  width: 44px;
+  height: 12px;
+  background: #e2d0ae;
+  border: 1px solid #b9a276;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+/* Front pocket: the short manila lip that holds the paper. It sits above
+   the sheet, so the bottom of the page is tucked behind it at rest. */
+#research .paper-row__preview::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  height: var(--pocket-height);
+  background: linear-gradient(180deg, #e3d2b0 0%, #dbc6a0 44%, #ceb68c 100%);
+  border-top: 1px solid #c0a87e;
+  border-radius: 0 0 2px 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 8px 10px -8px rgba(56, 42, 24, 0.4);
+  pointer-events: none;
+  transition:
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+/* Light theme: deeper manila and a warmer shadow so the folder separates
+   from the cream page instead of dissolving into it. */
+[data-theme="light"] #research .paper-row__preview {
+  background: linear-gradient(180deg, #e6d5b3 0%, #d2bb90 100%);
+  border-color: #a88e60;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 18px -12px rgba(58, 48, 32, 0.5),
+    0 2px 4px rgba(58, 48, 32, 0.14);
+}
+
+[data-theme="light"] #research .paper-row__preview::before {
+  background: #e6d4b0;
+  border-color: #a88e60;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="light"] #research .paper-row__preview::after {
+  background: linear-gradient(180deg, #e4d2ae 0%, #dcc7a1 44%, #cdb58c 100%);
+  border-top-color: #b29a70;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 8px 10px -8px rgba(58, 48, 32, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   The sheet
+   -------------------------------------------------------------------------- */
+#research .paper-row__sheet {
+  z-index: 2;
+  border-radius: 1px;
+  opacity: 0;
+  transform: translateY(16px) rotate(-2.4deg) scale(0.96);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 5px 9px -7px rgba(0, 0, 0, 0.45);
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] #research .paper-row__sheet {
+  box-shadow:
+    0 1px 2px rgba(58, 48, 32, 0.16),
+    0 5px 9px -7px rgba(58, 48, 32, 0.3);
+}
+
+/* The sheet waits low and slightly turned, then settles into its pocket as
+   the row arrives. */
+#research .paper-list > li:nth-child(even) .paper-row__sheet {
+  transform: translateY(16px) rotate(2.4deg) scale(0.96);
+}
+
+#research .paper-list > li.is-visible .paper-row__sheet {
+  opacity: 1;
+  transform: none;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 5px 10px -8px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] #research .paper-list > li.is-visible .paper-row__sheet {
+  box-shadow:
+    0 1px 2px rgba(58, 48, 32, 0.18),
+    0 5px 10px -8px rgba(58, 48, 32, 0.32);
+}
+
+/* The paper itself stays readable: bright enough to read as paper, slightly
+   quieter at rest so the hover reveal still feels like a lift. */
+#research .paper-row__sheet img {
+  filter: brightness(0.97) saturate(0.94) contrast(0.99);
+  transition: filter 0.4s var(--ease);
+}
+
+[data-theme="light"] #research .paper-row__sheet img {
+  filter: saturate(0.94) contrast(0.99);
+}
+
+/* --------------------------------------------------------------------------
+   Hover / focus: the paper slips out of the pocket
+   -------------------------------------------------------------------------- */
+#research .paper-row:hover .paper-row__preview,
+#research .paper-row:focus-visible .paper-row__preview {
+  transform: translateY(-2px) rotate(calc(var(--folder-rest-tilt) * 0.55));
+  background: linear-gradient(180deg, #eddfc4 0%, #ddc9a3 100%);
+  border-color: #9e865f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 16px 26px -16px rgba(0, 0, 0, 0.72);
+}
+
+#research .paper-row:hover .paper-row__preview::before,
+#research .paper-row:focus-visible .paper-row__preview::before {
+  background: #f2e4c8;
+  border-color: #8d754c;
+}
+
+#research .paper-row:hover .paper-row__preview::after,
+#research .paper-row:focus-visible .paper-row__preview::after {
+  border-top-color: #b79d72;
+}
+
+[data-theme="light"] #research .paper-row:hover .paper-row__preview,
+[data-theme="light"] #research .paper-row:focus-visible .paper-row__preview {
+  background: linear-gradient(180deg, #efe0c2 0%, #dcc7a0 100%);
+  border-color: #8f774f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 14px 22px -14px rgba(58, 48, 32, 0.44),
+    0 3px 8px rgba(58, 48, 32, 0.12);
+}
+
+[data-theme="light"] #research .paper-row:hover .paper-row__preview::before,
+[data-theme="light"] #research .paper-row:focus-visible .paper-row__preview::before {
+  background: #f1e3c6;
+  border-color: #8d754c;
+}
+
+[data-theme="light"] #research .paper-row:hover .paper-row__preview::after,
+[data-theme="light"] #research .paper-row:focus-visible .paper-row__preview::after {
+  border-top-color: #a58d63;
+}
+
+#research .paper-list > li.is-visible .paper-row:hover .paper-row__sheet,
+#research .paper-list > li.is-visible .paper-row:focus-visible .paper-row__sheet {
+  opacity: 1;
+  transform: translateY(var(--sheet-pop)) rotate(var(--paper-pop-turn));
+  box-shadow:
+    0 18px 28px -14px rgba(0, 0, 0, 0.72),
+    0 5px 10px -4px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="light"] #research .paper-list > li.is-visible .paper-row:hover .paper-row__sheet,
+[data-theme="light"] #research .paper-list > li.is-visible .paper-row:focus-visible .paper-row__sheet {
+  box-shadow:
+    0 16px 24px -14px rgba(58, 48, 32, 0.5),
+    0 4px 8px -3px rgba(58, 48, 32, 0.2);
+}
+
+#research .paper-row:hover .paper-row__sheet img,
+#research .paper-row:focus-visible .paper-row__sheet img {
+  filter: brightness(1.04) saturate(1) contrast(1.02);
+}
+
+[data-theme="light"] #research .paper-row:hover .paper-row__sheet img,
+[data-theme="light"] #research .paper-row:focus-visible .paper-row__sheet img {
+  filter: brightness(1.02) saturate(1) contrast(1.01);
+}
+
+/* --------------------------------------------------------------------------
+   Touch: no hover reveal. The paper stays visible in its pocket.
+   -------------------------------------------------------------------------- */
+@media (hover: none) {
+  #research .paper-row:hover .paper-row__preview {
+    transform: rotate(var(--folder-rest-tilt));
+    background: linear-gradient(180deg, #e7d7b8 0%, #d8c29b 100%);
+    border-color: #b9a276;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      0 12px 22px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-theme="light"] #research .paper-row:hover .paper-row__preview {
+    background: linear-gradient(180deg, #e6d5b3 0%, #d2bb90 100%);
+    border-color: #a88e60;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 10px 18px -12px rgba(58, 48, 32, 0.5),
+      0 2px 4px rgba(58, 48, 32, 0.14);
+  }
+
+  #research .paper-row:hover .paper-row__preview::before {
+    background: #e2d0ae;
+    border-color: #b9a276;
+  }
+
+  [data-theme="light"] #research .paper-row:hover .paper-row__preview::before {
+    background: #e6d4b0;
+    border-color: #a88e60;
+  }
+
+  #research .paper-row:hover .paper-row__preview::after {
+    border-top-color: #c0a87e;
+  }
+
+  [data-theme="light"] #research .paper-row:hover .paper-row__preview::after {
+    border-top-color: #b29a70;
+  }
+
+  #research .paper-list > li.is-visible .paper-row:hover .paper-row__sheet {
+    transform: none;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 5px 10px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  [data-theme="light"] #research .paper-list > li.is-visible .paper-row:hover .paper-row__sheet {
+    box-shadow:
+      0 1px 2px rgba(58, 48, 32, 0.18),
+      0 5px 10px -8px rgba(58, 48, 32, 0.32);
+  }
+
+  #research .paper-row:hover .paper-row__sheet img {
+    filter: brightness(0.97) saturate(0.94) contrast(0.99);
+  }
+
+  [data-theme="light"] #research .paper-row:hover .paper-row__sheet img {
+    filter: saturate(0.94) contrast(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #research .paper-list > li .paper-row__sheet,
+  #research .paper-list > li:nth-child(even) .paper-row__sheet {
+    opacity: 1;
+    transform: none;
+  }
+}

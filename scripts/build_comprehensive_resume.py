@@ -159,7 +159,7 @@ story = [
     section("Professional Experience"),
     role(
         "Graduate Assistant - Computer Networks", "University of Windsor",
-        "May 2025 - Present", "Windsor, ON",
+        "May 2025 - August 2026", "Windsor, ON",
         [
             "Support course delivery through grading, lab sessions, tutorials, and office hours for more than 100 students.",
             "Teach TCP/IP, routing protocols, network security, Wireshark traffic analysis, and Cisco Packet Tracer labs.",
@@ -197,12 +197,12 @@ story = [
     section("Research"),
     project(
         "Hybrid POMDP for Mobile ITS with Co-optimized Pedagogical Effectiveness and Mobile Performance",
-        "Master's thesis | University of Windsor | Manuscript forthcoming",
+        "Master's thesis | University of Windsor | Defended August 2026",
         [
             "Formulated mobile avatar-based tutoring as a hybrid POMDP and trained a Deep Q-Network to jointly control pedagogy, compute placement, and interface fidelity.",
             "Modeled student mastery, engagement, affect, device telemetry, and local-edge-cloud execution within one multi-objective policy.",
-            "Achieved a 44 percent relative improvement in normalized learning gain and reduced average per-step latency by 498.5 ms versus the pedagogy-only baseline.",
-            "Satisfied a strict 500 ms real-time threshold across 98.68 percent of simulated tutoring steps.",
+            "Improved normalized learning gain by 3.6 percent over a pedagogy-only baseline and reduced average step latency by 354.8 ms.",
+            "Met the 500 ms real-time threshold in 98.8 percent of simulated tutoring steps.",
         ],
     ),
     project(

@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Experience deck
+   Three flat editorial role cards, dealt in a shallow fan. Paper and colour
+   blocks in the spirit of the realfood.gov document deck, with ND Studio
+   restraint: heavy type, a highlighted date tag, the role's own work in the
+   middle, and no fake texture. Every rule is scoped to #experience; the
+   education cards below keep their own design.
+   ========================================================================== */
+
+#experience .exp-deck {
+  --deck-cream: #f3ecdc;
+  --deck-ink: #191612;
+  --deck-cobalt: #2f4f9e;
+  --deck-amber: #f0b95c;
+  margin-top: clamp(28px, 3.4vw, 46px);
+}
+
+/* --------------------------------------------------------------------------
+   1. The fan. Cards overlap by 18px, less than one side padding, so no text
+      is ever hidden. The middle and right cards sit above the one before.
+   -------------------------------------------------------------------------- */
+#experience .exp-deck__cards {
+  --deck-overlap: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  margin: clamp(24px, 2.8vw, 38px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#experience .exp-deck__slot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 372px;
+  min-width: 0;
+  margin-left: calc(var(--deck-overlap) * -1);
+}
+
+#experience .exp-deck__slot:first-child { margin-left: 0; }
+#experience .exp-deck__slot:nth-child(2) { z-index: 2; }
+#experience .exp-deck__slot:nth-child(3) { z-index: 3; }
+
+/* --------------------------------------------------------------------------
+   2. The card.
+   -------------------------------------------------------------------------- */
+#experience .role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: clamp(20px, 2.1vw, 28px);
+  overflow: hidden;
+  border-radius: 12px;
+  color: var(--deck-cream);
+  transform: translateY(var(--lift, 0px)) rotate(var(--tilt, 0deg));
+  transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
+  box-shadow: 0 26px 52px -38px rgba(0, 0, 0, 0.9);
+}
+
+/* Cream paper, ink type, one cobalt fact. */
+#experience .role-card--a {
+  --tilt: -1.5deg;
+  --lift: 6px;
+  --card-accent: var(--deck-cobalt);
+  --card-chip-ink: var(--deck-cream);
+  background: var(--deck-cream);
+  color: var(--deck-ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(23, 19, 14, 0.06),
+    0 26px 52px -38px rgba(0, 0, 0, 0.9);
+}
+
+/* Warm charcoal, cream type, amber fact. */
+#experience .role-card--b {
+  --tilt: 0.4deg;
+  --lift: 0px;
+  --card-accent: var(--deck-amber);
+  --card-chip-ink: var(--deck-ink);
+  background: #20222a;
+  color: var(--deck-cream);
+  filter: drop-shadow(-9px 5px 12px rgba(0, 0, 0, 0.26));
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 234, 217, 0.2),
+    0 26px 52px -38px rgba(0, 0, 0, 0.9);
+}
+
+/* Cobalt field, cream type. */
+#experience .role-card--c {
+  --tilt: 1.5deg;
+  --lift: 8px;
+  --card-accent: var(--deck-cream);
+  --card-chip-ink: var(--deck-cobalt);
+  background: var(--deck-cobalt);
+  color: var(--deck-cream);
+  filter: drop-shadow(-9px 5px 12px rgba(0, 0, 0, 0.22));
+}
+
+/* On a light page the cream card needs one hairline to hold its edge. */
+:root[data-theme="light"] #experience .role-card--a {
+  box-shadow:
+    inset 0 0 0 1px rgba(23, 19, 14, 0.12),
+    0 24px 44px -34px rgba(58, 48, 32, 0.4);
+}
+
+:root[data-theme="light"] #experience .role-card--a:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(23, 19, 14, 0.12),
+    0 36px 64px -38px rgba(58, 48, 32, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   3. Type: a strong date tag, the role, the work itself, then the record.
+   -------------------------------------------------------------------------- */
+#experience .role-card__date {
+  align-self: flex-start;
+  padding: 9px 11px 8px;
+  border-radius: 3px;
+  background: var(--card-accent);
+  color: var(--card-chip-ink);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#experience .role-card__title {
+  margin: clamp(22px, 2.4vw, 30px) 0 0;
+  font: 700 clamp(30px, 3.15vw, 41px)/0.94 var(--sans);
+  letter-spacing: -0.04em;
+  min-height: 1.88em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+/* The duties and the employer form one body block, set in the middle of the
+   card. A short accent rule marks the start, and the bullets carry the
+   accent. */
+#experience .role-card__body {
+  display: flex;
+  flex-direction: column;
+  margin: auto 0;
+}
+
+#experience .role-card__body::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-bottom: 15px;
+  background: var(--card-accent);
+}
+
+#experience .role-card__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Five lines plus two gaps keeps the three bodies level. */
+  min-height: calc(7em + 16px);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: inherit;
+}
+
+#experience .role-card__list li {
+  position: relative;
+  padding-left: 17px;
+}
+
+#experience .role-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--card-accent);
+}
+
+#experience .role-card__org {
+  margin: 16px 0 0;
+  font: 600 14px/1.45 var(--sans);
+  letter-spacing: -0.01em;
+  color: inherit;
+  opacity: 0.92;
+}
+
+/* --------------------------------------------------------------------------
+   4. Interaction: the hovered card straightens and lifts out of the fan.
+   -------------------------------------------------------------------------- */
+@media (hover: hover) {
+  #experience .exp-deck__slot:hover { z-index: 6; }
+
+  #experience .role-card:hover {
+    transform: translateY(calc(var(--lift, 0px) - 8px)) rotate(0deg);
+    box-shadow: 0 36px 64px -38px rgba(0, 0, 0, 0.95);
+  }
+
+  #experience .role-card--a:hover {
+    box-shadow:
+      inset 0 0 0 1px rgba(23, 19, 14, 0.06),
+      0 36px 64px -38px rgba(0, 0, 0, 0.95);
+  }
+
+  #experience .role-card--b:hover {
+    box-shadow:
+      inset 0 0 0 1px rgba(242, 234, 217, 0.2),
+      0 36px 64px -38px rgba(0, 0, 0, 0.95);
+  }
+}
+
+/* Education cards follow the deck. The top margin keeps the gap that the
+   removed label row used to provide. */
+#experience .edu-cards { margin-top: clamp(97px, calc(6vw + 49px), 125px); }
+
+/* --------------------------------------------------------------------------
+   5. One card per row on small screens. No fan, no tilt, full reading width.
+   -------------------------------------------------------------------------- */
+
+/* Narrower cards keep less overlap, so the date on the middle card keeps a
+   clear margin from the card that covers its edge. */
+@media (max-width: 1250px) {
+  #experience .exp-deck__cards { --deck-overlap: 8px; }
+}
+
+@media (max-width: 980px) {
+  #experience .exp-deck__cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  #experience .exp-deck__slot {
+    flex: 0 1 430px;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #experience .role-card {
+    aspect-ratio: auto;
+    min-height: 420px;
+    transform: none;
+  }
+
+  #experience .role-card:hover { transform: translateY(-4px); }
+}
+
+@media (max-width: 560px) {
+  #experience .role-card {
+    min-height: 410px;
+    padding: 22px;
+  }
+
+  #experience .role-card__title { font-size: 31px; }
+}
+
+/* --------------------------------------------------------------------------
+   6. Still cards for visitors who ask for less motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #experience .role-card { transition: none; }
+
+  #experience .role-card:hover,
+  #experience .role-card--a:hover,
+  #experience .role-card--b:hover {
+    transform: translateY(var(--lift, 0px)) rotate(var(--tilt, 0deg));
+  }
+}
+
+/* On the stacked layout the cards sit straight, so no tilt should appear on
+   hover for a visitor who asked for less motion. */
+@media (max-width: 980px) and (prefers-reduced-motion: reduce) {
+  #experience .role-card:hover { transform: none; }
+}

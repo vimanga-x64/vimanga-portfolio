@@ -44,12 +44,23 @@
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-EPL5BQGBMF');
-    window.addEventListener('load', function () {
-      var script = document.createElement('script');
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
-      script.async = true;
-      document.head.appendChild(script);
-    });
+    (function () {
+      var started = false;
+      var start = function () {
+        if (started) return;
+        started = true;
+        var script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EPL5BQGBMF';
+        script.async = true;
+        document.head.appendChild(script);
+      };
+      var schedule = function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+        else setTimeout(start, 1800);
+      };
+      window.addEventListener('pagehide', start, { once: true });
+      window.addEventListener('load', schedule, { once: true });
+    })();
   </script>
   <link rel="icon" type="image/svg+xml" href="logos/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png">
@@ -59,7 +70,7 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400..800&family=Sacramento&display=swap">
   <link rel="preload" as="image" href="images/LandingPage-winhacks.webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/v5.css?v=74">
+  <link rel="stylesheet" href="css/v5.css?v=79">
   <script>
     (function (root) {
       root.classList.add('js');
@@ -793,7 +804,7 @@
           </span>
         </a>
         <a class="version" href="v2/" style="--c:#14161d">
-          <span class="version__preview"><img src="images/archive-v2.png" width="1440" height="900" loading="lazy" decoding="async"
+          <span class="version__preview"><img src="images/archive-v2.webp" width="1440" height="900" loading="lazy" decoding="async"
               alt="Homepage of the studio portfolio, with constructed letterforms and a creation-hand hero"></span>
           <span class="version__meta">
             <small>Studio</small>
@@ -802,7 +813,7 @@
           </span>
         </a>
         <a class="version" href="older-portfolio/" style="--c:#e9e4dc">
-          <span class="version__preview"><img src="images/archive-v1.png" width="1440" height="900" loading="lazy" decoding="async"
+          <span class="version__preview"><img src="images/archive-v1.webp" width="1440" height="900" loading="lazy" decoding="async"
               alt="Homepage of Vimanga Umange's original portfolio, with Playfair display type and a 3D workstation"></span>
           <span class="version__meta">
             <small>Original</small>
@@ -814,7 +825,7 @@
     </div>
   </dialog>
 
-  <script src="js/model-viewer-loader.js?v=20261007g" defer></script>
+  <script src="js/model-viewer-loader.js?v=20261224" defer></script>
   <script src="js/contact-form.js?v=20261109" defer></script>
   <script src="js/v5.js?v=33" defer></script>
 </body>

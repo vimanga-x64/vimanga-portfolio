@@ -19,9 +19,8 @@
   };
 
   const tick = () => {
-    const rect = desk.getBoundingClientRect();
-    const targetX = active && rect.width ? ((px - rect.left) / rect.width - 0.5) * 2 : 0;
-    const targetY = active && rect.height ? ((py - rect.top) / rect.height - 0.5) * 2 : 0;
+    const targetX = active ? px : 0;
+    const targetY = active ? py : 0;
     const k = active ? 0.1 : 0.14;
 
     curX += (targetX - curX) * k;
@@ -46,14 +45,23 @@
     if (!raf) raf = requestAnimationFrame(tick);
   };
 
-  desk.addEventListener('pointerenter', () => {
+  // Measure outside the frame loop: the tick only writes CSS variables.
+  const aim = (event) => {
+    const rect = desk.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    px = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    py = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  };
+
+  desk.addEventListener('pointerenter', (event) => {
     active = true;
+    aim(event);
     start();
   });
 
   desk.addEventListener('pointermove', (event) => {
-    px = event.clientX;
-    py = event.clientY;
+    if (event.pointerType === 'touch') return;
+    aim(event);
     active = true;
     start();
   }, { passive: true });

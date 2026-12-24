@@ -297,9 +297,15 @@
   const sections = navLinks
     .map((a) => $(a.getAttribute('href')))
     .filter(Boolean);
+  let sectionTops = [];
+  const measureSections = () => {
+    sectionTops = sections.map((sec) => ({ id: sec.id, top: sec.offsetTop }));
+  };
+  measureSections();
 
   /* Sliding glass indicator for the nav pill — glides as sections change */
   const navThumbs = new Map();
+  let navLocked = false;
   const NAV_FLIP_KEY = 'vu-nav-thumb-flip';
   const placeNavThumb = (nav, instant = false) => {
     const thumb = navThumbs.get(nav);
@@ -401,6 +407,7 @@
         const samePageHash = href.startsWith('#');
         if (samePageHash) {
           thumb.lock = a;
+          navLocked = true;
           $$('a', nav).forEach((l) => {
             if ((l.getAttribute('href') || '').startsWith('#')) l.classList.remove('is-active');
           });
@@ -414,50 +421,78 @@
     });
   });
   const clearNavLocks = () => {
+    navLocked = false;
     navThumbs.forEach((thumb) => { thumb.lock = null; });
   };
   window.addEventListener('scrollend', clearNavLocks);
   let lockClearTimer = 0;
-  window.addEventListener('scroll', () => {
+  const armLockClear = () => {
+    if (!navLocked) return;
     window.clearTimeout(lockClearTimer);
     lockClearTimer = window.setTimeout(clearNavLocks, 700);
-  }, { passive: true });
+  };
   let navThumbRaf = 0;
   window.addEventListener('resize', () => {
     window.cancelAnimationFrame(navThumbRaf);
     navThumbRaf = window.requestAnimationFrame(() => {
+      measureSections();
       navThumbs.forEach((_, nav) => placeNavThumb(nav, true));
+      onScroll();
     });
-  });
+  }, { passive: true });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      measureSections();
       navThumbs.forEach((thumb, nav) => {
         if (thumb.current) placeNavThumb(nav, true);
       });
+      onScroll();
     });
+  }
+  // Section positions move when images, fonts or the work gallery settle.
+  if ('ResizeObserver' in window && sections.length) {
+    let sectionMeasureRaf = 0;
+    new ResizeObserver(() => {
+      if (sectionMeasureRaf) return;
+      sectionMeasureRaf = window.requestAnimationFrame(() => {
+        sectionMeasureRaf = 0;
+        measureSections();
+        onScroll();
+      });
+    }).observe(document.body);
   }
 
   const onScroll = () => {
     if (topbar) topbar.classList.toggle('is-scrolled', window.scrollY > 12);
-    if (!sections.length) return;
-    const y = window.scrollY + 140;
-    let activeId = '';
-    for (const sec of sections) {
-      if (sec.offsetTop <= y) activeId = sec.id;
-    }
-    navLinks.forEach((a) => {
-      const nav = a.closest('.topnav');
-      const thumb = nav && navThumbs.get(nav);
-      if (thumb?.lock) {
-        a.classList.toggle('is-active', a === thumb.lock);
-        return;
+    if (sectionTops.length) {
+      const y = window.scrollY + 140;
+      let activeId = '';
+      for (const sec of sectionTops) {
+        if (sec.top <= y) activeId = sec.id;
       }
-      a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`);
-    });
-    syncNavThumb();
+      navLinks.forEach((a) => {
+        const nav = a.closest('.topnav');
+        const thumb = nav && navThumbs.get(nav);
+        if (thumb?.lock) {
+          a.classList.toggle('is-active', a === thumb.lock);
+          return;
+        }
+        a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`);
+      });
+      syncNavThumb();
+    }
+    armLockClear();
   };
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(() => {
+      scrollQueued = false;
+      onScroll();
+    });
+  }, { passive: true });
   onScroll();
 
   /* --------------------------------------------------------- Phone menu */
@@ -490,15 +525,16 @@
   /* --------------------------------------------------- Local Time & Year */
   const timeEls = $$('[data-local-time]');
   const centralTimeEls = $$('[data-central-time]');
+  const timeFormatters = {};
   const formatTime = (timeZone, suffix) => {
     try {
-      const now = new Intl.DateTimeFormat('en-CA', {
+      const formatter = timeFormatters[timeZone] || (timeFormatters[timeZone] = new Intl.DateTimeFormat('en-CA', {
         timeZone,
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,
-      }).format(new Date());
-      return `${now} ${suffix}`;
+      }));
+      return `${formatter.format(new Date())} ${suffix}`;
     } catch (_) {
       return suffix;
     }
@@ -729,12 +765,14 @@
       };
     };
 
+    let avatarRect = null;
     const placeAsk = (left, top) => {
       const next = clampAskPosition(left, top);
       askChat.style.left = `${next.left}px`;
       askChat.style.top = `${next.top}px`;
       askChat.style.right = 'auto';
       askChat.style.bottom = 'auto';
+      avatarRect = null;
     };
 
     askHead?.addEventListener('pointerdown', (event) => {
@@ -783,6 +821,12 @@
       placeAsk(parseFloat(askChat.style.left), parseFloat(askChat.style.top));
     });
 
+    // The open animation moves and scales the panel; refresh the eye target
+    // once it settles (drag and resize also clear avatarRect in placeAsk).
+    askChat.addEventListener('transitionend', event => {
+      if (event.target === askChat && isOpen) avatarRect = null;
+    });
+
     /* Model endpoint from <meta name="vimanga-chat-api">. When it is empty the
        widget only tries the same-origin route on a local preview; on the public
        static site it goes straight to the keyword answers, so visitors never
@@ -823,16 +867,16 @@
         return 'For my WSU GO senior capstone I worked on a four-person team building a cross-platform student-management prototype. As a Graduate Assistant I also supported 100+ Computer Networks students, which meant explaining technical tradeoffs clearly. I’m comfortable owning a piece and keeping the rest of the team in the loop.';
       }
       if (/why.*(hire|you)|strength|tell me about yourself|introduce yourself|pitch|about you/.test(q)) {
-        return 'I bring 3+ years of production IT ownership plus an M.Sc. in AI (top 15%). I’ve led a zero-downtime migration for 100+ users, cut scrap parts by 40%, and my thesis controller delivered a 44% relative learning gain. I like shipping end-to-end systems that hold up under real constraints.';
+        return 'I bring 3+ years of production IT ownership plus an M.Sc. in AI (top 15%). I’ve led a zero-downtime migration for 100+ users, cut scrap parts by 40%, and my thesis tutor raised learning gain by 3.6% over a teaching-only tutor. I like shipping end-to-end systems that hold up under real constraints.';
       }
       if (/thesis|pomdp|dqn|tutor|e-tutor|latency|research|paper|publish/.test(q)) {
-        return 'My M.Sc. thesis (University of Windsor, 2026) built a Hybrid POMDP solved with a Deep Q-Network for mobile intelligent tutoring. It jointly picks pedagogy, edge/cloud compute placement, and avatar fidelity — a 44% relative gain in normalized learning with 98.68% of steps under 500 ms. I also co-authored papers on Hypergraph Neural Networks, low-resource Transformer glossing, and clinical ML.';
+        return 'My M.Sc. thesis (University of Windsor, 2026) built a Hybrid POMDP solved with a Deep Q-Network for mobile intelligent tutoring. It jointly picks pedagogy, edge/cloud compute placement, and avatar fidelity — 3.6% more normalized learning gain than a pedagogy-only tutor, with 98.8% of steps under 500 ms. I also co-authored papers on Hypergraph Neural Networks, low-resource Transformer glossing, and clinical ML.';
       }
       if (/stack|skill|tech|language|python|react|pytorch|flutter|tool/.test(q)) {
         return 'My core stack: Python, TypeScript, React, PyTorch, FastAPI, Node.js, Flutter/Dart, SQL, MongoDB, Docker, Google Cloud, plus OpenAI & Hugging Face APIs — backed by hands-on networking and systems work (TCP/IP, Wireshark, identity, servers).';
       }
       if (/challenge|pressure|team|conflict|deadline|proud|failure|leadership|collaborat|tell me about a time/.test(q)) {
-        return 'A good example is my zero-downtime domain migration for 100+ users at Etezazi Industries — I kept services running through the cutover in a defense-manufacturing environment. My thesis is another: a DQN controller that met a 500 ms threshold in 98.68% of steps. I like owning the outcome when the constraints are real.';
+        return 'A good example is my zero-downtime domain migration for 100+ users at Etezazi Industries — I kept services running through the cutover in a defense-manufacturing environment. My thesis is another: a DQN controller that met a 500 ms threshold in 98.8% of steps. I like owning the outcome when the constraints are real.';
       }
       if (/etezazi|work|experience|job|intern|information technology|it specialist|windsor|teach|assistant/.test(q)) {
         return 'I was a Graduate Assistant at the University of Windsor (2025 – Aug 2026), supporting 100+ Computer Networks students. Before that I was IT Specialist (2021–2024) and IT Intern (2021) at Etezazi Industries in the US — I led a zero-downtime 100+ user domain migration, ran server/network/VPN infrastructure, and built a Python inventory workflow that cut scrap parts by 40%.';
@@ -954,20 +998,28 @@
     /* Cursor-tracking eyes + gentle micro-tilt on the peeking avatar while open */
     const resetEyes = () => {
       if (!chatAvatar) return;
+      avatarMove = null;
       chatAvatar.style.setProperty('--eye-x', '0px');
       chatAvatar.style.setProperty('--eye-y', '0px');
       chatAvatar.style.setProperty('--head-rx', '0deg');
       chatAvatar.style.setProperty('--head-ry', '0deg');
     };
 
-    const onPointerMove = (e) => {
-      if (!isOpen || !chatAvatar || reducedMotion) return;
-      const r = chatAvatar.getBoundingClientRect();
+    let avatarMove = null;
+    let avatarRaf = 0;
+    const measureAvatar = () => {
+      avatarRect = chatAvatar ? chatAvatar.getBoundingClientRect() : null;
+    };
+    const paintEyes = () => {
+      avatarRaf = 0;
+      if (!isOpen || !chatAvatar || !avatarMove || reducedMotion) return;
+      if (!avatarRect) avatarRect = chatAvatar.getBoundingClientRect();
+      const r = avatarRect;
       if (!r.width) return;
       const eyeCenterX = r.left + r.width * 0.5;
       const eyeCenterY = r.top + r.height * 0.357;
-      const dx = e.clientX - eyeCenterX;
-      const dy = e.clientY - eyeCenterY;
+      const dx = avatarMove.x - eyeCenterX;
+      const dy = avatarMove.y - eyeCenterY;
       const dist = Math.hypot(dx, dy) || 1;
       const pull = Math.min(1, dist / 240);
       const nx = (dx / dist) * pull;
@@ -978,6 +1030,12 @@
       chatAvatar.style.setProperty('--eye-y', `${(ny * maxEyeY).toFixed(2)}px`);
       chatAvatar.style.setProperty('--head-ry', `${(nx * 5).toFixed(2)}deg`);
       chatAvatar.style.setProperty('--head-rx', `${(-ny * 3.5).toFixed(2)}deg`);
+    };
+
+    const onPointerMove = (e) => {
+      if (!isOpen || !chatAvatar || reducedMotion) return;
+      avatarMove = { x: e.clientX, y: e.clientY };
+      if (!avatarRaf) avatarRaf = window.requestAnimationFrame(paintEyes);
     };
 
     const openAsk = () => {
@@ -997,7 +1055,9 @@
         placeAsk(parseFloat(askChat.style.left), parseFloat(askChat.style.top));
       }
       askChat.classList.add('is-open');
+      avatarRect = null;
       window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('resize', measureAvatar, { passive: true });
       document.documentElement.addEventListener('pointerleave', resetEyes);
       window.setTimeout(() => askInput?.focus(), 90);
     };
@@ -1007,7 +1067,10 @@
       isOpen = false;
       clearTour();
       resetEyes();
+      if (avatarRaf) { window.cancelAnimationFrame(avatarRaf); avatarRaf = 0; }
+      avatarRect = null;
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('resize', measureAvatar);
       document.documentElement.removeEventListener('pointerleave', resetEyes);
       askChat.classList.remove('is-open');
       askChat.setAttribute('aria-hidden', 'true');
@@ -1224,16 +1287,24 @@
       ctx.globalAlpha = 1;
     };
 
+    // The field is a slow drift: 30fps keeps it smooth and halves canvas work.
+    const FRAME_GAP = 32;
+    let lastDraw = 0;
     const frame = (now) => {
       raf = 0;
       if (!visible) return;
+      if (lastDraw && now - lastDraw < FRAME_GAP) {
+        raf = window.requestAnimationFrame(frame);
+        return;
+      }
+      lastDraw = now;
       const dt = Math.min(48, now - (last || now));
       last = now;
       draw(dt);
       raf = window.requestAnimationFrame(frame);
     };
 
-    const start = () => { if (!raf && visible && !reducedMotion) { last = 0; raf = window.requestAnimationFrame(frame); } };
+    const start = () => { if (!raf && visible && !reducedMotion) { last = 0; lastDraw = 0; raf = window.requestAnimationFrame(frame); } };
 
     readTheme();
     resize();
@@ -1294,8 +1365,8 @@
     );
     revealNodes.forEach((el) => io.observe(el));
     revealInView();
-    window.addEventListener('scroll', revealInView, { passive: true });
-    window.addEventListener('hashchange', () => window.setTimeout(revealInView, 40));
+    window.addEventListener('hashchange', () => window.setTimeout(revealInView, 60));
+    window.addEventListener('load', revealInView, { once: true });
   } else {
     revealNodes.forEach((el) => el.classList.add('is-visible'));
   }
@@ -1665,16 +1736,28 @@
       let raf = 0;
       let inView = false;
       const smooth = (t) => t * t * (3 - 2 * t);
+      const SWAY_GAP = 30;
+      let lastSway = 0;
 
       const tick = (now) => {
         raf = 0;
         if (!inView) return;
+        if (lastSway && now - lastSway < SWAY_GAP) {
+          raf = window.requestAnimationFrame(tick);
+          return;
+        }
+        lastSway = now;
         let still = !pointer.active;
 
-        for (const f of flowers) {
+        // Read all flower boxes before any SVG write so the browser never has
+        // to re-layout in the middle of the loop.
+        const boxes = pointer.active ? flowers.map((f) => f.svg.getBoundingClientRect()) : null;
+
+        for (let fi = 0; fi < flowers.length; fi++) {
+          const f = flowers[fi];
           let goal = 0;
-          if (pointer.active) {
-            const box = f.svg.getBoundingClientRect();
+          if (boxes) {
+            const box = boxes[fi];
             const cx = box.left + box.width / 2;
             const cy = box.top + box.height / 2;
             const dist = Math.hypot(pointer.x - cx, pointer.y - cy);
@@ -1720,6 +1803,7 @@
         }
 
         if (!still) raf = window.requestAnimationFrame(tick);
+        else lastSway = 0;
       };
 
       const startSway = () => { if (inView && !raf) raf = window.requestAnimationFrame(tick); };

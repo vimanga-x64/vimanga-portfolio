@@ -173,6 +173,13 @@
     paintSignal();
 
     const stream = canvas.captureStream(24);
+    // model-viewer starts playback itself. Wait for that first play() to settle
+    // before swapping in the canvas stream, so pausing does not reject it.
+    await new Promise(resolve => {
+      if (!textureVideo.paused && textureVideo.readyState >= 2) { resolve(); return; }
+      textureVideo.addEventListener('playing', resolve, { once: true });
+      window.setTimeout(resolve, 1000);
+    });
     textureVideo.pause();
     textureVideo.removeAttribute('src');
     textureVideo.srcObject = stream;
