@@ -1177,11 +1177,28 @@ html.work-showcase-pending .work__more {
 }
 
 .paper-row__preview {
+  --preview-w: 96px;
   position: relative;
   display: block;
-  width: 96px;
+  width: var(--preview-w);
   aspect-ratio: 704 / 911;
   justify-self: center;
+}
+
+/* Big screens: larger folders and preview column, so the paper page reads
+   clearly instead of sitting as a tiny thumbnail. */
+@media (min-width: 1280px) {
+  .paper-row {
+    grid-template-columns: 148px minmax(0, 1fr) minmax(130px, 230px) 28px;
+  }
+  .paper-row__preview { --preview-w: 120px; }
+}
+
+@media (min-width: 1700px) {
+  .paper-row {
+    grid-template-columns: 164px minmax(0, 1fr) minmax(130px, 230px) 28px;
+  }
+  .paper-row__preview { --preview-w: 136px; }
 }
 
 .paper-row__sheet {
@@ -1196,7 +1213,9 @@ html.work-showcase-pending .work__more {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* The sheet box aspect is within 1% of the page. `fill` maps the image
+     box to box with no crop resample, so pre-scaled thumbnails stay crisp. */
+  object-fit: fill;
 }
 
 .paper-row__meta {
@@ -3705,7 +3724,7 @@ html .pt span { font-style: italic; }
     align-items: start;
   }
   .paper-row__preview {
-    width: 84px;
+    --preview-w: 84px;
     grid-row: 1 / span 2;
   }
   .paper-row__authors {
@@ -3745,7 +3764,7 @@ html .pt span { font-style: italic; }
     padding: 18px 8px;
     margin-inline: -8px;
   }
-  .paper-row__preview { width: 64px; }
+  .paper-row__preview { --preview-w: 64px; }
   .paper-row__main p { font-size: 13.5px; }
 }
 
